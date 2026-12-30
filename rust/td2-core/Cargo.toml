@@ -1,0 +1,9 @@
+[package]
+name = "td2-core"
+version.workspace = true
+edition = "2024"
+publish.workspace = true
+description = "The game's generation and loading, carried over from its C# by tools/cs2rs (src/gen), and what goes around it."
+
+[dependencies]
+td2-rt = { path = "../td2-rt" }

@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://mxk5r3sowxcm"
+path.s3tc="res://.godot/imported/kit_albedo.webp-4718a141f05bbf950ed5969879d7f639.s3tc.ctexarray"
+path.etc2="res://.godot/imported/kit_albedo.webp-4718a141f05bbf950ed5969879d7f639.etc2.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://addons/terraforge/game/assets/town_kit/textures/kit_albedo.webp"
+dest_files=["res://.godot/imported/kit_albedo.webp-4718a141f05bbf950ed5969879d7f639.s3tc.ctexarray", "res://.godot/imported/kit_albedo.webp-4718a141f05bbf950ed5969879d7f639.etc2.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=2
+slices/vertical=13

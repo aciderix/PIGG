@@ -1,0 +1,546 @@
+{
+ "layers": 15,
+ "tex": 512,
+ "pieces": [
+  {
+   "name": "boulder_lichen",
+   "source": "boulder_lichen",
+   "layer": 0,
+   "kind": "boulder",
+   "size": [
+    1.272,
+    1.004,
+    1.83
+   ],
+   "tris_source": 66122,
+   "tris": [
+    1000,
+    120
+   ],
+   "source_id": "ph:boulder_01",
+   "wood": false
+  },
+  {
+   "name": "rock_eroded_a",
+   "source": "rock_eroded_a",
+   "layer": 1,
+   "kind": "boulder",
+   "size": [
+    0.169,
+    0.144,
+    0.32
+   ],
+   "tris_source": 14844,
+   "tris": [
+    900,
+    110
+   ],
+   "source_id": "ph:rock_07",
+   "wood": false
+  },
+  {
+   "name": "rock_eroded_b",
+   "source": "rock_eroded_b",
+   "layer": 2,
+   "kind": "boulder",
+   "size": [
+    0.074,
+    0.033,
+    0.145
+   ],
+   "tris_source": 12416,
+   "tris": [
+    900,
+    110
+   ],
+   "source_id": "ph:rock_09",
+   "wood": false
+  },
+  {
+   "name": "boulder_round",
+   "source": "boulder_round",
+   "layer": 3,
+   "kind": "boulder",
+   "size": [
+    2.522,
+    1.9,
+    2.496
+   ],
+   "tris_source": 59066,
+   "tris": [
+    900,
+    110
+   ],
+   "source_id": "ph:namaqualand_boulder_04",
+   "wood": false
+  },
+  {
+   "name": "boulder_block",
+   "source": "boulder_block",
+   "layer": 4,
+   "kind": "boulder",
+   "size": [
+    0.675,
+    0.652,
+    1.212
+   ],
+   "tris_source": 109114,
+   "tris": [
+    898,
+    110
+   ],
+   "source_id": "ph:namaqualand_boulder_06",
+   "wood": false
+  },
+  {
+   "name": "rock_moss_0",
+   "source": "rock_moss",
+   "layer": 5,
+   "kind": "moss",
+   "size": [
+    1.817,
+    1.205,
+    2.999
+   ],
+   "tris_source": 16548,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_01",
+   "wood": false
+  },
+  {
+   "name": "rock_moss_1",
+   "source": "rock_moss",
+   "layer": 5,
+   "kind": "moss",
+   "size": [
+    2.238,
+    1.473,
+    3.369
+   ],
+   "tris_source": 11000,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_01",
+   "wood": false
+  },
+  {
+   "name": "rock_moss_2",
+   "source": "rock_moss",
+   "layer": 5,
+   "kind": "moss",
+   "size": [
+    2.655,
+    1.262,
+    3.264
+   ],
+   "tris_source": 10996,
+   "tris": [
+    420,
+    194
+   ],
+   "source_id": "ph:rock_moss_set_01",
+   "wood": false
+  },
+  {
+   "name": "rock_moss_3",
+   "source": "rock_moss",
+   "layer": 5,
+   "kind": "moss",
+   "size": [
+    2.128,
+    1.768,
+    1.965
+   ],
+   "tris_source": 10589,
+   "tris": [
+    419,
+    69
+   ],
+   "source_id": "ph:rock_moss_set_01",
+   "wood": false
+  },
+  {
+   "name": "rock_moss_4",
+   "source": "rock_moss",
+   "layer": 5,
+   "kind": "moss",
+   "size": [
+    2.126,
+    1.262,
+    2.757
+   ],
+   "tris_source": 8994,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_01",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_0",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    1.693,
+    0.745,
+    1.215
+   ],
+   "tris_source": 9826,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_1",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    1.206,
+    0.529,
+    0.984
+   ],
+   "tris_source": 8000,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_2",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    2.203,
+    0.768,
+    1.552
+   ],
+   "tris_source": 8000,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_3",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    1.954,
+    1.311,
+    1.529
+   ],
+   "tris_source": 8000,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_4",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    1.58,
+    0.736,
+    1.443
+   ],
+   "tris_source": 7999,
+   "tris": [
+    419,
+    69
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "rock_moss2_5",
+   "source": "rock_moss2",
+   "layer": 6,
+   "kind": "moss",
+   "size": [
+    2.091,
+    1.256,
+    1.138
+   ],
+   "tris_source": 7928,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:rock_moss_set_02",
+   "wood": false
+  },
+  {
+   "name": "stones_0",
+   "source": "stones",
+   "layer": 7,
+   "kind": "stone",
+   "size": [
+    0.076,
+    0.038,
+    0.063
+   ],
+   "tris_source": 24220,
+   "tris": [
+    150,
+    40
+   ],
+   "source_id": "ph:namaqualand_stones_01",
+   "wood": false
+  },
+  {
+   "name": "stones_1",
+   "source": "stones",
+   "layer": 7,
+   "kind": "stone",
+   "size": [
+    0.104,
+    0.057,
+    0.098
+   ],
+   "tris_source": 19794,
+   "tris": [
+    150,
+    40
+   ],
+   "source_id": "ph:namaqualand_stones_01",
+   "wood": false
+  },
+  {
+   "name": "stones_2",
+   "source": "stones",
+   "layer": 7,
+   "kind": "stone",
+   "size": [
+    0.111,
+    0.077,
+    0.112
+   ],
+   "tris_source": 11160,
+   "tris": [
+    150,
+    40
+   ],
+   "source_id": "ph:namaqualand_stones_01",
+   "wood": false
+  },
+  {
+   "name": "stones_3",
+   "source": "stones",
+   "layer": 7,
+   "kind": "stone",
+   "size": [
+    0.151,
+    0.084,
+    0.081
+   ],
+   "tris_source": 9086,
+   "tris": [
+    150,
+    40
+   ],
+   "source_id": "ph:namaqualand_stones_01",
+   "wood": false
+  },
+  {
+   "name": "stones_4",
+   "source": "stones",
+   "layer": 7,
+   "kind": "stone",
+   "size": [
+    0.115,
+    0.037,
+    0.082
+   ],
+   "tris_source": 5864,
+   "tris": [
+    150,
+    40
+   ],
+   "source_id": "ph:namaqualand_stones_01",
+   "wood": false
+  },
+  {
+   "name": "log_a",
+   "source": "log_a",
+   "layer": 8,
+   "kind": "log",
+   "size": [
+    3.051,
+    0.29,
+    0.278
+   ],
+   "tris_source": 101802,
+   "tris": [
+    1000,
+    120
+   ],
+   "source_id": "ph:dead_tree_trunk",
+   "wood": true
+  },
+  {
+   "name": "log_b",
+   "source": "log_b",
+   "layer": 9,
+   "kind": "log",
+   "size": [
+    4.051,
+    1.055,
+    1.056
+   ],
+   "tris_source": 83128,
+   "tris": [
+    1100,
+    216
+   ],
+   "source_id": "ph:dead_tree_trunk_02",
+   "wood": true
+  },
+  {
+   "name": "stump_a",
+   "source": "stump_a",
+   "layer": 10,
+   "kind": "stump",
+   "size": [
+    1.426,
+    0.573,
+    1.59
+   ],
+   "tris_source": 41046,
+   "tris": [
+    799,
+    100
+   ],
+   "source_id": "ph:tree_stump_01",
+   "wood": true
+  },
+  {
+   "name": "stump_b",
+   "source": "stump_b",
+   "layer": 11,
+   "kind": "stump",
+   "size": [
+    1.522,
+    0.522,
+    1.393
+   ],
+   "tris_source": 62345,
+   "tris": [
+    799,
+    100
+   ],
+   "source_id": "ph:tree_stump_02",
+   "wood": true
+  },
+  {
+   "name": "branches_0",
+   "source": "branches",
+   "layer": 12,
+   "kind": "branch",
+   "size": [
+    1.299,
+    0.341,
+    0.323
+   ],
+   "tris_source": 5933,
+   "tris": [
+    419,
+    69
+   ],
+   "source_id": "ph:dry_branches_medium_01",
+   "wood": true
+  },
+  {
+   "name": "branches_1",
+   "source": "branches",
+   "layer": 12,
+   "kind": "branch",
+   "size": [
+    0.777,
+    0.143,
+    0.131
+   ],
+   "tris_source": 5616,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:dry_branches_medium_01",
+   "wood": true
+  },
+  {
+   "name": "branches_2",
+   "source": "branches",
+   "layer": 12,
+   "kind": "branch",
+   "size": [
+    1.039,
+    0.142,
+    0.151
+   ],
+   "tris_source": 5254,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "ph:dry_branches_medium_01",
+   "wood": true
+  },
+  {
+   "name": "driftwood_a",
+   "source": "driftwood_a",
+   "layer": 13,
+   "kind": "driftwood",
+   "size": [
+    0.439,
+    0.255,
+    0.227
+   ],
+   "tris_source": 14834,
+   "tris": [
+    500,
+    88
+   ],
+   "source_id": "ph:dead_quiver_branch_01",
+   "wood": true
+  },
+  {
+   "name": "driftwood_b",
+   "source": "driftwood_b",
+   "layer": 14,
+   "kind": "driftwood",
+   "size": [
+    0.526,
+    0.287,
+    0.201
+   ],
+   "tris_source": 14386,
+   "tris": [
+    500,
+    80
+   ],
+   "source_id": "ph:dead_quiver_branch_02",
+   "wood": true
+  }
+ ]
+}

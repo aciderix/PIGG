@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Godot 4.5 to 4.7 Android export templates require .NET 9 -->
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>TreasureDigger</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <!-- The test APKs are debug exports (signed with the debug key): their C# must still be optimized (the SDK
+       turns optimization off for Debug / ExportDebug, which made world generation ~2x slower on the phone).
+       Dev runs (probes) measure the same code as the phone. -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' or '$(Configuration)' == 'ExportDebug' ">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+</Project>

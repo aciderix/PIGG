@@ -1,0 +1,128 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://addons/terraforge/game/scripts/World/WorldManager.cs" id="1_world"]
+[ext_resource type="Script" path="res://addons/terraforge/game/scripts/Player/CameraController.cs" id="2_cam"]
+[ext_resource type="Shader" path="res://addons/terraforge/game/shaders/water.gdshader" id="5_water"]
+[ext_resource type="Shader" path="res://addons/terraforge/game/shaders/vignette.gdshader" id="6_vignette"]
+[ext_resource type="Script" path="res://addons/terraforge/game/scripts/Logic/WorldParams.cs" id="7_params"]
+[ext_resource type="Shader" path="res://addons/terraforge/game/shaders/sky.gdshader" id="8_sky"]
+[ext_resource type="Script" path="res://addons/terraforge/game/scripts/World/GraphicsQuality.cs" id="9_quality"]
+[ext_resource type="Shader" path="res://addons/terraforge/game/shaders/ocean_floor.gdshader" id="11_floor"]
+
+[ext_resource type="Script" path="res://addons/terraforge/TerraWorld3D.cs" id="terraforge"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat"]
+shader = ExtResource("8_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+radiance_size = 1
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 0.7
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.95
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.25
+glow_strength = 0.9
+glow_bloom = 0.02
+glow_blend_mode = 1
+glow_hdr_threshold = 0.95
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62, 0.82, 1, 1)
+fog_density = 0.55
+fog_sky_affect = 0.0
+fog_depth_begin = 650.0
+fog_depth_end = 3200.0
+adjustment_enabled = true
+adjustment_saturation = 1.06
+adjustment_contrast = 1.08
+
+[sub_resource type="Resource" id="Params"]
+script = ExtResource("7_params")
+resource_local_to_scene = true
+oceanRatio = 0.55
+sandbankRatio = 0.22
+islandDensity = 0.45
+smallIslandRatio = 0.10
+mediumIslandRatio = 0.20
+largeIslandRatio = 0.30
+megaIslandRatio = 0.40
+
+[sub_resource type="ShaderMaterial" id="WaterMat"]
+render_priority = 0
+shader = ExtResource("5_water")
+shader_parameter/wave_height = 0.75
+
+[sub_resource type="ShaderMaterial" id="FloorMat"]
+shader = ExtResource("11_floor")
+
+[sub_resource type="ShaderMaterial" id="VignetteMat"]
+shader = ExtResource("6_vignette")
+shader_parameter/intensity = 0.22
+
+[node name="TerraWorld3D" type="Node3D"]
+script = ExtResource("terraforge")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 2.7
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 80.0
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+fov = 60.0
+near = 0.3
+far = 2100.0
+script = ExtResource("2_cam")
+
+[node name="WaterGrid" type="MeshInstance3D" parent="."]
+material_override = SubResource("WaterMat")
+
+[node name="WaterRing" type="MeshInstance3D" parent="."]
+material_override = SubResource("WaterMat")
+
+[node name="OceanFloor" type="MeshInstance3D" parent="."]
+material_override = SubResource("FloorMat")
+
+[node name="WorldManager" type="Node3D" parent="." node_paths=PackedStringArray("Camera", "Sun", "WaterGrid", "WaterRing", "OceanFloor", "Environment")]
+script = ExtResource("1_world")
+Preset = 2
+Params = SubResource("Params")
+Camera = NodePath("../Camera")
+Sun = NodePath("../Sun")
+WaterGrid = NodePath("../WaterGrid")
+WaterRing = NodePath("../WaterRing")
+OceanFloor = NodePath("../OceanFloor")
+Environment = NodePath("../WorldEnvironment")
+
+[node name="GraphicsQuality" type="Node" parent="." node_paths=PackedStringArray("Sun", "Environment")]
+script = ExtResource("9_quality")
+Sun = NodePath("../Sun")
+Environment = NodePath("../WorldEnvironment")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="UI"]
+material = SubResource("VignetteMat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+

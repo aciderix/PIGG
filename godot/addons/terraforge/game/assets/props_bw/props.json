@@ -1,0 +1,150 @@
+{
+ "layers": 8,
+ "tex": 512,
+ "pieces": [
+  {
+   "name": "bw_talus_a",
+   "source": "bw_talus_a",
+   "layer": 0,
+   "kind": "boulder",
+   "size": [
+    1.0,
+    0.537,
+    0.692
+   ],
+   "tris_source": 2634,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_talus_b",
+   "source": "bw_talus_b",
+   "layer": 1,
+   "kind": "boulder",
+   "size": [
+    1.0,
+    0.703,
+    0.931
+   ],
+   "tris_source": 3058,
+   "tris": [
+    420,
+    70
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_shore_a",
+   "source": "bw_shore_a",
+   "layer": 2,
+   "kind": "stone",
+   "size": [
+    1.0,
+    0.529,
+    0.875
+   ],
+   "tris_source": 2670,
+   "tris": [
+    340,
+    60
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_shore_b",
+   "source": "bw_shore_b",
+   "layer": 3,
+   "kind": "stone",
+   "size": [
+    1.0,
+    0.469,
+    0.68
+   ],
+   "tris_source": 2060,
+   "tris": [
+    340,
+    60
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_river_a",
+   "source": "bw_river_a",
+   "layer": 4,
+   "kind": "stone",
+   "size": [
+    1.0,
+    0.447,
+    0.844
+   ],
+   "tris_source": 3092,
+   "tris": [
+    260,
+    50
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_river_b",
+   "source": "bw_river_b",
+   "layer": 5,
+   "kind": "stone",
+   "size": [
+    1.0,
+    0.526,
+    0.732
+   ],
+   "tris_source": 2456,
+   "tris": [
+    260,
+    50
+   ],
+   "source_id": "bw:stone",
+   "wood": false
+  },
+  {
+   "name": "bw_conch",
+   "source": "bw_conch",
+   "layer": 6,
+   "kind": "shell",
+   "size": [
+    0.262,
+    0.208,
+    0.225
+   ],
+   "tris_source": 3000,
+   "tris": [
+    300,
+    80
+   ],
+   "source_id": "bw:shell",
+   "wood": false
+  },
+  {
+   "name": "bw_fan",
+   "source": "bw_fan",
+   "layer": 7,
+   "kind": "shell",
+   "size": [
+    0.348,
+    0.081,
+    0.267
+   ],
+   "tris_source": 3000,
+   "tris": [
+    200,
+    50
+   ],
+   "source_id": "bw:shell",
+   "wood": false
+  }
+ ]
+}

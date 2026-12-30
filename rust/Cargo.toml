@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["td2-libm", "td2-rt", "td2-core", "td2-godot"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# This machine's (probes, tests): made again in a quarter of a minute after a change.
+[profile.release]
+opt-level = 3
+lto = "off"
+codegen-units = 16
+incremental = true
+panic = "unwind"
+
+# The phone's (`td2 rust android`): everything seen at once by the compiler, 3 minutes.
+[profile.ship]
+inherits = "release"
+incremental = false
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# (to profile: the same code, with the names of its functions)
+[profile.profiling]
+inherits = "ship"
+debug = "line-tables-only"
+strip = "none"
