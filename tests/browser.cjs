@@ -69,6 +69,11 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
         await p.waitForFunction(() => !pending);
         await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
         await p.screenshot({ path: "build/" + name + ".png", timeout: 480000 });
+        if (minute === 570) {
+          await p.locator("#canvas").screenshot({
+            path: "build/web-vue.png", style: "#bar,.help{visibility:hidden}", timeout: 180000,
+          });
+        }
       }
       await p.click("#pause", { timeout: 120000 });
       await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});

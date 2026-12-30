@@ -10,7 +10,7 @@ dest = site/'atelier'
 if site.exists():
     shutil.rmtree(site)
 dest.mkdir(parents=True)
-for name in ['archipel.png','sous-bois.png']:
+for name in ['archipel.png','sous-bois.png','web-vue.png']:
     shutil.copyfile(base/'docs'/name,site/name)
 shutil.copyfile(base/'THIRD-PARTY.txt',dest/'THIRD-PARTY.txt')
 for name in ('world.wasm','world.js','td2.wasm','worker.js','client.js','style.css',
@@ -26,5 +26,5 @@ html = (src/'index.html').read_text()
 assert '<body>' in html
 (dest/'index.html').write_text(html.replace('<body>','<body data-pack="pack.bin">'))
 size = sum(f.stat().st_size for f in dest.iterdir())
-(site/'index.html').write_text((base/'site/index.html').read_text().replace('180 Mio',f'{round(size/1048576)} Mio'))
+(site/'index.html').write_text((base/'site/index.html').read_text().replace('{{size}}',str(round(size/1048576))))
 print(f'Atelier: {size/1048576:.1f} MiB')

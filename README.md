@@ -6,7 +6,7 @@
 
 [![Godot](https://img.shields.io/badge/Godot-4.7.2%20.NET-478cbf)](https://godotengine.org/) ![Rust](https://img.shields.io/badge/Moteur-Rust-b35829) ![WebAssembly](https://img.shields.io/badge/WebAssembly-WebGL%202-6254c9)
 
-[Atelier Web](https://aciderix.github.io/TerraForge/) · [Téléchargements](https://github.com/aciderix/TerraForge/releases) · [Installation](#installation)
+[Atelier Web](https://aciderix.github.io/TerraForge/) · [Comparer Godot et Web](https://aciderix.github.io/TerraForge/#comparaison) · [Téléchargements](https://github.com/aciderix/TerraForge/releases) · [Installation](#installation)
 
 ![Vue depuis le large dans Godot, profil Piste 2](docs/archipel.png)
 
@@ -93,6 +93,8 @@ Choisissez les graines **12345 et 67890**, le relief **Piste 2** et l’échelle
 | Tuiles visibles, jeu v162 et plugin sur la plage | 361 sur 361 identiques |
 | Hauteurs, Godot et WebAssembly dans Chromium | 5 402 sur 5 402 identiques |
 | Flux du Worker Web | 381 puis 361 tuiles, cours d’eau et végétation chargés |
+
+[Comparez les deux rendus avec le curseur](https://aciderix.github.io/TerraForge/#comparaison). À 9 h 30, sur les deux captures de 960 × 540 sans interface, l’écart absolu moyen est de **4,74 niveaux sur 255** par composante RVB. Ce chiffre décrit cette vue uniquement. Les vagues et les nuages sont animés et les deux captures ne sont pas synchronisées à l’image près.
 
 La comparaison des tuiles porte sur les sommets, les normales, les couleurs, les UV, les UV2, le canal CUSTOM0 et les indices. Elle utilise les empreintes des tuiles du jeu enregistrées dans [tests/fixtures](tests/fixtures). Les données hydrologiques doivent être identiques. Les tests de hauteur couvrent une grille au pas de 500 m. Les autres graines et les images complètes ne sont pas couvertes par ces mesures.
 

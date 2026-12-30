@@ -2,7 +2,7 @@ name: Publier TerraForge
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, ".github/workflows/release.yml", "docs/releases/*.md", "tests/browser.cjs", "docs/*.md", "docs/web-*.png", "package.py"]
+    paths-ignore: [README.md, ".github/workflows/release.yml", "docs/releases/*.md", "tests/browser.cjs", "docs/*.md", "docs/web-soir.png", "docs/web-nuit.png", "package.py"]
   workflow_dispatch:
 permissions:
   contents: read

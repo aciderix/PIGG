@@ -26,20 +26,55 @@ article{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:72
 article img{width:100%;border-radius:16px}article a{display:inline-block;margin-top:16px;color:#a0f1cb;font-weight:600}
 footer{color:#a7bfba;font-size:13px;border-top:1px solid #264248;padding-block:22px}
 @media(max-width:700px){nav{gap:14px}.brand{font-size:20px}header{height:72px}article{display:flex;flex-direction:column;align-items:start;gap:24px;padding:38px 0}.hero{min-height:580px}.copy{padding:23px}.hero:after{background:linear-gradient(0deg,#061e2dfa,transparent 94%)}.button{width:100%}nav a:first-child{display:none}}
+#comparaison{border-top:1px solid #264248;padding:54px 0 64px}
+#comparaison p{max-width:81ch}
+.compare{position:relative;overflow:hidden;border-radius:16px;margin:26px 0 0;aspect-ratio:16/9;background:#163742;--split:50%}
+.compare img,.compare .web,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.compare .web{overflow:hidden;clip-path:inset(0 0 0 var(--split))}
+.compare .web img{object-fit:contain}
+.compare label{position:absolute;background:#0b2129dd;color:white;border:1px solid #fff3;bottom:4%;padding:5px 12px;border-radius:6px;left:2%;font-weight:550;font-size:13px}
+.compare label:last-of-type{left:auto;right:2%}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #9beaca;outline-offset:3px}
+.divider{position:absolute;left:var(--split);top:0;width:2px;height:100%;background:#fff;transform:translateX(-1px)}
+.divider:after{content:"↔";position:absolute;top:50%;transform:translate(-48%,-50%);width:38px;line-height:38px;border-radius:50%;background:#fff;color:#0c1e22;text-align:center;font-size:23px}
+#comparaison .row{margin-top:14px;font-size:13px;color:#b8d5ce}
+#comparaison .row a{color:#a0f1cb}
+@media(max-width:480px){nav{gap:10px;font-size:12px}.brand{gap:6px;font-size:18px}.brand svg{width:26px}#comparaison{padding:36px 0}.compare label{font-size:11px}}
 </style></head>
 <body>
 <header><a class="brand" href="./"><svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 14 8l6 9L28 4l12 22H2ZM4 31h34M10 15l4 4 3-5m6-2 5 5 4-6"/></svg>TerraForge</a>
-<nav><a href="#plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub ↗</a></nav></header>
+<nav><a href="#plugin">Plugin Godot</a><a href="#comparaison">Comparer</a><a href="https://github.com/aciderix/TerraForge">GitHub</a></nav></header>
 <main>
 <section class="hero"><img src="archipel.png" alt="Relief enneigé et lagon du profil Tahiti dans Godot">
 <div class="copy"><span class="tag">Génération procédurale · Godot 4</span>
 <h1>Façonnez votre archipel.</h1>
 <p>Tracez les côtes, ajustez les sommets et survolez les rivières. Le paysage se calcule sur votre appareil.</p>
 <a class="button" href="./atelier/">Ouvrir l’atelier Web <span>→</span></a>
-<small>WebGL 2 · WebAssembly · Environ 180 Mio au premier chargement</small></div>
+<small>WebGL 2 · WebAssembly · Environ {{size}} Mio au premier chargement</small></div>
 </section>
 <article id="plugin"><img src="sous-bois.png" loading="lazy" alt="Sous-bois du même archipel, près de la plage">
 <div><span class="tag">Godot 4.7.2 .NET · Linux x86_64</span><h2>De la graine à la scène 3D.</h2><p>Exportez votre profil JSON et retrouvez le même relief dans Godot. Le plugin expose 124 paramètres et une API GDScript pour explorer le terrain et lire les hauteurs.</p>
-<a href="https://github.com/aciderix/TerraForge#installation">Installer le plugin ↗</a></div></article>
+<a href="https://github.com/aciderix/TerraForge#installation">Installer le plugin</a></div></article>
+<section id="comparaison">
+<span class="tag">Tahiti · Piste 2 · 9 h 30</span>
+<h2>Un archipel, deux rendus.</h2>
+<p>Déplacez le curseur pour comparer la scène Godot et l’atelier dans Chromium. Ces deux captures utilisent les mêmes graines et le même point de vue. Observez les ombres sur les pentes et les reflets dans le lagon.</p>
+<div class="compare">
+<img src="archipel.png" loading="lazy" alt="Vue de l’archipel dans Godot .NET">
+<div class="web"><img src="web-vue.png" loading="lazy" alt="Même vue dans Chromium avec WebGL 2"></div>
+<span class="divider" aria-hidden="true"></span>
+<label for="split">Godot</label><label for="split">Web</label>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Part de la vue Godot en pourcentage">
+</div>
+<div class="row"><span>Graines 12345 et 67890 · Vue 960 × 540</span>
+<a href="https://github.com/aciderix/TerraForge#profil-de-référence">Voir les mesures de fidélité</a></div>
+</section>
+<script>
+const split = document.getElementById('split');
+function compare() { split.parentElement.style.setProperty('--split', split.value + '%'); }
+split.addEventListener('input', compare);
+compare();
+</script>
 </main><footer><span>TerraForge · aciderix</span><a href="https://github.com/aciderix/TerraForge/blob/main/THIRD-PARTY.txt">Crédits des ressources</a></footer>
 </body></html>
