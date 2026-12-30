@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TerraForge · Atelier de paysage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="world.js"></script><script defer src="client.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 42 36" width="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 14 8l6 9L28 4l12 22H2ZM4 31h34M10 15l4 4 3-5m6-2 5 5 4-6"/></svg>
+    <h1>TerraForge</h1><span>v162</span>
+    <div class="grow"></div>
+    <button id="open">Importer</button><input type="file" id="file" accept=".json" hidden>
+    <button id="save">Exporter JSON</button>
+  </header>
+  <aside>
+    <div class="title"><h2>Monde</h2><button class="text" id="reset">Réinitialiser</button></div>
+    <form id="form">
+      <fieldset><legend>Graine</legend>
+        <div class="pair"><label>X <input type="number" id="seedX" required min="-16777216" max="16777216" value="12345"></label>
+          <label>Z <input type="number" id="seedZ" required min="-16777216" max="16777216" value="67890"></label></div>
+        <label>Relief <select id="relief"><option>Jeu</option><option>Piste 1</option><option selected>Piste 2</option><option>Piste 3</option><option>Jeu + réel</option><option>Réel</option></select></label>
+        <label>Échelle <select id="scale"><option>Unity</option><option>×3</option><option selected>Tahiti</option></select></label>
+      </fieldset>
+      <fieldset id="day"><legend>Éclairage</legend>
+        <div class="pair"><label for="hour">Heure <output id="clock">09:30</output></label>
+        <button type="button" class="text" id="pause" aria-pressed="false">Pause</button></div>
+        <input id="hour" type="range" min="0" max="1439" step="1" value="570">
+      </fieldset>
+      <div id="groups"></div>
+    </form>
+    <footer><button type="submit" form="form" id="generate" disabled>Générer le paysage</button></footer>
+  </aside>
+  <main>
+    <canvas id="canvas" tabindex="0" aria-label="Vue du paysage Godot"></canvas>
+    <div id="loading" role="status"><div class="spinner"></div><strong id="step">Chargement du moteur Godot</strong>
+    <small id="detail">Calcul local dans ce navigateur</small></div>
+    <div id="bar"><span id="state">Godot Web · Rust / WASM</span><button id="full">Plein écran</button></div>
+    <div class="help">Flèches pour naviguer · Glisser pour regarder · Espace / C pour monter ou descendre · Maj pour accélérer</div>
+  </main>
+</body></html>

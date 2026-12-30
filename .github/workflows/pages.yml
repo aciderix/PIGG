@@ -20,9 +20,25 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: |
-          mkdir -p dist/pages
-          cp site/index.html docs/*.png dist/pages/
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Préparer Godot et Rust
+        run: |
+          bash tools/install-godot.sh
+          rustup target add wasm32-unknown-unknown
+      - name: Compiler le moteur, le plugin et le site
+        run: make pages
+      - name: Vérifier les hauteurs WebAssembly et les deux vues
+        run: |
+          node tests/wasm.mjs tests/fixtures/grid.json
+          node tests/worker.cjs
+          test -s dist/pages/atelier/pack.bin
+      - name: Journaux de compilation
+        if: failure()
+        run: tail -n 40 build/*.log || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
