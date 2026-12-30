@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraForge · Atelier d’archipels</title>
+<meta name="description" content="Générez des archipels 3D dans votre navigateur et retrouvez vos paysages dans Godot.">
+<meta name="theme-color" content="#0e2429">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1e22;color:#eef6eb;font:16px/1.6 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,main,footer{margin:auto;max-width:1450px;padding-inline:5vw}
+header{height:88px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.brand{font-size:23px;display:flex;gap:11px;font-weight:650;letter-spacing:-.7px}svg{width:37px;color:#90e6bf}
+nav{display:flex;gap:30px;font-size:14px}.hero{position:relative;overflow:hidden;border-radius:20px;isolation:isolate;display:flex;min-height:clamp(470px,67vh,760px);align-items:end;background:#163742}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061e2df7,transparent 71%),linear-gradient(90deg,#081d2566,transparent 88%);z-index:-1}
+.copy{padding:clamp(26px,4vw,70px);max-width:730px}h1,h2,p{margin:0}
+h1{font-size:clamp(48px,6.1vw,97px);letter-spacing:-.065em;line-height:1.04;font-weight:600;margin:16px 0}
+h2{font-size:clamp(28px,3vw,54px);line-height:1.1;letter-spacing:-.04em;margin-block:12px 20px}
+p{max-width:56ch;color:#c5d6d3}.copy p{color:#f3f8f6;max-width:48ch;font-size:clamp(16px,1.3vw,20px)}
+.tag{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#9beaca}.copy .tag{color:white}
+.button{display:inline-flex;background:#a0f1cb;color:#0c2b26;justify-content:center;align-items:center;border-radius:8px;padding:14px 21px;gap:25px;font-weight:650;margin-top:27px}
+.button:hover{text-decoration:none;background:#d3fbe8}.copy small{display:block;color:#ceeee5;margin-top:12px}
+article{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:72px 0;gap:7%}
+article img{width:100%;border-radius:16px}article a{display:inline-block;margin-top:16px;color:#a0f1cb;font-weight:600}
+footer{color:#a7bfba;font-size:13px;border-top:1px solid #264248;padding-block:22px}
+@media(max-width:700px){nav{gap:14px}.brand{font-size:20px}header{height:72px}article{display:flex;flex-direction:column;align-items:start;gap:24px;padding:38px 0}.hero{min-height:580px}.copy{padding:23px}.hero:after{background:linear-gradient(0deg,#061e2dfa,transparent 94%)}.button{width:100%}nav a:first-child{display:none}}
+</style></head>
+<body>
+<header><a class="brand" href="./"><svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 14 8l6 9L28 4l12 22H2ZM4 31h34M10 15l4 4 3-5m6-2 5 5 4-6"/></svg>TerraForge</a>
+<nav><a href="#plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><img src="archipel.png" alt="Relief enneigé et lagon du profil Tahiti dans Godot">
+<div class="copy"><span class="tag">Génération procédurale · Godot 4</span>
+<h1>Façonnez votre archipel.</h1>
+<p>Tracez les côtes, ajustez les sommets et survolez les rivières. Le paysage se calcule sur votre appareil.</p>
+<a class="button" href="https://github.com/aciderix/TerraForge">Découvrir le projet <span>→</span></a>
+<small>Atelier Web en préparation · WebGL 2 et WebAssembly</small></div>
+</section>
+<article id="plugin"><img src="sous-bois.png" loading="lazy" alt="Sous-bois du même archipel, près de la plage">
+<div><span class="tag">Godot 4.7.2 .NET · Linux x86_64</span><h2>De la graine à la scène 3D.</h2><p>Exportez votre profil JSON et retrouvez le même relief dans Godot. Le plugin expose 124 paramètres et une API GDScript pour explorer le terrain et lire les hauteurs.</p>
+<a href="https://github.com/aciderix/TerraForge#installation">Installer le plugin ↗</a></div></article>
+</main><footer><span>TerraForge · aciderix</span><a href="https://github.com/aciderix/TerraForge/blob/main/THIRD-PARTY.txt">Crédits des ressources</a></footer>
+</body></html>
