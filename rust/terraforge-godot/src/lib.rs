@@ -9,7 +9,13 @@ use godot::prelude::*;
 struct TerraForge;
 
 #[gdextension]
-unsafe impl ExtensionLibrary for TerraForge {}
+unsafe impl ExtensionLibrary for TerraForge {
+    fn on_stage_deinit(stage: InitStage) {
+        if stage == InitStage::Scene {
+            terraforge_rt::par::shutdown_pool();
+        }
+    }
+}
 
 #[derive(GodotClass)]
 #[class(init, base = RefCounted)]

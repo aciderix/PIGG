@@ -13,10 +13,11 @@ function Invoke-Checked {
     Get-Content $log -Tail 16
     if ($code -ne 0) {
         $summary = ((Get-Content $log | Where-Object { $_ -match '(?i)error|exception|panic|failed|not found|absente|moteur C#' } | Select-Object -First 6) -join ' ')
-        $tail = ((Get-Content $log -Tail 24) -join ' ')
+        $tail = ((Get-Content $log -Tail 18 | ForEach-Object { $_.Substring(0, [Math]::Min(134, $_.Length)) }) -join ' ')
         Write-Output "::error::$Stage ($code) $tail"
         if ($IsWindows -and $code -lt 0) {
-            $event = Get-WinEvent -FilterHashtable @{ LogName='Application'; Id=1000; StartTime=(Get-Date).AddMinutes(-5) } -ErrorAction SilentlyContinue | Select-Object -First 1
+            Start-Sleep -Seconds 4
+            $event = Get-WinEvent -FilterHashtable @{ LogName='Application'; Id=1000; StartTime=(Get-Date).AddMinutes(-5) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'Godot' } | Select-Object -First 1
             if ($event) { Write-Output "::error::$(($event.Message -replace '[\r\n]+',' '))" }
         }
         throw "$Stage ($code) $summary"

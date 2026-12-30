@@ -7,7 +7,7 @@ use std::any::Any;
 use std::cell::Cell;
 use std::collections::VecDeque;
 use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
-use std::sync::atomic::{AtomicI32, AtomicI64, Ordering::*};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicI64, Ordering::*};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 
 struct Job {
@@ -24,6 +24,8 @@ unsafe impl Sync for Job {}
 struct Pool {
     q: Mutex<VecDeque<Arc<Job>>>,
     wake: Condvar,
+    stopping: AtomicBool,
+    workers: Mutex<Vec<std::thread::JoinHandle<()>>>,
     n: i32,
 }
 
@@ -32,13 +34,31 @@ pub fn ProcessorCount() -> i32 {
     *N.get_or_init(|| std::thread::available_parallelism().map_or(4, |n| n.get() as i32))
 }
 
+static POOL: OnceLock<&'static Pool> = OnceLock::new();
+
+// The host unloads the extension before exiting the process. Do not leave
+// threads waiting on a condition variable whose code belongs to the DLL.
+pub fn shutdown_pool() {
+    if let Some(p) = POOL.get() {
+        {
+            let _guard = p.q.lock().unwrap();
+            p.stopping.store(true, Release);
+        }
+        p.wake.notify_all();
+        for thread in p.workers.lock().unwrap().drain(..) {
+            let _ = thread.join();
+        }
+    }
+}
+
 fn pool() -> &'static Pool {
-    static P: OnceLock<&'static Pool> = OnceLock::new();
-    P.get_or_init(|| {
+    POOL.get_or_init(|| {
         let n = (ProcessorCount() - 1).max(1);
-        let p: &'static Pool = Box::leak(Box::new(Pool { q: Mutex::new(VecDeque::new()), wake: Condvar::new(), n }));
+        let p: &'static Pool = Box::leak(Box::new(Pool { q: Mutex::new(VecDeque::new()), wake: Condvar::new(), stopping: AtomicBool::new(false), workers: Mutex::new(Vec::new()), n }));
         for i in 0..n {
-            let _ = std::thread::Builder::new().name(format!("terraforge-{i}")).stack_size(4 << 20).spawn(move || work(p));
+            if let Ok(worker) = std::thread::Builder::new().name(format!("terraforge-{i}")).stack_size(4 << 20).spawn(move || work(p)) {
+                p.workers.lock().unwrap().push(worker);
+            }
         }
         p
     })
@@ -50,6 +70,7 @@ fn work(p: &'static Pool) {
         let job = {
             let mut q = p.q.lock().unwrap();
             loop {
+                if p.stopping.load(Acquire) { return; }
                 if let Some(j) = q.front() {
                     let j = j.clone();
                     // (joined under the queue's lock: the caller, who takes the job off it, then sees who is inside)
