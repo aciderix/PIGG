@@ -72,12 +72,28 @@ Les coordonnées absolues suivent la convention X et Z du générateur. L’API 
 
 [Ouvrir l’atelier 3D](https://aciderix.github.io/TerraForge/atelier/) dans un navigateur récent sur ordinateur avec WebAssembly et WebGL 2. La première visite charge environ 218 Mio de moteur, de textures et de modèles. Le relief et les rivières sont ensuite calculés sur l’appareil. Le chargement initial dépend du processeur et de la carte graphique.
 
+La liste en haut de la scène change les réglages graphiques sans relancer la génération. Le compteur affiche le nombre d’images par seconde.
+
+| Réglage | Rendu |
+| --- | --- |
+| [Godot · Élevé](https://aciderix.github.io/TerraForge/atelier/) | Référence par défaut avec échelle 3D de 90 %, MSAA 4×, lueur et ombres à 90 m |
+| [Fluide](https://aciderix.github.io/TerraForge/atelier/?mode=fluide) | Échelle de 75 %, ombres à 28 m, MSAA et lueur désactivés |
+| [Éco · Mobile](https://aciderix.github.io/TerraForge/atelier/?mode=eco) | Échelle de 60 %, ombres, MSAA et lueur désactivés. Le calcul des rivières éloignées attend que l’île s’approche à 6 km. |
+
+Sur écran tactile, faites glisser la vue pour regarder autour de vous. Maintenez les flèches pour naviguer, **+** et **−** pour changer d’altitude. Le mode Éco conserve les textures et le téléchargement initial. La mémoire disponible peut limiter l’utilisation sur les téléphones. Les essais tactiles sont effectués en émulation dans Chromium.
+
 - Réglez la graine et les paramètres, puis cliquez sur **Générer le paysage**.
 - Faites glisser la souris pour orienter la vue. Les flèches déplacent la caméra. Espace et C modifient l’altitude. Maj accélère le déplacement.
 - Déplacez le curseur **Heure** pour figer l’éclairage. **Reprendre** relance le cycle jour-nuit. Une heure de jeu dure une minute le jour et trente secondes la nuit.
 - **Exporter JSON** enregistre le profil de génération. Pour le retrouver, cliquez sur **Importer**, sélectionnez le fichier puis relancez la génération. Dans Godot, choisissez l’échelle du profil avant de lancer la scène.
 
 Pour servir la version autonome, décompressez **TerraForge-Web.zip** et exécutez `python3 -m http.server 8000 --bind 127.0.0.1` dans le dossier. Ouvrez [localhost sur le port 8000](http://127.0.0.1:8000/). Le serveur fournit uniquement les fichiers statiques.
+
+### Coût des déplacements
+
+Sur le profil de référence, après le chargement, 16 déplacements successifs de 25 m sur l’axe X produisent 1 858 mises à jour de végétation contre 5 167 en 0.3.0. Les messages binaires du Worker vers la scène représentent 23,9 Mo contre 58,3 Mo. Les mesures portent sur les données transférées en mémoire, indépendamment de la fréquence d’affichage ou du débit réseau.
+
+Le calcul des bassins éloignés est confié à un deuxième Worker. Le calcul d’une île est suivi de l’ajustement des cours d’eau au terrain et d’une mise à jour des tuiles concernées. L’ordre de disponibilité des îles lointaines varie avec les déplacements et le cache. Une vue en cours de chargement peut donc différer de la référence stabilisée.
 
 ## Profil de référence
 
@@ -117,6 +133,7 @@ Pour tester l’atelier dans Chromium, installez Playwright pour Node.js et lanc
 
 ```sh
 ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/browser.cjs --render
+ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/streaming.cjs
 ```
 
 Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier TerraForge** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/TerraForge/releases).

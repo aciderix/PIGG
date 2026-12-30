@@ -35,3 +35,27 @@ strong,small{display:block;margin:6px 0}.spinner{width:28px;height:28px;border-r
 #hour{width:100%;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
 #clock{font-variant-numeric:tabular-nums;color:#fff}
 #day{margin-top:5px}
+
+canvas,#pad button{touch-action:none}
+#bar{gap:9px;max-width:calc(100% - 24px)}
+#bar select{width:auto;font-size:12px;padding:6px;cursor:pointer}
+#fps{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#pad{display:none;pointer-events:none}
+#pad button{pointer-events:all;user-select:none;-webkit-user-select:none;padding:0;width:44px;height:44px;font-size:20px;background:#0f1c21cf;color:white}
+#pad button:active{color:#082e28;background:var(--accent)}
+main:fullscreen{height:100dvh;width:100vw}
+@media(pointer:coarse),(max-width:780px){
+  #bar{top:10px;left:10px;padding:4px 6px}
+  #bar #state,.help{display:none}
+  #pad{display:flex;position:absolute;inset:auto 10px 10px;justify-content:space-between}
+  .directions{display:grid;grid-template-columns:repeat(3,44px);gap:3px}
+  .directions button:first-child{grid-column:2}
+  .directions button:nth-child(2){grid-column:1}
+  .altitude{display:grid;gap:3px}
+}
+@media(max-height:460px) and (orientation:landscape){
+  body{grid-template-columns:245px 1fr;grid-template-rows:46px 1fr}
+  main{grid-column:2;grid-row:2}aside{grid-column:1;grid-row:2}
+  .pair input{width:72px}header{padding-inline:10px}
+  #bar #state{display:none}
+}

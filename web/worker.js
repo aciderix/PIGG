@@ -1,6 +1,6 @@
 // Own the same td2-core for the lifetime of a single world. This worker has
 // no server connection. Restarting it releases the v162 process-wide caches.
-let core, view, scale, previous = new Map(), tiles = new Map(), depthCenter;
+let core, view, scale, config, moduleCode, previous = new Map(), tiles = new Map(), depthCenter;
 const report = message => postMessage({type:'status', message});
 const read = () => core.memory.buffer.slice(core.data(),core.data()+core.len());
 const point = (value,step) => Math.round(value/step)*step;
@@ -26,7 +26,10 @@ function visit(x,z,size,morph,visible,used) {
         core.terrain(x,z,size);
         const data = read();
         const bounds = data.byteLength ? new Float32Array(data,0,2) : null;
-        node = {bounds: bounds && [...bounds],data};
+        core.missing();
+        const keys = new Int32Array(read()), missing = [];
+        for(let i=0;i<keys.length;i+=2) missing.push(keys[i]+'/'+keys[i+1]);
+        node = {bounds: bounds && [...bounds],data,missing};
         tiles.set(id,node);
     }
     if (!node.bounds) return;
@@ -75,8 +78,9 @@ function water(gx,gz) {
 }
 async function generate(msg) {
     report("Chargement de td2-core");
-    const bytes = await (await fetch('td2.wasm')).arrayBuffer();
-    core = (await WebAssembly.instantiate(bytes,{env:{now:()=>performance.now()}})).instance.exports;
+    config = msg;
+    moduleCode = await WebAssembly.compile(await (await fetch('td2.wasm')).arrayBuffer());
+    core = (await WebAssembly.instantiate(moduleCode,{env:{now:()=>performance.now()}})).exports;
     scale = msg.scale;
     msg.values.forEach((value,i)=>core.set_param(i,Number(value)));
     report("Calcul du relief");
@@ -95,19 +99,25 @@ async function generate(msg) {
     if (scale===2) water(gx,gz);
     vegetation();
     postMessage({type:'complete'});
+    scheduleRivers();
 }
 onmessage = async ({data:m}) => {
     try {
         if (m.type==='generate') await generate(m);
+        if (m.type==='catchment') await computeCatchment(m);
+        if (m.type==='rivers') return nextRiver();
+        if (m.type==='power') { config.economy=m.economy; scheduleRivers(); }
         if (m.type==='move') {
             view=m.position;
-            updateHydrology(); sea(); terrain(); vegetation();
+            if(typeof Worker==='undefined')updateHydrology();
+            sea(); terrain(); vegetation();
             postMessage({type:'complete'});
+            scheduleRivers();
         }
     } catch (e) { postMessage({type:'error',message:String(e)}); }
 };
 
-let catalog, patches = new Map(), visiblePlants = new Set();
+let catalog, patches = new Map(), visiblePlants = new Map();
 async function initializePlants() {
     catalog=await (await fetch('plants.json')).json();
     const files=[['options.bin',0],['species.bin',8]];
@@ -122,7 +132,7 @@ async function initializePlants() {
 function vegetation() {
     const [wx,wy,wz] = view;
     const dy = Math.max(0,wy-Math.max(0,core.height(wx,wz)));
-    const next = new Map(), shown = new Set();
+    const next = new Map(), shown = new Map();
     for(const {id,size,range,spacing} of catalog.layers) {
         if(dy>range) continue;
         const reach=Math.sqrt(range*range-dy*dy)+size*(id===0?1.3:0.9);
@@ -148,34 +158,114 @@ function vegetation() {
                     for(const variant of variants){
                         const {file,fade,shadow}=variant;
                         const lo=Math.max(0,fade[0]-4),hi=fade[3]+(variants.length>1?4:0);
-                        const buffer=new Float32Array(n/7*16);
-                        let length=0;
+                        // Placement data is immutable until a patch is invalidated.
+                        // Test exact LOD membership before allocating any transforms.
+                        const tag=key+'/'+file, old=visiblePlants.get(tag);
+                        const selected=new Uint32Array(n/7);
+                        let count=0, same=old?.source===data;
                         for(let k=0;k<n;k+=7){
                             const dx=inst[k]+x-wx,dy=inst[k+1]-wy,dz=inst[k+2]-z+wz;
                             const d=dx*dx+dy*dy+dz*dz;
                             if(d<lo*lo||d>=hi*hi)continue;
+                            if(same && old.indices[count]!==k)same=false;
+                            selected[count++]=k;
+                        }
+                        if(!count)continue;
+                        if(same && old.indices.length===count){
+                            shown.set(tag,old);
+                            continue;
+                        }
+                        shown.set(tag,{source:data,indices:selected.slice(0,count)});
+                        const buffer=new Float32Array(count*16);
+                        let length=0;
+                        for(let q=0;q<count;q++){
+                            const k=selected[q];
                             const sc=inst[k+4],c=Math.cos(inst[k+3])*sc,sn=Math.sin(inst[k+3])*sc;
                             buffer.set([c,0,sn,inst[k],0,sc,0,inst[k+1],-sn,0,c,inst[k+2],inst[k+5],inst[k+6],0,0],length);
                             if (variant.tilt||variant.stretch||variant.roll||variant.spin)
                                 propBasis(inst,k,variant,buffer,length);
                             length+=16;
                         }
-                        if(!length) continue;
-                        const tag=key+'/'+file, payload=buffer.buffer.slice(0,length*4);
-                        shown.add(tag);
+                        const payload=buffer.buffer;
                         postMessage({type:'plants',id:tag,x,z,file,shadow,data:payload},[payload]);
                     }
                 }
             }
         }
     }
-    for(const tag of visiblePlants)if(!shown.has(tag))postMessage({type:'remove',id:tag});
+    for(const tag of visiblePlants.keys())if(!shown.has(tag))postMessage({type:'remove',id:tag});
     patches=next; visiblePlants=shown;
     nature(wx,wz,dy);
 }
 
 // Simulate every island as it enters the game's 6 km hydrology priority area.
 const rivers = new Set();
+let backgroundJob, erosion;
+function scheduleRivers(){
+    // Prioritize movement. A nested worker computes a single island with the
+    // same compiled module. Its memory is released as soon as the cache arrives.
+    if(!view || scale!==2 || erosion || typeof Worker==='undefined')return;
+    clearTimeout(backgroundJob);
+    backgroundJob=setTimeout(()=>onmessage({data:{type:'rivers'}}),350);
+}
+async function computeCatchment({moduleCode,config,x,z}){
+    core=(await WebAssembly.instantiate(moduleCode,{env:{now:()=>performance.now()}})).exports;
+    config.values.forEach((v,i)=>core.set_param(i,Number(v)));
+    if(!core.start(...config.seed,config.relief,config.scale))throw Error("Île introuvable");
+    const options=new Uint8Array(await (await fetch("options.bin")).arrayBuffer());
+    const ptr=core.reserve_input(options.length);
+    new Uint8Array(core.memory.buffer,ptr,options.length).set(options);
+    if(core.settings(0)!==0) throw Error("Configuration des rivières incompatible");
+    core.catchment(x,z);
+    const data=read();
+    postMessage({type:'catchment',data},[data]);
+}
+function nextRiver(){
+    if(erosion || !core.next_island(view[0],view[2],config.economy?6000:Infinity))return false;
+    const [x,z]=new Int32Array(read());
+    erosion=new Worker('worker.js');
+    erosion.onerror=event=>{
+        erosion.terminate(); erosion=null;
+        postMessage({type:'warning',message:event.message || 'Calcul hydrologique indisponible'});
+    };
+    erosion.onmessage=({data:m})=>{
+        erosion.terminate(); erosion=null;
+        if(m.type==='error')return postMessage({...m,type:'warning'});
+        try{
+            const ptr=core.reserve_input(m.data.byteLength);
+            new Uint8Array(core.memory.buffer,ptr,m.data.byteLength).set(new Uint8Array(m.data));
+            const fitted=core.fit_rivers(x,z);
+            if(fitted<0) throw Error("Cache des rivières incompatible");
+            if(fitted)refreshIsland(x,z);
+            scheduleRivers();
+        }catch(e){postMessage({type:'warning',message:String(e)});}
+    };
+    erosion.postMessage({type:'catchment',moduleCode,config,x,z});
+    return true;
+}
+function refreshIsland(x,z){
+    const key=x+'/'+z;
+    rivers.add(key);
+    for(const [id,tile] of tiles){
+        if(!tile.missing.includes(key))continue;
+        tiles.delete(id);
+        if(previous.delete(id))postMessage({type:'remove',id});
+    }
+    terrain();
+    water(x,z);
+    // Refresh local instances only if the new river can affect the viewer.
+    core.nearby(view[0],view[2],6000);
+    const near=new Int32Array(read());
+    for(let i=0;i<near.length;i+=2){
+        if(near[i]!==x || near[i+1]!==z)continue;
+        depthCenter=null; sea();
+        patches.clear();
+        for(const id of squares.keys())postMessage({type:'remove',id});
+        squares.clear(); vegetation();
+        break;
+    }
+    postMessage({type:'refreshed',count:previous.size});
+}
 function updateHydrology() {
     if (scale!==2) return;
     core.nearby(view[0],view[2],6000);

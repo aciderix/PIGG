@@ -63,18 +63,20 @@ function generate(){
     worker?.terminate(); queue.length=0; pending=false; busy=true; count=0;
     byId('loading').hidden=false;byId('loading').querySelector('.spinner').hidden=false;
     byId('detail').textContent="Calcul local dans ce navigateur";
-    queue.push({type:'clear'});
+    queue.push({type:'clear'},{type:'quality',mode:quality.selectedIndex});
     changeTime();
     worker = new Worker("worker.js");
     worker.onerror=e=>fail(e.message);
     worker.onmessage=({data:m})=>{
         if(m.type==='error')return fail(m.message);
+        if(m.type==='warning'){console.warn(m.message);return;}
+        if(m.type==='refreshed'){byId('state').textContent='Rust / WASM  ·  '+m.count+' tuiles';return;}
         if(m.type==='status'){byId('step').textContent=m.message;return;}
         if(m.type==="ready")byId("step").textContent="Eau et végétation";
         if(m.type==='tile')byId('detail').textContent=(++count)+" tuiles générées";
         queue.push(m);
     };
-    worker.postMessage({type:'generate',...cfg,values:schema.map(p=>cfg.params[p.name]),blend:cfg.params.beachGrassBlend});
+    worker.postMessage({type:'generate',economy:quality.value==='eco',...cfg,values:schema.map(p=>cfg.params[p.name]),blend:cfg.params.beachGrassBlend});
 }
 const hour=byId('hour'), pause=byId('pause');
 let paused=false, pending=false;
@@ -93,7 +95,16 @@ function changeTime(){
 }
 hour.oninput=()=>{paused=true;changeTime();};
 pause.onclick=()=>{paused=!paused;changeTime();};
+const quality=byId('quality');
+const mode=new URLSearchParams(location.search).get('mode');
+if(['godot','fluide','eco'].includes(mode))quality.value=mode;
+quality.onchange=()=>{
+    queue.unshift({type:'quality',mode:quality.selectedIndex});
+    worker?.postMessage({type:'power',economy:quality.value==='eco'});
+};
 window.landscape={
+    buttons:0,
+    frameRate(fps){byId('fps').textContent=fps+' i/s';},
     showTime(minute){if(!pending)displayTime(minute);},
     connected(){byId('generate').disabled=false;generate();},
     next(){
@@ -126,7 +137,24 @@ byId('file').onchange=async e=>{
         form.reportValidity();
     }catch(error){fail(error);}
 };
-byId('full').onclick=()=>canvas.requestFullscreen();
+const scene=canvas.closest('main');
+if(!scene.requestFullscreen)byId('full').hidden=true;
+byId('full').onclick=async()=>{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await scene.requestFullscreen();
+};
+document.addEventListener('fullscreenchange',()=>byId('full').textContent=document.fullscreenElement?'Quitter':'Plein écran');
+for(const button of document.querySelectorAll('[data-drive]')){
+    const bit=Number(button.dataset.drive);
+    button.onpointerdown=e=>{
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        landscape.buttons|=bit;
+    };
+    button.onlostpointercapture=button.onpointercancel=button.onpointerup=()=>landscape.buttons&=~bit;
+    button.oncontextmenu=e=>e.preventDefault();
+}
+window.addEventListener('blur',()=>landscape.buttons=0);
 (async()=>{
     schema=await (await fetch('schema.json')).json();
     controls();

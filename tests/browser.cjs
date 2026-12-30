@@ -77,6 +77,11 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       }
       await p.click("#pause", { timeout: 120000 });
       await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});
+      for(const mode of ["fluide","eco","godot"]){
+        await p.selectOption("#quality",mode,{timeout:120000});
+        await p.waitForFunction(()=>queue.length===0, undefined, {timeout:120000});
+        assert(await p.locator("#loading").isHidden());
+      }
       assert.deepEqual(errors, []);
     }
   } finally {

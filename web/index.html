@@ -37,7 +37,27 @@
     <canvas id="canvas" tabindex="0" aria-label="Vue du paysage Godot"></canvas>
     <div id="loading" role="status"><div class="spinner"></div><strong id="step">Chargement du moteur Godot</strong>
     <small id="detail">Calcul local dans ce navigateur</small></div>
-    <div id="bar"><span id="state">Godot Web · Rust / WASM</span><button id="full">Plein écran</button></div>
+    <div id="bar"><span id="state">Godot Web · Rust / WASM</span>
+      <span id="fps"></span>
+      <select id="quality" aria-label="Qualité du rendu" title="Changer la charge graphique sans régénérer le terrain">
+        <option value="godot">Godot · Élevé</option>
+        <option value="fluide">Fluide</option>
+        <option value="eco">Éco · Mobile</option>
+      </select>
+      <button id="full">Plein écran</button>
+    </div>
+    <div id="pad" aria-label="Navigation tactile">
+      <div class="directions">
+        <button data-drive="4" aria-label="Avancer">↑</button>
+        <button data-drive="1" aria-label="Gauche">←</button>
+        <button data-drive="8" aria-label="Reculer">↓</button>
+        <button data-drive="2" aria-label="Droite">→</button>
+      </div>
+      <div class="altitude">
+        <button data-drive="16" aria-label="Monter">+</button>
+        <button data-drive="32" aria-label="Descendre">−</button>
+      </div>
+    </div>
     <div class="help">Flèches pour naviguer · Glisser pour regarder · Espace / C pour monter ou descendre · Maj pour accélérer</div>
   </main>
 </body></html>

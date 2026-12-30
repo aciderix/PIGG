@@ -41,6 +41,8 @@ footer{color:#a7bfba;font-size:13px;border-top:1px solid #264248;padding-block:2
 #comparaison .row{margin-top:14px;font-size:13px;color:#b8d5ce}
 #comparaison .row a{color:#a0f1cb}
 @media(max-width:480px){nav{gap:10px;font-size:12px}.brand{gap:6px;font-size:18px}.brand svg{width:26px}#comparaison{padding:36px 0}.compare label{font-size:11px}}
+.modes{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px;color:#a0f1cb}
+.modes a{text-decoration:underline;text-underline-offset:4px}
 </style></head>
 <body>
 <header><a class="brand" href="./"><svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 14 8l6 9L28 4l12 22H2ZM4 31h34M10 15l4 4 3-5m6-2 5 5 4-6"/></svg>TerraForge</a>
@@ -51,7 +53,8 @@ footer{color:#a7bfba;font-size:13px;border-top:1px solid #264248;padding-block:2
 <h1>Façonnez votre archipel.</h1>
 <p>Tracez les côtes, ajustez les sommets et survolez les rivières. Le paysage se calcule sur votre appareil.</p>
 <a class="button" href="./atelier/">Ouvrir l’atelier Web <span>→</span></a>
-<small>WebGL 2 · WebAssembly · Environ {{size}} Mio au premier chargement</small></div>
+<small>WebGL 2 · WebAssembly · Environ {{size}} Mio au premier chargement</small>
+<div class="modes"><a href="./atelier/?mode=fluide">Mode fluide sur PC</a><a href="./atelier/?mode=eco">Essai mobile en mode éco</a></div></div>
 </section>
 <article id="plugin"><img src="sous-bois.png" loading="lazy" alt="Sous-bois du même archipel, près de la plage">
 <div><span class="tag">Godot 4.7.2 .NET · Linux x86_64</span><h2>De la graine à la scène 3D.</h2><p>Exportez votre profil JSON et retrouvez le même relief dans Godot. Le plugin expose 124 paramètres et une API GDScript pour explorer le terrain et lire les hauteurs.</p>

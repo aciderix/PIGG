@@ -11,10 +11,11 @@ global.fetch = async (file) => ({
 const visible = new Set();
 const counts = {};
 const totals = [];
-let last;
+let last, eye;
 global.postMessage = (m) => {
   counts[m.type] = (counts[m.type] || 0) + 1;
   if (m.type === "error") throw Error(m.message);
+  if (m.type === "view") eye = [m.x,m.y,m.z];
   if (m.type === "tile") {
     assert(m.data.byteLength > 8);
     visible.add(m.id);
@@ -35,8 +36,14 @@ require(path.join(web, "worker.js"));
   const values = schema.map((item) => item.value);
   await onmessage({ data: { type: "generate", seed: [12345, 67890], relief: 2, scale: 2, values } });
   const near = counts.nature || 0;
+  const initialPlants = counts.plants;
+  await onmessage({ data: { type: "move", position: eye } });
+  assert.equal(counts.plants, initialPlants, "Unchanged plants were transferred again");
+  const [x,y,z] = eye;
+  await onmessage({ data: { type: "move", position: [x+25,y,z] } });
+  assert(counts.plants-initialPlants < initialPlants/2, "Unnecessary instance uploads");
   await onmessage({ data: { type: "move", position: [19181, 4.76617, -24953] } });
-  assert.deepEqual(totals, [381, 361]);
+  assert.deepEqual(totals, [381, 381, 384, 361]);
   assert(counts.water && counts.plants && counts.nature > near);
   assert.equal(counts.depths, 2);
 })().catch((error) => {

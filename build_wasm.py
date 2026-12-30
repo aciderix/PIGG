@@ -55,6 +55,30 @@ replace(mem,'now.duration_since(f.0).as_secs() >= 10','now - f.0 >= 10_000_000_0
 hand = 'td2-core/src/hand.rs'
 replace(hand,'let _ = std::thread::Builder::new().name("td2-relief".into()).stack_size(8 << 20).spawn(move || {','{')
 replace(hand,'let _ = made.set(r.unwrap_or(Ref::NULL));\n    });','let _ = made.set(r.unwrap_or(Ref::NULL));\n    }')
+# Reuse the native hydrology cache format between browser workers. Replace
+# only the file transport in the staging copy, keeping the original fields.
+cache = stage/'td2-core/src/gen/hydro_cache.rs'
+source = cache.read_text()
+reader = source[source.index('if r.ReadInt32() != 1213809731'):source.index('td2_rt::io::file::Touch(p);')]
+writer = source[source.index('w.Write(1213809731i32);'):source.rindex('w.Write(1213809731i32);')+len('w.Write(1213809731i32);')]
+invalid = '{ __ret1 = zero::<Ref<IslandHydrology>>(); return 1i32; };'
+assert reader.count(invalid)==3 and writer.count('1213809731')==2
+cache.write_text(source + """
+impl HydroCache {
+    pub unsafe fn from_memory(isl: &Ref<TerrainSampler_CellIsland>, bytes: &Arr<u8>) -> Ref<IslandHydrology> {
+        let r = BinaryReaderV::new(&StreamV::mem_of(bytes));
+""" + reader.replace(invalid, 'return Ref::NULL;') + """
+        hy
+    }
+    pub unsafe fn to_memory(hy: &Ref<IslandHydrology>) -> Arr<u8> {
+        let stream = StreamV::mem();
+        let w = BinaryWriterV::new(&stream);
+""" + writer + """
+        w.Flush();
+        stream.ToArray()
+    }
+}
+""")
 # Derive both the form and the compiled assignments from the resource, including
 # Archipelago's overrides. No second list of hardcoded generation settings.
 cs = base/'godot/addons/terraforge/game/scripts/Logic/WorldParams.cs'

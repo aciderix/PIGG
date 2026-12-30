@@ -2,6 +2,8 @@
 use std::cell::RefCell;
 use td2_core::r#gen::prelude::*;
 thread_local! {
+    static REQUESTED: RefCell<Vec<(i32,i32)>> = const { RefCell::new(Vec::new()) };
+    static MISSING: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     static OUTPUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
     static VALUES: RefCell<Vec<f32>> = RefCell::new(include!("defaults.rs").to_vec());
 }
@@ -19,6 +21,9 @@ pub extern "C" fn set_param(index: usize, value: f32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn start(x: f32, z: f32, relief: i32, scale: i32) -> i32 {
+    *td2_core::hand::ASK_HYDRO.lock().unwrap() = Some(|x,z| {
+        REQUESTED.with(|queue| queue.borrow_mut().push((x,z)));
+    });
     let p = WorldParams::make();
     VALUES.with(|v| {
         let values = v.borrow();
@@ -124,6 +129,17 @@ pub unsafe extern "C" fn height(x: f64, z: f64) -> f32 {
 #[no_mangle]
 pub unsafe extern "C" fn terrain(x: f64, z: f64, size: f64) {
     let d = TerrainBuilders::BuildNode(x, z, size, 32);
+    MISSING.with(|buffer| {
+        let mut bytes = buffer.borrow_mut();
+        bytes.clear();
+        let keys = &*d.MissingKeys.p();
+        if !keys.is_null() {
+            for &key in keys.slice() {
+                bytes.extend(((key >> 32) as i32).to_le_bytes());
+                bytes.extend((key as i32).to_le_bytes());
+            }
+        }
+    });
     OUTPUT.with(|o| {
         let mut b = o.borrow_mut();
         b.clear();
@@ -364,4 +380,69 @@ pub unsafe extern "C" fn wild(ix: i32, iz: i32, mask: u32) {
             }
         }
     });
+}
+
+
+// Retain v162's per-tile dependencies. Publishing a river invalidates only
+// the meshes which sampled its island before the calculation completed.
+#[no_mangle]
+pub extern "C" fn missing() {
+    MISSING.with(|m| OUTPUT.with(|o| std::mem::swap(&mut *o.borrow_mut(), &mut *m.borrow_mut())));
+}
+
+// Same priority as HydrologySystem.Dist. The worker runs one pending job
+// between camera updates and yields to incoming messages at each island.
+#[no_mangle]
+pub unsafe extern "C" fn next_island(x: f64, z: f64, limit: f64) -> i32 {
+    REQUESTED.with(|queue| {
+        let mut tasks = queue.take();
+        tasks.retain(|&(gx,gz)| {
+            let item = TerrainSampler::GetCellIsland(gx, gz);
+            !item.is_null() && item.Hydro.get().is_null()
+        });
+        let mut best = 0;
+        let mut nearest = f64::INFINITY;
+        if tasks.is_empty() { return 0; }
+        for (i,&(gx,gz)) in tasks.iter().enumerate() {
+            let island = TerrainSampler::GetCellIsland(gx,gz);
+            let d = ((*island.CenterX.p()-x).hypot(*island.CenterZ.p()-z) - *island.RadiusWorld.p()*1.3).max(0.);
+            if d < nearest { nearest = d; best = i; }
+        }
+        if nearest >= limit {
+            queue.borrow_mut().extend(tasks);
+            return 0;
+        }
+        let (gx,gz) = tasks.remove(best);
+        queue.borrow_mut().extend(tasks);
+        OUTPUT.with(|o| {
+            let mut b = o.borrow_mut();
+            b.clear();
+            b.extend(gx.to_le_bytes());
+            b.extend(gz.to_le_bytes());
+        });
+        1
+    })
+}
+
+// An isolated, short-lived worker runs erosion. The streaming worker only
+// needs to fit the result to the ground, as when loading a native cache.
+#[no_mangle]
+pub unsafe extern "C" fn catchment(gx: i32, gz: i32) {
+    let job = TerrainSampler::GetCellIsland(gx, gz);
+    let hy = IslandHydrology::Compute(&job, 1);
+    let bytes = HydroCache::to_memory(&hy);
+    OUTPUT.with(|o| *o.borrow_mut() = bytes.slice().to_vec());
+}
+#[no_mangle]
+pub unsafe extern "C" fn fit_rivers(gx: i32, gz: i32) -> i32 {
+    let job = TerrainSampler::GetCellIsland(gx, gz);
+    if !job.Hydro.get().is_null() { return 0; }
+    let bytes = OUTPUT.with(|o| Arr::from_slice(&o.borrow()));
+    let hy = HydroCache::from_memory(&job, &bytes);
+    if hy.is_null() { return -1; }
+    IslandHydrology::FitToFinalGround(&hy, &job, 1);
+    *hy.Epoch.p() = *job.Epoch.p();
+    (*HydrologySystem_Done.p()).set((gx, gz), hy.clone());
+    job.Hydro.set(hy);
+    1
 }

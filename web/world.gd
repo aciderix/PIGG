@@ -26,6 +26,12 @@ var expected_tiles := 0
 var loaded := false
 var tiles := {}
 var last_camera := Vector3.ZERO
+var plant_meshes := {}
+var tile_materials := {}
+var height_map: ImageTexture
+var touch_move := Vector3.ZERO
+var controls := 0
+var fps_time := 0
 
 func _ready():
     get_viewport().disable_3d = true
@@ -134,8 +140,45 @@ func add_nature(m):
         group.add_child(child)
         offset += size
 
+func sync_origin():
+    var offset := Vector2(origin.x,origin.z)
+    offset -= (offset/65536.0).round()*65536.0
+    RenderingServer.global_shader_parameter_set("origin_offset",offset)
+    var phases := Vector4()
+    for i in 4:
+        var w: Vector4 = sea.get_shader_parameter(["wave_a","wave_b","wave_c","wave_d"][i])
+        phases[i] = fmod(TAU/w.w*Vector2(w.x,w.y).normalized().dot(Vector2(origin.x,origin.z)),TAU)
+    sea.set_shader_parameter("wave_phase",phases)
+
+# Follow the same 4096 m origin grid and 3072 m threshold as WorldManager.
+func shift_origin():
+    var offset := camera.position.snapped(Vector3(4096,1,4096))
+    offset.y = 0
+    origin += offset
+    last_camera -= offset
+    for node in get_children():
+        if node is Node3D and node != day and node != day.sun:
+            node.position -= offset
+    var rect: Vector4 = sea.get_shader_parameter("heightfield_rect")
+    rect.x -= offset.x
+    rect.y -= offset.z
+    sea.set_shader_parameter("heightfield_rect",rect)
+    sync_origin()
+
+func set_quality(mode: int):
+    # Independent GPU controls. Keep the terrain seed, meshes and source textures.
+    get_viewport().scaling_3d_scale = [0.9,0.75,0.6][mode]
+    get_viewport().msaa_3d = Viewport.MSAA_4X if mode == 0 else Viewport.MSAA_DISABLED
+    day.env.glow_enabled = mode == 0
+    day.sun.shadow_enabled = mode != 2
+    day.sun.directional_shadow_max_distance = 90 if mode == 0 else 28
+    day.sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if mode == 0 else DirectionalLight3D.SHADOW_ORTHOGONAL
+    RenderingServer.directional_shadow_atlas_set_size(4096 if mode == 0 else 1024,true)
+
 func receive(m):
     match m.type:
+        "quality":
+            set_quality(int(m.mode))
         "time":
             day.hour = m.minute / 60.0
             day.paused = m.paused
@@ -145,20 +188,14 @@ func receive(m):
             for child in get_children():
                 if (child is MeshInstance3D or child is MultiMeshInstance3D) and child not in [grid,ring,ocean_floor]: child.queue_free()
             tiles.clear()
+            tile_materials.clear()
             loaded = false
         "view":
             origin = Vector3(round(m.x/4096.0)*4096,0,-round(m.z/4096.0)*4096)
             camera.position = Vector3(m.x,m.y,-m.z)-origin
             last_camera = camera.position
             camera.rotation_degrees = Vector3(1.5,18,0)
-            var offset := Vector2(origin.x,origin.z)
-            offset -= (offset/65536.0).round()*65536.0
-            RenderingServer.global_shader_parameter_set("origin_offset",offset)
-            var phases := Vector4()
-            for i in 4:
-                var w: Vector4 = sea.get_shader_parameter(["wave_a","wave_b","wave_c","wave_d"][i])
-                phases[i] = fmod(TAU/w.w*Vector2(w.x,w.y).normalized().dot(Vector2(origin.x,origin.z)),TAU)
-            sea.set_shader_parameter("wave_phase",phases)
+            sync_origin()
             terrain.set_shader_parameter("h_scale",[1.0,3.0,90.0][int(m.scale)])
             terrain.set_shader_parameter("v_scale",[1.0,3.0,28.0][int(m.scale)])
             terrain.set_shader_parameter("coast_scale",[1.0,3.0,3.0][int(m.scale)])
@@ -166,11 +203,15 @@ func receive(m):
             loaded = true
         "tile":
             var raw := JavaScriptBridge.js_buffer_to_packed_byte_array(m.data)
-            var material := terrain.duplicate() as ShaderMaterial
+            var material: ShaderMaterial = tile_materials.get(m.morph)
+            if not material:
+                material = terrain.duplicate() as ShaderMaterial
+                material.set_shader_parameter("morph_range",Vector2(m.morph*0.55,m.morph*0.97))
+                if tile_materials.size() >= 512: tile_materials.clear()
+                tile_materials[m.morph] = material
             var tile := instance(decode_mesh(raw,8),material)
             tile.position = Vector3(m.x,0,-m.z)-origin
             if m.size <= 64: tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-            material.set_shader_parameter("morph_range",Vector2(m.morph*0.55,m.morph*0.97))
             tiles[m.id] = tile
         "remove":
             if tiles.has(m.id):
@@ -182,7 +223,11 @@ func receive(m):
             image.flip_y()
             image.convert(Image.FORMAT_RH)
             var extent: float = m.cell*512
-            sea.set_shader_parameter("heightfield",ImageTexture.create_from_image(image))
+            if not height_map:
+                height_map = ImageTexture.create_from_image(image)
+                sea.set_shader_parameter("heightfield",height_map)
+            else:
+                height_map.update(image)
             sea.set_shader_parameter("heightfield_rect", Vector4(m.x-origin.x-extent/2,-m.z-origin.z-extent/2,extent,extent))
         "nature":
             add_nature(m)
@@ -195,13 +240,17 @@ func receive(m):
                 patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if m.shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
                 add_child(patch)
                 tiles[m.id] = patch
-            var instances := MultiMesh.new()
-            instances.transform_format = MultiMesh.TRANSFORM_3D
-            instances.use_custom_data = true
-            instances.mesh = load(m.file)
-            instances.instance_count = int(raw.size()/64)
+            var count := int(raw.size()/64)
+            var instances := patch.multimesh
+            if not instances:
+                instances = MultiMesh.new()
+                instances.transform_format = MultiMesh.TRANSFORM_3D
+                instances.use_custom_data = true
+                if not plant_meshes.has(m.file): plant_meshes[m.file] = load(m.file)
+                instances.mesh = plant_meshes[m.file]
+                patch.multimesh = instances
+            if instances.instance_count != count: instances.instance_count = count
             instances.buffer = raw.to_float32_array()
-            patch.multimesh = instances
         "water":
             var raw := JavaScriptBridge.js_buffer_to_packed_byte_array(m.data)
             var node := instance(decode_mesh(raw,0),mist if m.kind == 2 else river)
@@ -219,8 +268,9 @@ func receive(m):
 
 func _process(delta):
     if not bridge: return
-    var start := Time.get_ticks_msec()
-    while Time.get_ticks_msec()-start < 12:
+    # Yield between mesh uploads, particularly on a running scene.
+    var deadline := Time.get_ticks_usec() + (12000 if get_viewport().disable_3d else 2000)
+    while Time.get_ticks_usec() < deadline:
         var message = bridge.next()
         if not message: break
         receive(message)
@@ -232,8 +282,17 @@ func _process(delta):
     if Input.is_physical_key_pressed(KEY_D): movement.x = 1
     if Input.is_physical_key_pressed(KEY_SPACE): movement.y = 1
     if Input.is_physical_key_pressed(KEY_C): movement.y = -1
+    if Time.get_ticks_msec() >= fps_time:
+        bridge.frameRate(Engine.get_frames_per_second())
+        fps_time = Time.get_ticks_msec()+1000
+    var held := int(bridge.buttons)
+    if held != controls:
+        controls = held
+        touch_move = Vector3(int(bool(held&2))-int(bool(held&1)),int(bool(held&16))-int(bool(held&32)),int(bool(held&8))-int(bool(held&4)))
+    movement += touch_move
     var speed := (110.0 if Input.is_key_pressed(KEY_SHIFT) else 35.0)*(1.0+maxf(camera.position.y,0)*0.025)
     camera.position += camera.basis*movement.normalized()*speed*minf(delta,0.1)
+    if absf(camera.position.x)>3072 or absf(camera.position.z)>3072: shift_origin()
     if camera.position.distance_to(last_camera) > 24:
         var pos := camera.position+origin
         if bridge.move(pos.x,pos.y,-pos.z): last_camera = camera.position
@@ -248,6 +307,6 @@ func _process(delta):
     ocean_floor.position.z = camera.position.z
 
 func _unhandled_input(event):
-    if event is InputEventMouseMotion and event.button_mask:
+    if event is InputEventScreenDrag or (event is InputEventMouseMotion and event.button_mask):
         camera.rotation_degrees.y -= event.relative.x*0.2
         camera.rotation_degrees.x = clampf(camera.rotation_degrees.x-event.relative.y*0.2,-89,89)
