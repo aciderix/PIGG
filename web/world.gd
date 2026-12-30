@@ -30,6 +30,9 @@ var last_camera := Vector3.ZERO
 func _ready():
     get_viewport().disable_3d = true
     var config = JSON.parse_string(FileAccess.get_file_as_string("res://v162/settings.json"))
+    # GraphicsQuality.High, including the native viewport's bilinear scale.
+    get_viewport().scaling_3d_scale = 0.9
+    get_viewport().msaa_3d = Viewport.MSAA_4X
     var sky := WorldEnvironment.new()
     sky.environment = load("res://v162/sky.res")
     add_child(sky)
@@ -210,6 +213,7 @@ func receive(m):
             expected_tiles = m.count
         "complete":
             get_viewport().disable_3d = false
+            if minute < 0: day.advance(0.0,camera)
             bridge.rendered(expected_tiles)
             bridge.idle()
 
