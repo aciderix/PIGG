@@ -99,13 +99,13 @@ async function generate(msg) {
     if (scale===2) water(gx,gz);
     vegetation();
     postMessage({type:'complete'});
-    scheduleRivers();
 }
 onmessage = async ({data:m}) => {
     try {
         if (m.type==='generate') await generate(m);
         if (m.type==='catchment') await computeCatchment(m);
         if (m.type==='rivers') return nextRiver();
+        if (m.type==='resume') { awaitingRender=false; scheduleRivers(); }
         if (m.type==='power') { config.economy=m.economy; scheduleRivers(); }
         if (m.type==='move') {
             view=m.position;
@@ -200,11 +200,11 @@ function vegetation() {
 
 // Simulate every island as it enters the game's 6 km hydrology priority area.
 const rivers = new Set();
-let backgroundJob, erosion;
+let backgroundJob, erosion, awaitingRender=true;
 function scheduleRivers(){
     // Prioritize movement. A nested worker computes a single island with the
     // same compiled module. Its memory is released as soon as the cache arrives.
-    if(!view || scale!==2 || erosion || typeof Worker==='undefined')return;
+    if(awaitingRender || !view || scale!==2 || erosion || typeof Worker==='undefined')return;
     clearTimeout(backgroundJob);
     backgroundJob=setTimeout(()=>onmessage({data:{type:'rivers'}}),350);
 }
@@ -236,8 +236,10 @@ function nextRiver(){
             new Uint8Array(core.memory.buffer,ptr,m.data.byteLength).set(new Uint8Array(m.data));
             const fitted=core.fit_rivers(x,z);
             if(fitted<0) throw Error("Cache des rivières incompatible");
-            if(fitted)refreshIsland(x,z);
-            scheduleRivers();
+            if(fitted){
+                awaitingRender=true;
+                refreshIsland(x,z);
+            }else scheduleRivers();
         }catch(e){postMessage({type:'warning',message:String(e)});}
     };
     erosion.postMessage({type:'catchment',moduleCode,config,x,z});

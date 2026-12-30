@@ -1,6 +1,8 @@
 const byId = id => document.getElementById(id);
 let schema, worker, busy = true, count = 0;
-const queue = [];
+// Render input first. Distant water can wait for spare upload time.
+const queue = [], waterUploads = [];
+let firstFrame = true, pendingTime = null, pendingQuality = null;
 const form = byId("form"), canvas=byId('canvas');
 const field = name => byId("p-"+name);
 const groups = ["Archipel","Répartition des îles","Petites îles","Îles moyennes","Grandes îles","Îles géantes","Aspect","Bruit fractal","Bruit des montagnes","Affichage"];
@@ -60,17 +62,21 @@ function generate(){
             return fail("Minimum supérieur au maximum pour "+name);
         }
     }
-    worker?.terminate(); queue.length=0; pending=false; busy=true; count=0;
+    worker?.terminate(); queue.length=0; waterUploads.length=0;
+    firstFrame=true; busy=true; count=0;
     byId('loading').hidden=false;byId('loading').querySelector('.spinner').hidden=false;
     byId('detail').textContent="Calcul local dans ce navigateur";
-    queue.push({type:'clear'},{type:'quality',mode:quality.selectedIndex});
+    queue.push({type:'clear'});
+    pendingQuality={type:'quality',mode:quality.selectedIndex};
     changeTime();
     worker = new Worker("worker.js");
     worker.onerror=e=>fail(e.message);
     worker.onmessage=({data:m})=>{
         if(m.type==='error')return fail(m.message);
         if(m.type==='warning'){console.warn(m.message);return;}
-        if(m.type==='refreshed'){byId('state').textContent='Rust / WASM  ·  '+m.count+' tuiles';return;}
+        if(!firstFrame && (m.type==='water'||m.type==='refreshed')){
+            waterUploads.push(m);return;
+        }
         if(m.type==='status'){byId('step').textContent=m.message;return;}
         if(m.type==="ready")byId("step").textContent="Eau et végétation";
         if(m.type==='tile')byId('detail').textContent=(++count)+" tuiles générées";
@@ -79,7 +85,7 @@ function generate(){
     worker.postMessage({type:'generate',economy:quality.value==='eco',...cfg,values:schema.map(p=>cfg.params[p.name]),blend:cfg.params.beachGrassBlend});
 }
 const hour=byId('hour'), pause=byId('pause');
-let paused=false, pending=false;
+let paused=false;
 function displayTime(minute){
     hour.value=minute;
     byId('clock').value=[Math.floor(minute/60), minute%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -89,9 +95,7 @@ function changeTime(){
     displayTime(minute);
     pause.textContent=paused?'Reprendre':'Pause';
     pause.setAttribute('aria-pressed',String(paused));
-    if(pending) queue.splice(queue.findIndex(m=>m.type==='time'),1);
-    queue.push({type:'time',minute,paused});
-    pending=true;
+    pendingTime={type:'time',minute,paused};
 }
 hour.oninput=()=>{paused=true;changeTime();};
 pause.onclick=()=>{paused=!paused;changeTime();};
@@ -99,24 +103,32 @@ const quality=byId('quality');
 const mode=new URLSearchParams(location.search).get('mode');
 if(['godot','fluide','eco'].includes(mode))quality.value=mode;
 quality.onchange=()=>{
-    queue.unshift({type:'quality',mode:quality.selectedIndex});
+    pendingQuality={type:'quality',mode:quality.selectedIndex};
     worker?.postMessage({type:'power',economy:quality.value==='eco'});
 };
 window.landscape={
     buttons:0,
     frameRate(fps){byId('fps').textContent=fps+' i/s';},
-    showTime(minute){if(!pending)displayTime(minute);},
+    showTime(minute){if(!pendingTime)displayTime(minute);},
     connected(){byId('generate').disabled=false;generate();},
     next(){
-        const message=queue.shift();
-        if(message?.type==='time')pending=false;
+        if(pendingTime){const m=pendingTime;pendingTime=null;return m;}
+        if(pendingQuality){const m=pendingQuality;pendingQuality=null;return m;}
+        const message=queue.shift()||waterUploads.shift();
+        if(message?.type==='refreshed'){
+            worker.postMessage({type:'resume'});
+            return null;
+        }
         return message||null;
     },
     rendered(n){
         byId('loading').hidden=true;
         byId('state').textContent="Rust / WASM  ·  "+n+" tuiles";
     },
-    idle(){busy=false;},
+    idle(){
+        busy=false;
+        if(firstFrame){firstFrame=false;worker.postMessage({type:'resume'});}
+    },
     move(x,y,z){if(busy)return false;busy=true;worker.postMessage({type:'move',position:[x,y,z]});return true;}
 };
 byId('reset').onclick=()=>{form.reset();paused=false;changeTime();};

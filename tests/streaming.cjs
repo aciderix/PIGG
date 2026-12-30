@@ -26,6 +26,7 @@ const assert = require("node:assert/strict");
                     if(m.type==="plants")plants++;
                     if(m.type==="complete"){
                         if(!ready){
+                            worker.postMessage({type:'resume'});
                             ready=performance.now()-start;
                             initial=plants;
                             plants=0;

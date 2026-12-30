@@ -66,7 +66,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       assert.equal(await p.locator("#clock").innerText(), "09:30");
       for (const [minute, name] of [[570, "matin"], [1080, "soir"], [1320, "nuit"]]) {
         await setTime(minute);
-        await p.waitForFunction(() => !pending);
+        await p.waitForFunction(() => !pendingTime);
         await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
         await p.screenshot({ path: "build/" + name + ".png", timeout: 480000 });
         if (minute === 570) {
@@ -79,7 +79,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});
       for(const mode of ["fluide","eco","godot"]){
         await p.selectOption("#quality",mode,{timeout:120000});
-        await p.waitForFunction(()=>queue.length===0, undefined, {timeout:120000});
+        await p.waitForFunction(()=>!pendingQuality, undefined, {timeout:120000});
         assert(await p.locator("#loading").isHidden());
       }
       assert.deepEqual(errors, []);
