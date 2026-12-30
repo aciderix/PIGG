@@ -1,0 +1,12 @@
+/build/
+/dist/
+/godot/.godot/
+/godot/.mono/
+/godot/v162/
+/godot/BakeResources.cs*
+/godot/addons/terraforge/game/native/linux/*.so
+/rust/target/
+__pycache__/
+node_modules/
+.DS_Store
+.env
