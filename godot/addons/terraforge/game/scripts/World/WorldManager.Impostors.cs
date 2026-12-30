@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Phase 2 of the trial plan (v130, docs/essais/phase2.md): the far trees as impostors. On the Mali-G57 the far trees
     /// cost by their vertices (at the player's v129 spot, 3,368 far maples covered 9,760 pixels but 182,000 vertices): each
     /// tree's crossed planes (16 to 54 vertices) become one quad turned toward the camera with the baked view nearest to
     /// the direction it is seen from, and a horizontal quad with the view from above (8 vertices, one layer of pixels;
-    /// foliage_impostor.gdshader, atlases and Godot/vegetation/impostors.json by td2 impostors). The far stands (layers 4
+    /// foliage_impostor.gdshader, atlases and Godot/vegetation/impostors.json by terraforge impostors). The far stands (layers 4
     /// and 5) keep their picture of a stand on one card turned toward the camera instead of two crossed ones.
     /// The benchmark measures the vegetation in parts (SetVegPartShown). Measured by the player against the crossed planes
     /// (v130: −5.3 ms a frame) and adopted in v131 (« Forêt de loin ok »).
@@ -94,7 +94,7 @@ namespace TreasureDigger.World
             m.SetShaderParameter("albedo_tex", albedo);
             // Palm impostors are baked from the real albedo (unlit): no extra darkening. The side views darker than the
             // crossed planes' tints: those planes, two-sided, had their normal turned down on their back faces (Godot flips
-            // it), about half of them dark; the impostor faces the camera (the top view, never flipped, keeps its tint). Shades measured against v129 on three views (td2 probe, the
+            // it), about half of them dark; the impostor faces the camera (the top view, never flipped, keeps its tint). Shades measured against v129 on three views (terraforge probe, the
             // tree pixels' mean colour within 7 %; TD_IMPOSTOR_SHADE / TD_IMPOSTOR_SHADE_PALM / TD_IMPOSTOR_BACK to try).
             m.SetShaderParameter("tint", palm ? new Color(0.92f, 0.95f, 0.85f) : new Color(0.8f, 0.82f, 0.72f));
             m.SetShaderParameter("side_shade", palm ? ImpostorShadePalm : ImpostorShade);

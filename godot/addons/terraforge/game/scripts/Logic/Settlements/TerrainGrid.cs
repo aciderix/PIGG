@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace TreasureDigger.Logic.Settlements
+namespace TerraForge.Logic.Settlements
 {
     /// <summary>
     /// The terrain of a settlement area sampled on a regular grid, in the plan's frame (metres, x east, y north,

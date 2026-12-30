@@ -4,7 +4,7 @@
     <!-- Godot 4.5 to 4.7 Android export templates require .NET 9 -->
     <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <RootNamespace>TreasureDigger</RootNamespace>
+    <RootNamespace>TerraForge</RootNamespace>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

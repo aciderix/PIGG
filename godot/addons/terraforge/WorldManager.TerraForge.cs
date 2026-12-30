@@ -1,7 +1,7 @@
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World;
+namespace TerraForge.World;
 
 public partial class WorldManager
 {

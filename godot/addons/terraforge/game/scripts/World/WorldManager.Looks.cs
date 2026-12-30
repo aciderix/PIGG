@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Ambiances (v118, proposals to the player after his AI « vision » images, docs/VISION.md): the light, colours, sky
@@ -382,7 +382,7 @@ namespace TreasureDigger.World
         private Vector3 _roomSkyShown = new(-1f, -1f, -1f), _roomLampShown = new(-1f, -1f, -1f);
 
         // the light inside the houses (v120): by day the sky's share and the warm one's (the lamps and the sun coming in by
-        // the windows), as measured on a laid inside against the room painted behind the same window (td2 probe, TD_NOINT,
+        // the windows), as measured on a laid inside against the room painted behind the same window (terraforge probe, TD_NOINT,
         // PROBE_HOURS); at night the lamps of a house lit then, NightLampBoost times brighter (its windows then glow against
         // the moonlit walls), and the painted room's lamp light matched to them
         private const float LampShare = 0.45f, DayGain = 1.1f, NightLampPainted = 1.1f, NightLampBoost = 3f, LampEnergy = 1.1f;

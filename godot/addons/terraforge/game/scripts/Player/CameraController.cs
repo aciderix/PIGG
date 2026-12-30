@@ -1,9 +1,9 @@
 using Godot;
-using TreasureDigger.Logic;
-using TreasureDigger.World;
+using TerraForge.Logic;
+using TerraForge.World;
 using Mathf = Godot.Mathf;
 
-namespace TreasureDigger.Player
+namespace TerraForge.Player
 {
     /// <summary>
     /// Port of the Unity BoatController (free camera + boat mode) for keyboard/mouse AND touch.

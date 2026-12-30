@@ -1,8 +1,8 @@
 using System;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>Raw mesh arrays (thread-safe to build: Godot.Vector3 is a plain struct).</summary>
     public sealed class MeshArrays

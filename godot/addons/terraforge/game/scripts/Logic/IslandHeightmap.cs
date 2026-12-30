@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
 /// <summary>Port of the Unity IslandHeightmap (same operations, same order), with the step
 /// discontinuities of the original smoothed (marked "Godot port fix").</summary>

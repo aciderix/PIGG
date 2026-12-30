@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using Godot;
-using TreasureDigger.World;
+using TerraForge.World;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The Rust engine (rust/, docs/RUST.md): the same generation and loading as this C#, from which tools/cs2rs carries it over,
@@ -118,9 +118,9 @@ namespace TreasureDigger.Logic
             if (!Wanted) { Why = "choisi"; return; }
             try
             {
-                if (!ClassDB.ClassExists("Td2Native")) { Why = "bibliothèque absente"; return; }
+                if (!ClassDB.ClassExists("TerraForgeNative")) { Why = "bibliothèque absente"; return; }
                 if (!Begin()) return;
-                _lib = ClassDB.Instantiate("Td2Native").AsGodotObject();
+                _lib = ClassDB.Instantiate("TerraForgeNative").AsGodotObject();
                 long[] f = _lib.Call("api").AsInt64Array();
                 _call = (delegate* unmanaged[Cdecl]<int, byte*, long, byte**, long*, long*, int>)f[0];
                 _free = (delegate* unmanaged[Cdecl]<byte*, long, long, void>)f[1];
@@ -131,7 +131,7 @@ namespace TreasureDigger.Logic
                 int[] sizes = r.Bulk<int>();
                 r.Free();
                 if (version != Version) { Why = $"version {version} au lieu de {Version}"; return; }
-                if (!sizes.AsSpan().SequenceEqual(Sizes)) { Why = "structures différentes (à recompiler : td2 rust)"; return; }
+                if (!sizes.AsSpan().SequenceEqual(Sizes)) { Why = "structures différentes (à recompiler : terraforge rust)"; return; }
                 Why = arch;
                 Present = true;
                 // (the doors it numbers apart from the C#'s)
@@ -210,7 +210,7 @@ namespace TreasureDigger.Logic
             if (Call(ARRAYS, ref w, "tableaux", out var r)) r.Free();
         }
 
-        /// <summary>A mesh from the engine (rust/td2-core/src/hand.rs): made there, or its arrays.</summary>
+        /// <summary>A mesh from the engine (rust/terraforge-core/src/hand.rs): made there, or its arrays.</summary>
         internal static MeshArrays G_Ref_MeshArrays(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;

@@ -3,11 +3,11 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 using Godot;
-using TreasureDigger.Logic;
-using TreasureDigger.Player;
+using TerraForge.Logic;
+using TerraForge.Player;
 using Mathf = Godot.Mathf;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// World orchestration: generation jobs on low-priority worker threads, quadtree terrain,
@@ -77,7 +77,7 @@ namespace TreasureDigger.World
         /// one great forest round the middle slopes, clearings, the coast more open, the high mountain bare), TD_GEN=canopee,reelle.</summary>
         public int CanopyMode { get; private set; } = !GenExperiments.Flags.Contains("canopee") ? 0
             : GenExperiments.Flags.Contains("reelle") ? 3 : GenExperiments.Flags.Contains("dense") ? 2 : 1;
-        /// <summary>(calibration of the trial, td2 probe) TD_CANOPY_CAL=2: the crowns' average at any distance; 3: the crowns
+        /// <summary>(calibration of the trial, terraforge probe) TD_CANOPY_CAL=2: the crowns' average at any distance; 3: the crowns
         /// one by one at any distance; to compare the two on the same view.</summary>
         private static readonly float CanopyCal = float.TryParse(System.Environment.GetEnvironmentVariable("TD_CANOPY_CAL"),
             System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float cc) ? cc : 0f;
@@ -327,7 +327,7 @@ namespace TreasureDigger.World
                 SkeletonRelief.CacheDir = ProjectSettings.GlobalizePath("user://relief_cache");
             }
             // Trial "squelette" (the « Relief » button): the Île Mère's relief made like the real islands'; the worlds made
-            // ahead ship with the game (res://addons/terraforge/game/data/relief, td2 relief), the others are made at their first visit.
+            // ahead ship with the game (res://addons/terraforge/game/data/relief, terraforge relief), the others are made at their first visit.
             // (the rugged coast is no longer one of the reliefs offered, v137: a phone left on it comes back to the plain one;
             // nor the trial "spectaculaire", v140, the player's « nimp »; since v142 the relief picker offers the game's
             // relief, its three « pistes », « jeu + réel » and the real islands', phase3.md 2.26: the one chosen last)

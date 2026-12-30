@@ -1,9 +1,9 @@
 using System;
 using System.Threading.Tasks;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// (v152, the forest trial's modes; docs/essais/forets.md section 9) The forests' climate on the start island: the rain the

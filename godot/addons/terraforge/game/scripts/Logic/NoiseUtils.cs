@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>Exact port of the Unity NoiseUtils (same LUT, same hash, same PRNG).</summary>
     public static class NoiseUtils

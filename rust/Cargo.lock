@@ -143,31 +143,31 @@ dependencies = [
 ]
 
 [[package]]
-name = "td2-core"
+name = "terraforge-core"
 version = "0.1.0"
 dependencies = [
- "td2-rt",
+ "terraforge-rt",
 ]
 
 [[package]]
-name = "td2-godot"
+name = "terraforge-godot"
 version = "0.1.0"
 dependencies = [
  "godot",
- "td2-core",
- "td2-rt",
+ "terraforge-core",
+ "terraforge-rt",
 ]
 
 [[package]]
-name = "td2-libm"
+name = "terraforge-libm"
 version = "0.1.0"
 
 [[package]]
-name = "td2-rt"
+name = "terraforge-rt"
 version = "0.1.0"
 dependencies = [
  "flate2",
- "td2-libm",
+ "terraforge-libm",
 ]
 
 [[package]]

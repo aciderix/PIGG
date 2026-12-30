@@ -1,7 +1,7 @@
 using System;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.Logic.Settlements
+namespace TerraForge.Logic.Settlements
 {
     /// <summary>
     /// The « décor riche » (docs/MEGAPACK.md): the places dressed with the mega pack: the houses' walls, openings, balconies,

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The day (v119). The player, on the v118 ambiances: « brumeuse c'est petit matin, actuelle matin, tropicale midi,

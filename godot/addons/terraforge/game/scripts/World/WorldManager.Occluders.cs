@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     public partial class WorldManager
     {

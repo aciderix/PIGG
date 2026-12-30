@@ -1,4 +1,4 @@
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>Same values as the Unity GameConstants (Unity world units == Godot meters).</summary>
     public static class GameConstants

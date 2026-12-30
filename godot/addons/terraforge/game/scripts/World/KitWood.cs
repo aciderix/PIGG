@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic.Settlements;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The boards of the kit's two wood textures (planks, layer 3; dark wood, layer 4), as tools/textures/textures.py
@@ -21,7 +21,7 @@ namespace TreasureDigger.World
         // same for all its buildings and its walkways, piers and decks (no longer a little of each building's own: the
         // huts of a village on stilts came out of two woods, its walkways of a third), a landmark's a step better, a
         // shed's or a shelter's a step worse, a ruin's two. The kinds, best to worst (town_kit.gdshader: layer 14 + kind;
-        // tools/assets td2_assets.py planks): 1 new, pale; 0 the player's planks; 2 sawn, brown; 3 weathered, grey; 4 worn
+        // tools/assets terraforge_assets.py planks): 1 new, pale; 0 the player's planks; 2 sawn, brown; 3 weathered, grey; 4 worn
         // and stained; 5 dirty, rotting.
         private static readonly byte[] ByRank = { 1, 0, 2, 3, 4, 5 };
 

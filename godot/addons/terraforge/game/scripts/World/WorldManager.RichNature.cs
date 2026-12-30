@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
-using TreasureDigger.Logic;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic;
+using TerraForge.Logic.Settlements;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The mega pack in the wild, round the camera (docs/MEGAPACK.md): NaturePlacement lays each square of 64 m on a worker

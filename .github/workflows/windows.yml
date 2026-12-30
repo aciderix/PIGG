@@ -1,0 +1,31 @@
+name: Vérifier Godot sous Windows
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["godot/**", "rust/**", ".github/workflows/windows.yml", "tools/windows.ps1", "tests/smoke.gd"]
+permissions:
+  contents: read
+jobs:
+  godot:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Compiler et exécuter la scène avec la DLL Rust
+        run: ./tools/windows.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: godot/addons/terraforge/game/native/windows/terraforge.dll
+          if-no-files-found: error
+          retention-days: 7

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Adaptive terrain: a quadtree of square nodes, each a (N+1)^2 height grid. Nodes close to the camera
@@ -15,7 +15,7 @@ namespace TreasureDigger.World
     /// </summary>
     public sealed class TerrainQuadtree
     {
-        private static readonly bool SteepBoost = TreasureDigger.Logic.GenExperiments.Flags.Contains("steepboost");
+        private static readonly bool SteepBoost = TerraForge.Logic.GenExperiments.Flags.Contains("steepboost");
         public sealed class QNode
         {
             public int Level;

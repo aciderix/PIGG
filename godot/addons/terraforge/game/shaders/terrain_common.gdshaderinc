@@ -91,8 +91,8 @@ const vec3 M_GRASS = vec3(0.330, 0.310, 0.056), M_PLAIN = vec3(0.545, 0.409, 0.1
 // means over the share of the palette the player's own photos had, so relock lays the palette's part as before and the
 // photos bring their own grain, light and volume; the others are their textures' sRGB means)
 
-// Real-world size of one texture tile per layer (m, powers of two: periods divide 65536 m). (td2 assets fit lays a
-// texture at its own size in these tiles: SOL_TILE, tools/assets/td2_assets.py.)
+// Real-world size of one texture tile per layer (m, powers of two: periods divide 65536 m). (terraforge assets fit lays a
+// texture at its own size in these tiles: SOL_TILE, tools/assets/terraforge_assets.py.)
 float layer_scale(float layer) {
 	if (layer >= L_CLIFF) return 16.0;
 	if (layer >= L_ROCK) return 8.0;
@@ -506,9 +506,9 @@ float forest_real_value(float big, float raw, float h) {
 	float q = 1.0 / (1.0 + exp((0.498 - 0.8 * big - 0.2 * raw) * 12.5));
 	return smoothstep(-0.12, 0.06, forest_share(h) - q);
 }
-// The crowns as their impostors draw them (albedo, linear light): the atlas's views (their leaves' mean colour, td2
+// The crowns as their impostors draw them (albedo, linear light): the atlas's views (their leaves' mean colour, terraforge
 // impostors) x the impostor's tint and shading (foliage_impostor.gdshader, WorldManager.Impostors); set against the
-// impostors on the same views (td2 probe, docs/essais/forets.md). (v151: the pines' and maples' impostors retinted in the
+// impostors on the same views (terraforge probe, docs/essais/forets.md). (v151: the pines' and maples' impostors retinted in the
 // trial's modes to the near trees' colour, WorldManager.FarTreeTint: these by the same ratios. v152: in the leaves' real hue,
 // leaf_recolour by WorldManager.LeafHueMix: the pines' by half, the maples' by 0.9, the palms' by 0.75 in PALM_HUE; and as
 // the impostors, x 0.72 (look_gain): the near trees darker inside since v152, the same trees drawn either way at noon, 3 views,

@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The real high island each world takes as its model (docs/essais/phase3.md, section 2.19; the player: « un type par

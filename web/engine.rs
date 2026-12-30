@@ -1,6 +1,6 @@
 // One instance per world. Exports are called serially from one Web Worker.
 use std::cell::RefCell;
-use td2_core::r#gen::prelude::*;
+use terraforge_core::r#gen::prelude::*;
 thread_local! {
     static REQUESTED: RefCell<Vec<(i32,i32)>> = const { RefCell::new(Vec::new()) };
     static MISSING: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
@@ -21,7 +21,7 @@ pub extern "C" fn set_param(index: usize, value: f32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn start(x: f32, z: f32, relief: i32, scale: i32) -> i32 {
-    *td2_core::hand::ASK_HYDRO.lock().unwrap() = Some(|x,z| {
+    *terraforge_core::hand::ASK_HYDRO.lock().unwrap() = Some(|x,z| {
         REQUESTED.with(|queue| queue.borrow_mut().push((x,z)));
     });
     let p = WorldParams::make();
@@ -38,7 +38,7 @@ pub unsafe extern "C" fn start(x: f32, z: f32, relief: i32, scale: i32) -> i32 {
             Some(($name.into(), Arr::from_vec(include_bytes!($name).to_vec())))
         };
     }
-    *td2_core::hand::BUNDLED.lock().unwrap() = match relief {
+    *terraforge_core::hand::BUNDLED.lock().unwrap() = match relief {
         2 => bundled!("relief_12345-67890_v6_piste2r3.bin"),
         3 => bundled!("relief_12345-67890_v6_piste3.bin"),
         4 => bundled!("relief_12345-67890_v6_jeureel.bin"),
@@ -245,7 +245,7 @@ pub extern "C" fn settings(id: i32) -> i32 {
     if !matches!(id, 0 | 8 | 9) {
         return 2;
     }
-    OUTPUT.with(|o| td2_core::api::call(id, &o.borrow(), &mut Vec::new()))
+    OUTPUT.with(|o| terraforge_core::api::call(id, &o.borrow(), &mut Vec::new()))
 }
 #[no_mangle]
 pub unsafe extern "C" fn plants(layer: i32, x: f64, z: f64, size: f64, spacing: f64) {
@@ -326,7 +326,7 @@ pub extern "C" fn mount() -> i32 {
             });
             b = &b[a + n..];
         }
-        *td2_rt::par::READ.lock().unwrap() = Some(resource);
+        *terraforge_rt::par::READ.lock().unwrap() = Some(resource);
         0
     })
 }

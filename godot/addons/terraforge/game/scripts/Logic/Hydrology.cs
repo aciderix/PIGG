@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>One river from its source (or a tributary junction) down to the sea, a lake or a junction.</summary>
     public sealed class RiverLine
@@ -888,8 +888,8 @@ namespace TreasureDigger.Logic
         /// centimetres over a level bottom) or ran on to the ribbon's straight border.
         /// </summary>
         public static float BankWobble(double x, double z)
-            => TreasureDigger.World.NoiseTextures.LatticeNoise(x / 8.0, z / 8.0, 3) * 0.65f
-             + TreasureDigger.World.NoiseTextures.LatticeNoise(x / 4.0 + 37.0, z / 4.0 + 11.0, 3) * 0.35f;
+            => TerraForge.World.NoiseTextures.LatticeNoise(x / 8.0, z / 8.0, 3) * 0.65f
+             + TerraForge.World.NoiseTextures.LatticeNoise(x / 4.0 + 37.0, z / 4.0 + 11.0, 3) * 0.35f;
 
         /// <summary>
         /// The carved bed's half width with its banks' wobble (<paramref name="wob"/> = <see cref="BankWobble"/>): -25% to
@@ -906,8 +906,8 @@ namespace TreasureDigger.Logic
             float h = half + (0.6f * wob - 0.25f) * Math.Min(half, 6f);
             if (half > 6f)
             {
-                float n32 = TreasureDigger.World.NoiseTextures.LatticeNoise(x / 32.0 + 71.0, z / 32.0 + 23.0, 3);
-                float n16 = TreasureDigger.World.NoiseTextures.LatticeNoise(x / 16.0 + 13.0, z / 16.0 + 57.0, 3);
+                float n32 = TerraForge.World.NoiseTextures.LatticeNoise(x / 32.0 + 71.0, z / 32.0 + 23.0, 3);
+                float n16 = TerraForge.World.NoiseTextures.LatticeNoise(x / 16.0 + 13.0, z / 16.0 + 57.0, 3);
                 h += ((n32 - 0.5f) * 2f * Math.Min(0.12f * half, 8f) + (n16 - 0.5f) * 2f * Math.Min(0.06f * half, 4f))
                      * SmoothStep(6f, 20f, half);
             }

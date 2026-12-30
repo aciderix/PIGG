@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Trial "squelette" (docs/essais/phase3.md, sections 2.9 to 2.15): the Île Mère's relief built the way the real high
@@ -80,7 +80,7 @@ namespace TreasureDigger.Logic
             public double LacCratere = 1.0;          // ... and of a small crater lake on its floor (always: the Fort de l'Œil)
             public double Dechiquete = 0.0;          // the chance of a rugged coast (rias, lava deltas)
             public double LongueurMaxM = 76000.0;    // the outline no longer than this (nine real islands in ten)
-            // forme 5 (section 2.17): the shapes measured on the real islands (td2 reel volcans, section 2.16)
+            // forme 5 (section 2.17): the shapes measured on the real islands (terraforge reel volcans, section 2.16)
             public double CaldeiraProfMin = 0.05, CaldeiraProfMax = 0.10;     // depth under the rim's median / width (0.06-0.09)
             public double CaldeiraParoiMinDeg = 42.0, CaldeiraParoiMaxDeg = 52.0;   // the walls slide back beyond (p90 40-57)
             public double ConeInterieur = 0.65;      // the chance of a young cone inside the caldera (Teide, Pico do Fogo)
@@ -334,7 +334,7 @@ namespace TreasureDigger.Logic
             if (piste >= 2) jeuReel = false;
             string file = key + ".bin";
             // (the probes only: TD_RELIEF_FICHIER=path, a relief file put in the world's place, a real island's from
-            // td2 reel vers-jeu: seen in the game's own light, at the same points of view, phase3.md section 2.21)
+            // terraforge reel vers-jeu: seen in the game's own light, at the same points of view, phase3.md section 2.21)
             if (Environment.GetEnvironmentVariable("TD_RELIEF_FICHIER") is { Length: > 0 } other && File.Exists(other))
             {
                 var r = Decode(File.ReadAllBytes(other));
@@ -380,7 +380,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>The Île Mère's relief of a world, made from its seed (what the game makes, or ships made ahead:
-        /// PROBE_MODE=relief PROBE_RELIEF_WORLDS, td2 relief): its real model island drawn from the seed and set on the
+        /// PROBE_MODE=relief PROBE_RELIEF_WORLDS, terraforge relief): its real model island drawn from the seed and set on the
         /// settings (<see cref="IslandModels"/>). <paramref name="rugged"/>: its coast rugged (by default as the « Relief »
         /// button is now). <paramref name="tweak"/>: a probe's trial of the settings, made from the settings as they are,
         /// without a model (tools/reel/calibre_types.py measures the generator itself), unless <paramref name="model"/>
@@ -2207,7 +2207,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>A caldera at the young volcano's top (Las Cañadas, Chã das Caldeiras, Sete Cidades, Karthala, the
-        /// Galápagos), shaped as the real collapse calderas measure (td2 reel volcans, phase3.md 2.16 and 2.17): an uneven
+        /// Galápagos), shaped as the real collapse calderas measure (terraforge reel volcans, phase3.md 2.16 and 2.17): an uneven
         /// oval with scalloped walls, as deep as 5 to 10 % of its width below its rim's median (0.06 to 0.09 measured: the
         /// floor stays high on the volcano), a flat floor that drains through a breach at the rim's lowest point and a gorge
         /// down the flank, walls slid back to 42-52 degrees at most (33 to 47 degrees typically, 40 to 57 at their steepest);

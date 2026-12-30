@@ -1,7 +1,7 @@
-// Written by tools/cs2rs (`td2 rust gen`): not to be edited here. The Rust half: rust/td2-core/src/gen/wire.rs.
+// Written by tools/cs2rs (`terraforge rust gen`): not to be edited here. The Rust half: rust/terraforge-core/src/gen/wire.rs.
 using System.Runtime.CompilerServices;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     public static unsafe partial class Native
     {
@@ -33,7 +33,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineCheck.Maths by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineCheck_Maths(int seed, out global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> __result)
+        public static bool EngineCheck_Maths(int seed, out global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -49,7 +49,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineCheck.Vectors by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineCheck_Vectors(int seed, out global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> __result)
+        public static bool EngineCheck_Vectors(int seed, out global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -65,7 +65,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineCheck.Draws by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineCheck_Draws(int seed, out global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> __result)
+        public static bool EngineCheck_Draws(int seed, out global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -81,7 +81,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineCheck.Texts by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineCheck_Texts(int seed, out global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> __result)
+        public static bool EngineCheck_Texts(int seed, out global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -114,7 +114,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineCheck.Rivers by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineCheck_Rivers(int gx, int gz, out global::TreasureDigger.Logic.IslandHydrology __result)
+        public static bool EngineCheck_Rivers(int gx, int gz, out global::TerraForge.Logic.IslandHydrology __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -131,7 +131,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.Species by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_Species(global::System.Collections.Generic.List<global::TreasureDigger.World.VegSpecies> list)
+        public static bool EngineWork_Species(global::System.Collections.Generic.List<global::TerraForge.World.VegSpecies> list)
         {
             var __w = new Out(64);
             P_List_Ref_VegSpecies(ref __w, list);
@@ -141,7 +141,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>TownKit.Take by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool TownKit_Take(global::System.Collections.Generic.Dictionary<string, int> index, global::System.Collections.Generic.List<global::TreasureDigger.World.TownKit.Piece[]> data)
+        public static bool TownKit_Take(global::System.Collections.Generic.Dictionary<string, int> index, global::System.Collections.Generic.List<global::TerraForge.World.TownKit.Piece[]> data)
         {
             var __w = new Out(64);
             P_Dict_Str_i32(ref __w, index);
@@ -176,7 +176,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>PlaceGrounds.Lay by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool PlaceGrounds_Lay(global::TreasureDigger.Logic.PlaceGround g)
+        public static bool PlaceGrounds_Lay(global::TerraForge.Logic.PlaceGround g)
         {
             var __w = new Out(64);
             P_Ref_PlaceGround(ref __w, g);
@@ -261,7 +261,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.Node by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_Node(double cx, double cz, double size, int n, int occluder, int slowMs, bool whole, out global::TreasureDigger.World.EngineWork.NodeResult __result)
+        public static bool EngineWork_Node(double cx, double cz, double size, int n, int occluder, int slowMs, bool whole, out global::TerraForge.World.EngineWork.NodeResult __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -302,7 +302,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.Water by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_Water(int gx, int gz, double ax, double az, out global::TreasureDigger.World.HydroMesh.Result __result)
+        public static bool EngineWork_Water(int gx, int gz, double ax, double az, out global::TerraForge.World.HydroMesh.Result __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -321,7 +321,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.Plants by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_Plants(int layer, double x0, double z0, double size, double spacing, out global::TreasureDigger.World.VegetationPlacement.Result __result)
+        public static bool EngineWork_Plants(int layer, double x0, double z0, double size, double spacing, out global::TerraForge.World.VegetationPlacement.Result __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -358,7 +358,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.Wild by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_Wild(long ix, long iz, out global::TreasureDigger.World.NaturePlacement.Square __result)
+        public static bool EngineWork_Wild(long ix, long iz, out global::TerraForge.World.NaturePlacement.Square __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -375,7 +375,7 @@ namespace TreasureDigger.Logic
         }
 
         /// <summary>EngineWork.WildMesh by the Rust engine; false: not done (absent, or it stopped).</summary>
-        public static bool EngineWork_WildMesh(global::TreasureDigger.World.KitChunk chunk, int ring, int q, out global::TreasureDigger.World.MeshArrays __result)
+        public static bool EngineWork_WildMesh(global::TerraForge.World.KitChunk chunk, int ring, int q, out global::TerraForge.World.MeshArrays __result)
         {
             __result = default;
             var __w = new Out(64);
@@ -392,52 +392,52 @@ namespace TreasureDigger.Logic
             finally { __r.Free(); }
         }
 
-        private static readonly int[] Sizes = { sizeof(global::TreasureDigger.Logic.CellClassification.CellInfo), sizeof(global::TreasureDigger.Logic.DeltaLobe), sizeof(global::TreasureDigger.Logic.IslandHydrology.Seg), sizeof(global::TreasureDigger.Logic.IslandLocalParams), sizeof(global::TreasureDigger.Logic.IslandSurface), sizeof(global::TreasureDigger.World.KitOpening), sizeof(global::TreasureDigger.World.MegaPack.Level), sizeof(global::TreasureDigger.Logic.MistPoint), sizeof(global::TreasureDigger.Logic.MountainUtils.MountainPreset), sizeof(global::TreasureDigger.Logic.MountainUtils.MountainResult), sizeof(global::TreasureDigger.Logic.TerrainSampler.HydroInfo), sizeof(global::TreasureDigger.World.WalkMap.Tri), sizeof(global::TreasureDigger.Logic.Waterfall), sizeof(global::TreasureDigger.Logic.WorldSeed) };
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Tiles")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.HydroMesh.Tile> A_HydroMesh_Result_Tiles(global::TreasureDigger.World.HydroMesh.Result o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Falls")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.Logic.Waterfall> A_IslandHydrology_Falls(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Lobes")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.Logic.DeltaLobe> A_IslandHydrology_Lobes(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Mists")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.Logic.MistPoint> A_IslandHydrology_Mists(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Rivers")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.Logic.RiverLine> A_IslandHydrology_Rivers(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bItems")] private static extern ref int[] A_IslandHydrology__bItems(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bSize")] private static extern ref double A_IslandHydrology__bSize(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bStart")] private static extern ref int[] A_IslandHydrology__bStart(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bn")] private static extern ref int A_IslandHydrology__bn(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_falls")] private static extern ref global::TreasureDigger.Logic.Waterfall[] A_IslandHydrology__falls(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_rivAlong")] private static extern ref float[][] A_IslandHydrology__rivAlong(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_rivLevel")] private static extern ref float[][] A_IslandHydrology__rivLevel(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_segs")] private static extern ref global::TreasureDigger.Logic.IslandHydrology.Seg[] A_IslandHydrology__segs(global::TreasureDigger.Logic.IslandHydrology o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Id")] private static extern ref string A_IslandModels_Model_Id(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Name")] private static extern ref string A_IslandModels_Model_Name(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Type")] private static extern ref string A_IslandModels_Model_Type(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "TypeLabel")] private static extern ref string A_IslandModels_Model_TypeLabel(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Z")] private static extern ref double A_IslandModels_Model_Z(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "ZMax")] private static extern ref double A_IslandModels_Model_ZMax(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "ZMin")] private static extern ref double A_IslandModels_Model_ZMin(global::TreasureDigger.Logic.IslandModels.Model o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Geo")] private static extern ref global::TreasureDigger.World.KitGeo A_KitChunk_Geo(global::TreasureDigger.World.KitChunk o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Insts")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.KitInst> A_KitChunk_Insts(global::TreasureDigger.World.KitChunk o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "QuarterExtra")] private static extern ref float[] A_KitChunk_QuarterExtra(global::TreasureDigger.World.KitChunk o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Centre")] private static extern ref global::System.Collections.Generic.List<global::System.Numerics.Vector2> A_KitGeo_Centre(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "MidOnly")] private static extern ref global::System.Collections.Generic.List<bool> A_KitGeo_MidOnly(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "N")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector3> A_KitGeo_N(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "NearOnly")] private static extern ref global::System.Collections.Generic.List<bool> A_KitGeo_NearOnly(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Paint")] private static extern ref global::System.Collections.Generic.List<float> A_KitGeo_Paint(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Tint")] private static extern ref global::System.Collections.Generic.List<global::Godot.Color> A_KitGeo_Tint(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Uv")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector2> A_KitGeo_Uv(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Uv2")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector2> A_KitGeo_Uv2(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "V")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector3> A_KitGeo_V(global::TreasureDigger.World.KitGeo o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Openings")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.KitOpening> A_KitHouse_Openings(global::TreasureDigger.World.KitHouse o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "H")] private static extern ref float[] A_SkeletonRelief_H(global::TreasureDigger.Logic.SkeletonRelief o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "N")] private static extern ref int A_SkeletonRelief_N(global::TreasureDigger.Logic.SkeletonRelief o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_hash")] private static extern ref ulong A_SkeletonRelief__hash(global::TreasureDigger.Logic.SkeletonRelief o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_steep")] private static extern ref float A_TerrainNodeData__steep(global::TreasureDigger.Logic.TerrainNodeData o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Inner")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap> A_WalkMap_Inner(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Open")] private static extern ref global::System.Collections.Generic.HashSet<int> A_WalkMap_Open(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_floorGrid")] private static extern ref global::System.Collections.Generic.Dictionary<(int, int), global::System.Collections.Generic.List<int>> A_WalkMap__floorGrid(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_floors")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Tri> A_WalkMap__floors(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_near")] private static extern ref global::System.Collections.Generic.List<int> A_WalkMap__near(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_seen")] private static extern ref global::System.Collections.Generic.HashSet<int> A_WalkMap__seen(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_solidGrid")] private static extern ref global::System.Collections.Generic.Dictionary<(int, int), global::System.Collections.Generic.List<int>> A_WalkMap__solidGrid(global::TreasureDigger.World.WalkMap o);
-        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_solids")] private static extern ref global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Solid> A_WalkMap__solids(global::TreasureDigger.World.WalkMap o);
+        private static readonly int[] Sizes = { sizeof(global::TerraForge.Logic.CellClassification.CellInfo), sizeof(global::TerraForge.Logic.DeltaLobe), sizeof(global::TerraForge.Logic.IslandHydrology.Seg), sizeof(global::TerraForge.Logic.IslandLocalParams), sizeof(global::TerraForge.Logic.IslandSurface), sizeof(global::TerraForge.World.KitOpening), sizeof(global::TerraForge.World.MegaPack.Level), sizeof(global::TerraForge.Logic.MistPoint), sizeof(global::TerraForge.Logic.MountainUtils.MountainPreset), sizeof(global::TerraForge.Logic.MountainUtils.MountainResult), sizeof(global::TerraForge.Logic.TerrainSampler.HydroInfo), sizeof(global::TerraForge.World.WalkMap.Tri), sizeof(global::TerraForge.Logic.Waterfall), sizeof(global::TerraForge.Logic.WorldSeed) };
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Tiles")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.HydroMesh.Tile> A_HydroMesh_Result_Tiles(global::TerraForge.World.HydroMesh.Result o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Falls")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.Logic.Waterfall> A_IslandHydrology_Falls(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Lobes")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.Logic.DeltaLobe> A_IslandHydrology_Lobes(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Mists")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.Logic.MistPoint> A_IslandHydrology_Mists(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Rivers")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.Logic.RiverLine> A_IslandHydrology_Rivers(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bItems")] private static extern ref int[] A_IslandHydrology__bItems(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bSize")] private static extern ref double A_IslandHydrology__bSize(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bStart")] private static extern ref int[] A_IslandHydrology__bStart(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_bn")] private static extern ref int A_IslandHydrology__bn(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_falls")] private static extern ref global::TerraForge.Logic.Waterfall[] A_IslandHydrology__falls(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_rivAlong")] private static extern ref float[][] A_IslandHydrology__rivAlong(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_rivLevel")] private static extern ref float[][] A_IslandHydrology__rivLevel(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_segs")] private static extern ref global::TerraForge.Logic.IslandHydrology.Seg[] A_IslandHydrology__segs(global::TerraForge.Logic.IslandHydrology o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Id")] private static extern ref string A_IslandModels_Model_Id(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Name")] private static extern ref string A_IslandModels_Model_Name(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Type")] private static extern ref string A_IslandModels_Model_Type(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "TypeLabel")] private static extern ref string A_IslandModels_Model_TypeLabel(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Z")] private static extern ref double A_IslandModels_Model_Z(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "ZMax")] private static extern ref double A_IslandModels_Model_ZMax(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "ZMin")] private static extern ref double A_IslandModels_Model_ZMin(global::TerraForge.Logic.IslandModels.Model o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Geo")] private static extern ref global::TerraForge.World.KitGeo A_KitChunk_Geo(global::TerraForge.World.KitChunk o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Insts")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.KitInst> A_KitChunk_Insts(global::TerraForge.World.KitChunk o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "QuarterExtra")] private static extern ref float[] A_KitChunk_QuarterExtra(global::TerraForge.World.KitChunk o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Centre")] private static extern ref global::System.Collections.Generic.List<global::System.Numerics.Vector2> A_KitGeo_Centre(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "MidOnly")] private static extern ref global::System.Collections.Generic.List<bool> A_KitGeo_MidOnly(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "N")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector3> A_KitGeo_N(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "NearOnly")] private static extern ref global::System.Collections.Generic.List<bool> A_KitGeo_NearOnly(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Paint")] private static extern ref global::System.Collections.Generic.List<float> A_KitGeo_Paint(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Tint")] private static extern ref global::System.Collections.Generic.List<global::Godot.Color> A_KitGeo_Tint(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Uv")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector2> A_KitGeo_Uv(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Uv2")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector2> A_KitGeo_Uv2(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "V")] private static extern ref global::System.Collections.Generic.List<global::Godot.Vector3> A_KitGeo_V(global::TerraForge.World.KitGeo o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Openings")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.KitOpening> A_KitHouse_Openings(global::TerraForge.World.KitHouse o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "H")] private static extern ref float[] A_SkeletonRelief_H(global::TerraForge.Logic.SkeletonRelief o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "N")] private static extern ref int A_SkeletonRelief_N(global::TerraForge.Logic.SkeletonRelief o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_hash")] private static extern ref ulong A_SkeletonRelief__hash(global::TerraForge.Logic.SkeletonRelief o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_steep")] private static extern ref float A_TerrainNodeData__steep(global::TerraForge.Logic.TerrainNodeData o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Inner")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.WalkMap> A_WalkMap_Inner(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Open")] private static extern ref global::System.Collections.Generic.HashSet<int> A_WalkMap_Open(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_floorGrid")] private static extern ref global::System.Collections.Generic.Dictionary<(int, int), global::System.Collections.Generic.List<int>> A_WalkMap__floorGrid(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_floors")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Tri> A_WalkMap__floors(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_near")] private static extern ref global::System.Collections.Generic.List<int> A_WalkMap__near(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_seen")] private static extern ref global::System.Collections.Generic.HashSet<int> A_WalkMap__seen(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_solidGrid")] private static extern ref global::System.Collections.Generic.Dictionary<(int, int), global::System.Collections.Generic.List<int>> A_WalkMap__solidGrid(global::TerraForge.World.WalkMap o);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_solids")] private static extern ref global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Solid> A_WalkMap__solids(global::TerraForge.World.WalkMap o);
 
         internal static void P_Arr_Arr_List_f32(ref Out w, global::System.Collections.Generic.List<float>[][] v)
         {
@@ -495,16 +495,16 @@ namespace TreasureDigger.Logic
             return a;
         }
 
-        internal static void P_Arr_Ref_TownKit_Piece(ref Out w, global::TreasureDigger.World.TownKit.Piece[] v)
+        internal static void P_Arr_Ref_TownKit_Piece(ref Out w, global::TerraForge.World.TownKit.Piece[] v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Length);
             foreach (var x in v) { P_Ref_TownKit_Piece(ref w, x); }
         }
-        internal static global::TreasureDigger.World.TownKit.Piece[] G_Arr_Ref_TownKit_Piece(ref In r)
+        internal static global::TerraForge.World.TownKit.Piece[] G_Arr_Ref_TownKit_Piece(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::TreasureDigger.World.TownKit.Piece[n];
+            var a = new global::TerraForge.World.TownKit.Piece[n];
             for (int i = 0; i < n; i++) a[i] = G_Ref_TownKit_Piece(ref r);
             return a;
         }
@@ -607,7 +607,7 @@ namespace TreasureDigger.Logic
             return a;
         }
 
-        internal static void P_KitInst(ref Out w, global::TreasureDigger.World.KitInst v)
+        internal static void P_KitInst(ref Out w, global::TerraForge.World.KitInst v)
         {
             w.I32(v.Piece);
             w.Raw(v.Xf);
@@ -628,9 +628,9 @@ namespace TreasureDigger.Logic
             w.Raw(v.WinIn);
             w.U8(v.WinStorey);
         }
-        internal static global::TreasureDigger.World.KitInst G_KitInst(ref In r)
+        internal static global::TerraForge.World.KitInst G_KitInst(ref In r)
         {
-            global::TreasureDigger.World.KitInst v = default;
+            global::TerraForge.World.KitInst v = default;
             v.Piece = r.I32();
             v.Xf = r.Raw<global::Godot.Transform3D>();
             v.Tint = r.Raw<global::Godot.Color>();
@@ -652,16 +652,16 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_List_Arr_Ref_TownKit_Piece(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.TownKit.Piece[]> v)
+        internal static void P_List_Arr_Ref_TownKit_Piece(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.TownKit.Piece[]> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Arr_Ref_TownKit_Piece(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.TownKit.Piece[]> G_List_Arr_Ref_TownKit_Piece(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.TownKit.Piece[]> G_List_Arr_Ref_TownKit_Piece(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.TownKit.Piece[]>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.TownKit.Piece[]>(n);
             for (int i = 0; i < n; i++) a.Add(G_Arr_Ref_TownKit_Piece(ref r));
             return a;
         }
@@ -675,45 +675,45 @@ namespace TreasureDigger.Logic
             return r.BulkList<global::Godot.Color>();
         }
 
-        internal static void P_List_DeltaLobe(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.Logic.DeltaLobe> v)
+        internal static void P_List_DeltaLobe(ref Out w, global::System.Collections.Generic.List<global::TerraForge.Logic.DeltaLobe> v)
         {
             w.BulkList(v);
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.Logic.DeltaLobe> G_List_DeltaLobe(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.Logic.DeltaLobe> G_List_DeltaLobe(ref In r)
         {
-            return r.BulkList<global::TreasureDigger.Logic.DeltaLobe>();
+            return r.BulkList<global::TerraForge.Logic.DeltaLobe>();
         }
 
-        internal static void P_List_KitInst(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.KitInst> v)
+        internal static void P_List_KitInst(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.KitInst> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_KitInst(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.KitInst> G_List_KitInst(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.KitInst> G_List_KitInst(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.KitInst>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.KitInst>(n);
             for (int i = 0; i < n; i++) a.Add(G_KitInst(ref r));
             return a;
         }
 
-        internal static void P_List_KitOpening(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.KitOpening> v)
+        internal static void P_List_KitOpening(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.KitOpening> v)
         {
             w.BulkList(v);
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.KitOpening> G_List_KitOpening(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.KitOpening> G_List_KitOpening(ref In r)
         {
-            return r.BulkList<global::TreasureDigger.World.KitOpening>();
+            return r.BulkList<global::TerraForge.World.KitOpening>();
         }
 
-        internal static void P_List_MistPoint(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.Logic.MistPoint> v)
+        internal static void P_List_MistPoint(ref Out w, global::System.Collections.Generic.List<global::TerraForge.Logic.MistPoint> v)
         {
             w.BulkList(v);
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.Logic.MistPoint> G_List_MistPoint(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.Logic.MistPoint> G_List_MistPoint(ref In r)
         {
-            return r.BulkList<global::TreasureDigger.Logic.MistPoint>();
+            return r.BulkList<global::TerraForge.Logic.MistPoint>();
         }
 
         internal static void P_List_NVector2(ref Out w, global::System.Collections.Generic.List<global::System.Numerics.Vector2> v)
@@ -725,72 +725,72 @@ namespace TreasureDigger.Logic
             return r.BulkList<global::System.Numerics.Vector2>();
         }
 
-        internal static void P_List_Ref_EngineCheck_Group(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> v)
+        internal static void P_List_Ref_EngineCheck_Group(ref Out w, global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Ref_EngineCheck_Group(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group> G_List_Ref_EngineCheck_Group(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group> G_List_Ref_EngineCheck_Group(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.Logic.EngineCheck.Group>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.Logic.EngineCheck.Group>(n);
             for (int i = 0; i < n; i++) a.Add(G_Ref_EngineCheck_Group(ref r));
             return a;
         }
 
-        internal static void P_List_Ref_HydroMesh_Tile(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.HydroMesh.Tile> v)
+        internal static void P_List_Ref_HydroMesh_Tile(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.HydroMesh.Tile> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Ref_HydroMesh_Tile(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.HydroMesh.Tile> G_List_Ref_HydroMesh_Tile(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.HydroMesh.Tile> G_List_Ref_HydroMesh_Tile(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.HydroMesh.Tile>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.HydroMesh.Tile>(n);
             for (int i = 0; i < n; i++) a.Add(G_Ref_HydroMesh_Tile(ref r));
             return a;
         }
 
-        internal static void P_List_Ref_RiverLine(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.Logic.RiverLine> v)
+        internal static void P_List_Ref_RiverLine(ref Out w, global::System.Collections.Generic.List<global::TerraForge.Logic.RiverLine> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Ref_RiverLine(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.Logic.RiverLine> G_List_Ref_RiverLine(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.Logic.RiverLine> G_List_Ref_RiverLine(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.Logic.RiverLine>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.Logic.RiverLine>(n);
             for (int i = 0; i < n; i++) a.Add(G_Ref_RiverLine(ref r));
             return a;
         }
 
-        internal static void P_List_Ref_VegSpecies(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.VegSpecies> v)
+        internal static void P_List_Ref_VegSpecies(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.VegSpecies> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Ref_VegSpecies(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.VegSpecies> G_List_Ref_VegSpecies(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.VegSpecies> G_List_Ref_VegSpecies(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.VegSpecies>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.VegSpecies>(n);
             for (int i = 0; i < n; i++) a.Add(G_Ref_VegSpecies(ref r));
             return a;
         }
 
-        internal static void P_List_Ref_WalkMap(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap> v)
+        internal static void P_List_Ref_WalkMap(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.WalkMap> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_Ref_WalkMap(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap> G_List_Ref_WalkMap(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.WalkMap> G_List_Ref_WalkMap(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.WalkMap>(n);
             for (int i = 0; i < n; i++) a.Add(G_Ref_WalkMap(ref r));
             return a;
         }
@@ -827,36 +827,36 @@ namespace TreasureDigger.Logic
             return r.BulkList<global::Godot.Vector3>();
         }
 
-        internal static void P_List_WalkMap_Solid(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Solid> v)
+        internal static void P_List_WalkMap_Solid(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Solid> v)
         {
             if (v == null) { w.I32(-1); return; }
             w.I32(v.Count);
             foreach (var x in v) { P_WalkMap_Solid(ref w, x); }
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Solid> G_List_WalkMap_Solid(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Solid> G_List_WalkMap_Solid(ref In r)
         {
             int n = r.I32(); if (n < 0) return null;
-            var a = new global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Solid>(n);
+            var a = new global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Solid>(n);
             for (int i = 0; i < n; i++) a.Add(G_WalkMap_Solid(ref r));
             return a;
         }
 
-        internal static void P_List_WalkMap_Tri(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Tri> v)
+        internal static void P_List_WalkMap_Tri(ref Out w, global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Tri> v)
         {
             w.BulkList(v);
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.World.WalkMap.Tri> G_List_WalkMap_Tri(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.World.WalkMap.Tri> G_List_WalkMap_Tri(ref In r)
         {
-            return r.BulkList<global::TreasureDigger.World.WalkMap.Tri>();
+            return r.BulkList<global::TerraForge.World.WalkMap.Tri>();
         }
 
-        internal static void P_List_Waterfall(ref Out w, global::System.Collections.Generic.List<global::TreasureDigger.Logic.Waterfall> v)
+        internal static void P_List_Waterfall(ref Out w, global::System.Collections.Generic.List<global::TerraForge.Logic.Waterfall> v)
         {
             w.BulkList(v);
         }
-        internal static global::System.Collections.Generic.List<global::TreasureDigger.Logic.Waterfall> G_List_Waterfall(ref In r)
+        internal static global::System.Collections.Generic.List<global::TerraForge.Logic.Waterfall> G_List_Waterfall(ref In r)
         {
-            return r.BulkList<global::TreasureDigger.Logic.Waterfall>();
+            return r.BulkList<global::TerraForge.Logic.Waterfall>();
         }
 
         internal static void P_List_bool(ref Out w, global::System.Collections.Generic.List<bool> v)
@@ -886,7 +886,7 @@ namespace TreasureDigger.Logic
             return r.BulkList<int>();
         }
 
-        internal static void P_Ref_Building(ref Out w, global::TreasureDigger.Logic.Settlements.Building v)
+        internal static void P_Ref_Building(ref Out w, global::TerraForge.Logic.Settlements.Building v)
         {
             if (!w.Obj(v)) return;
             w.Raw(v.C);
@@ -905,11 +905,11 @@ namespace TreasureDigger.Logic
             w.Bool(v.Ruin);
             P_Ref_Building(ref w, v.Owner);
         }
-        internal static global::TreasureDigger.Logic.Settlements.Building G_Ref_Building(ref In r)
+        internal static global::TerraForge.Logic.Settlements.Building G_Ref_Building(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.Settlements.Building)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.Settlements.Building();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.Settlements.Building)r.Objs[id];
+            var v = new global::TerraForge.Logic.Settlements.Building();
             r.Objs.Add(v);
             v.C = r.Raw<global::System.Numerics.Vector2>();
             v.Dir = r.Raw<global::System.Numerics.Vector2>();
@@ -918,8 +918,8 @@ namespace TreasureDigger.Logic
             v.Floors = r.I32();
             v.Level = r.F32();
             v.DoorSlot = r.I8();
-            v.Kind = (global::TreasureDigger.Logic.Settlements.BuildingKind)r.I32();
-            v.District = (global::TreasureDigger.Logic.Settlements.District)r.I32();
+            v.Kind = (global::TerraForge.Logic.Settlements.BuildingKind)r.I32();
+            v.District = (global::TerraForge.Logic.Settlements.District)r.I32();
             v.Number = r.I32();
             v.Poly = r.Bulk<global::System.Numerics.Vector2>();
             v.Stilts = r.Bool();
@@ -929,7 +929,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_EngineCheck_Group(ref Out w, global::TreasureDigger.Logic.EngineCheck.Group v)
+        internal static void P_Ref_EngineCheck_Group(ref Out w, global::TerraForge.Logic.EngineCheck.Group v)
         {
             if (!w.Obj(v)) return;
             w.Str(v.Name);
@@ -937,11 +937,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.F);
             P_Arr_Str(ref w, v.S);
         }
-        internal static global::TreasureDigger.Logic.EngineCheck.Group G_Ref_EngineCheck_Group(ref In r)
+        internal static global::TerraForge.Logic.EngineCheck.Group G_Ref_EngineCheck_Group(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.EngineCheck.Group)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.EngineCheck.Group();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.EngineCheck.Group)r.Objs[id];
+            var v = new global::TerraForge.Logic.EngineCheck.Group();
             r.Objs.Add(v);
             v.Name = r.Str();
             v.D = r.Bulk<double>();
@@ -950,7 +950,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_EngineWork_NodeResult(ref Out w, global::TreasureDigger.World.EngineWork.NodeResult v)
+        internal static void P_Ref_EngineWork_NodeResult(ref Out w, global::TerraForge.World.EngineWork.NodeResult v)
         {
             if (!w.Obj(v)) return;
             P_Ref_TerrainNodeData(ref w, v.Data);
@@ -962,11 +962,11 @@ namespace TreasureDigger.Logic
             w.F64(v.SampleMs);
             w.F64(v.MeshMs);
         }
-        internal static global::TreasureDigger.World.EngineWork.NodeResult G_Ref_EngineWork_NodeResult(ref In r)
+        internal static global::TerraForge.World.EngineWork.NodeResult G_Ref_EngineWork_NodeResult(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.EngineWork.NodeResult)r.Objs[id];
-            var v = new global::TreasureDigger.World.EngineWork.NodeResult();
+            if (id < r.Objs.Count) return (global::TerraForge.World.EngineWork.NodeResult)r.Objs[id];
+            var v = new global::TerraForge.World.EngineWork.NodeResult();
             r.Objs.Add(v);
             v.Data = G_Ref_TerrainNodeData(ref r);
             v.Arrays = G_Ref_MeshArrays(ref r);
@@ -979,7 +979,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_HydroMesh_Result(ref Out w, global::TreasureDigger.World.HydroMesh.Result v)
+        internal static void P_Ref_HydroMesh_Result(ref Out w, global::TerraForge.World.HydroMesh.Result v)
         {
             if (!w.Obj(v)) return;
             P_Ref_MeshArrays(ref w, v.Rivers);
@@ -989,11 +989,11 @@ namespace TreasureDigger.Logic
             P_Ref_MeshArrays(ref w, v.Pools);
             P_List_Ref_HydroMesh_Tile(ref w, v.Tiles);
         }
-        internal static global::TreasureDigger.World.HydroMesh.Result G_Ref_HydroMesh_Result(ref In r)
+        internal static global::TerraForge.World.HydroMesh.Result G_Ref_HydroMesh_Result(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.HydroMesh.Result)r.Objs[id];
-            var v = new global::TreasureDigger.World.HydroMesh.Result();
+            if (id < r.Objs.Count) return (global::TerraForge.World.HydroMesh.Result)r.Objs[id];
+            var v = new global::TerraForge.World.HydroMesh.Result();
             r.Objs.Add(v);
             v.Rivers = G_Ref_MeshArrays(ref r);
             v.RiversFar = G_Ref_MeshArrays(ref r);
@@ -1004,7 +1004,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_HydroMesh_Tile(ref Out w, global::TreasureDigger.World.HydroMesh.Tile v)
+        internal static void P_Ref_HydroMesh_Tile(ref Out w, global::TerraForge.World.HydroMesh.Tile v)
         {
             if (!w.Obj(v)) return;
             w.F64(v.MinX);
@@ -1017,11 +1017,11 @@ namespace TreasureDigger.Logic
             P_Ref_MeshArrays(ref w, v.Mist);
             P_Ref_MeshArrays(ref w, v.Pools);
         }
-        internal static global::TreasureDigger.World.HydroMesh.Tile G_Ref_HydroMesh_Tile(ref In r)
+        internal static global::TerraForge.World.HydroMesh.Tile G_Ref_HydroMesh_Tile(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.HydroMesh.Tile)r.Objs[id];
-            var v = new global::TreasureDigger.World.HydroMesh.Tile();
+            if (id < r.Objs.Count) return (global::TerraForge.World.HydroMesh.Tile)r.Objs[id];
+            var v = new global::TerraForge.World.HydroMesh.Tile();
             r.Objs.Add(v);
             v.MinX = r.F64();
             v.MinZ = r.F64();
@@ -1035,7 +1035,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_IslandHydrology(ref Out w, global::TreasureDigger.Logic.IslandHydrology v)
+        internal static void P_Ref_IslandHydrology(ref Out w, global::TerraForge.Logic.IslandHydrology v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.ConfluenceFalls);
@@ -1073,11 +1073,11 @@ namespace TreasureDigger.Logic
             w.I32(A_IslandHydrology__bn(v));
             w.F64(A_IslandHydrology__bSize(v));
         }
-        internal static global::TreasureDigger.Logic.IslandHydrology G_Ref_IslandHydrology(ref In r)
+        internal static global::TerraForge.Logic.IslandHydrology G_Ref_IslandHydrology(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.IslandHydrology)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.IslandHydrology();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.IslandHydrology)r.Objs[id];
+            var v = new global::TerraForge.Logic.IslandHydrology();
             r.Objs.Add(v);
             v.ConfluenceFalls = r.I32();
             v.Cascades = r.I32();
@@ -1105,10 +1105,10 @@ namespace TreasureDigger.Logic
             v.MaxHeight = r.F32();
             v.Stats = r.Str();
             v.FitStats = r.Str();
-            A_IslandHydrology__segs(v) = r.Bulk<global::TreasureDigger.Logic.IslandHydrology.Seg>();
+            A_IslandHydrology__segs(v) = r.Bulk<global::TerraForge.Logic.IslandHydrology.Seg>();
             A_IslandHydrology__rivAlong(v) = G_Arr_Arr_f32(ref r);
             A_IslandHydrology__rivLevel(v) = G_Arr_Arr_f32(ref r);
-            A_IslandHydrology__falls(v) = r.Bulk<global::TreasureDigger.Logic.Waterfall>();
+            A_IslandHydrology__falls(v) = r.Bulk<global::TerraForge.Logic.Waterfall>();
             A_IslandHydrology__bStart(v) = r.Bulk<int>();
             A_IslandHydrology__bItems(v) = r.Bulk<int>();
             A_IslandHydrology__bn(v) = r.I32();
@@ -1116,7 +1116,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_IslandModels_Model(ref Out w, global::TreasureDigger.Logic.IslandModels.Model v)
+        internal static void P_Ref_IslandModels_Model(ref Out w, global::TerraForge.Logic.IslandModels.Model v)
         {
             if (!w.Obj(v)) return;
             w.Str(v.Id);
@@ -1127,11 +1127,11 @@ namespace TreasureDigger.Logic
             w.F64(v.ZMin);
             w.F64(v.ZMax);
         }
-        internal static global::TreasureDigger.Logic.IslandModels.Model G_Ref_IslandModels_Model(ref In r)
+        internal static global::TerraForge.Logic.IslandModels.Model G_Ref_IslandModels_Model(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.IslandModels.Model)r.Objs[id];
-            var v = (global::TreasureDigger.Logic.IslandModels.Model)RuntimeHelpers.GetUninitializedObject(typeof(global::TreasureDigger.Logic.IslandModels.Model));
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.IslandModels.Model)r.Objs[id];
+            var v = (global::TerraForge.Logic.IslandModels.Model)RuntimeHelpers.GetUninitializedObject(typeof(global::TerraForge.Logic.IslandModels.Model));
             r.Objs.Add(v);
             A_IslandModels_Model_Id(v) = r.Str();
             A_IslandModels_Model_Name(v) = r.Str();
@@ -1143,7 +1143,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_KitChunk(ref Out w, global::TreasureDigger.World.KitChunk v)
+        internal static void P_Ref_KitChunk(ref Out w, global::TerraForge.World.KitChunk v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.Ix);
@@ -1158,11 +1158,11 @@ namespace TreasureDigger.Logic
             P_Dict_NVector2_u8(ref w, v.Wood);
             w.U8(v.WoodBase);
         }
-        internal static global::TreasureDigger.World.KitChunk G_Ref_KitChunk(ref In r)
+        internal static global::TerraForge.World.KitChunk G_Ref_KitChunk(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.KitChunk)r.Objs[id];
-            var v = new global::TreasureDigger.World.KitChunk();
+            if (id < r.Objs.Count) return (global::TerraForge.World.KitChunk)r.Objs[id];
+            var v = new global::TerraForge.World.KitChunk();
             r.Objs.Add(v);
             v.Ix = r.I32();
             v.Iz = r.I32();
@@ -1178,7 +1178,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_KitDoor(ref Out w, global::TreasureDigger.World.KitDoor v)
+        internal static void P_Ref_KitDoor(ref Out w, global::TerraForge.World.KitDoor v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.Id);
@@ -1197,11 +1197,11 @@ namespace TreasureDigger.Logic
             w.Bool(v.Gate);
             P_Ref_KitDoor(ref w, v.Pair);
         }
-        internal static global::TreasureDigger.World.KitDoor G_Ref_KitDoor(ref In r)
+        internal static global::TerraForge.World.KitDoor G_Ref_KitDoor(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.KitDoor)r.Objs[id];
-            var v = new global::TreasureDigger.World.KitDoor();
+            if (id < r.Objs.Count) return (global::TerraForge.World.KitDoor)r.Objs[id];
+            var v = new global::TerraForge.World.KitDoor();
             r.Objs.Add(v);
             v.Id = r.I32();
             v.Piece = r.I32();
@@ -1221,7 +1221,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_KitGeo(ref Out w, global::TreasureDigger.World.KitGeo v)
+        internal static void P_Ref_KitGeo(ref Out w, global::TerraForge.World.KitGeo v)
         {
             if (!w.Obj(v)) return;
             P_List_Vector3(ref w, v.V);
@@ -1234,11 +1234,11 @@ namespace TreasureDigger.Logic
             P_List_bool(ref w, v.NearOnly);
             P_List_bool(ref w, v.MidOnly);
         }
-        internal static global::TreasureDigger.World.KitGeo G_Ref_KitGeo(ref In r)
+        internal static global::TerraForge.World.KitGeo G_Ref_KitGeo(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.KitGeo)r.Objs[id];
-            var v = new global::TreasureDigger.World.KitGeo();
+            if (id < r.Objs.Count) return (global::TerraForge.World.KitGeo)r.Objs[id];
+            var v = new global::TerraForge.World.KitGeo();
             r.Objs.Add(v);
             A_KitGeo_V(v) = G_List_Vector3(ref r);
             A_KitGeo_N(v) = G_List_Vector3(ref r);
@@ -1252,7 +1252,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_KitHouse(ref Out w, global::TreasureDigger.World.KitHouse v)
+        internal static void P_Ref_KitHouse(ref Out w, global::TerraForge.World.KitHouse v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.Index);
@@ -1278,11 +1278,11 @@ namespace TreasureDigger.Logic
             w.F32(v.DoorHalf);
             w.F32(v.DoorHeight);
         }
-        internal static global::TreasureDigger.World.KitHouse G_Ref_KitHouse(ref In r)
+        internal static global::TerraForge.World.KitHouse G_Ref_KitHouse(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.KitHouse)r.Objs[id];
-            var v = new global::TreasureDigger.World.KitHouse();
+            if (id < r.Objs.Count) return (global::TerraForge.World.KitHouse)r.Objs[id];
+            var v = new global::TerraForge.World.KitHouse();
             r.Objs.Add(v);
             v.Index = r.I32();
             v.B = G_Ref_Building(ref r);
@@ -1310,7 +1310,7 @@ namespace TreasureDigger.Logic
         }
 
 
-        internal static void P_Ref_NaturePlacement_Square(ref Out w, global::TreasureDigger.World.NaturePlacement.Square v)
+        internal static void P_Ref_NaturePlacement_Square(ref Out w, global::TerraForge.World.NaturePlacement.Square v)
         {
             if (!w.Obj(v)) return;
             w.I64(v.Ix);
@@ -1327,11 +1327,11 @@ namespace TreasureDigger.Logic
             w.F32(v.Lo);
             w.F32(v.Hi);
         }
-        internal static global::TreasureDigger.World.NaturePlacement.Square G_Ref_NaturePlacement_Square(ref In r)
+        internal static global::TerraForge.World.NaturePlacement.Square G_Ref_NaturePlacement_Square(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.NaturePlacement.Square)r.Objs[id];
-            var v = new global::TreasureDigger.World.NaturePlacement.Square();
+            if (id < r.Objs.Count) return (global::TerraForge.World.NaturePlacement.Square)r.Objs[id];
+            var v = new global::TerraForge.World.NaturePlacement.Square();
             r.Objs.Add(v);
             v.Ix = r.I64();
             v.Iz = r.I64();
@@ -1349,7 +1349,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_PlaceGround(ref Out w, global::TreasureDigger.Logic.PlaceGround v)
+        internal static void P_Ref_PlaceGround(ref Out w, global::TerraForge.Logic.PlaceGround v)
         {
             if (!w.Obj(v)) return;
             w.F64(v.X0);
@@ -1364,11 +1364,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.LevelH);
             w.Str(v.Name);
         }
-        internal static global::TreasureDigger.Logic.PlaceGround G_Ref_PlaceGround(ref In r)
+        internal static global::TerraForge.Logic.PlaceGround G_Ref_PlaceGround(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.PlaceGround)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.PlaceGround();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.PlaceGround)r.Objs[id];
+            var v = new global::TerraForge.Logic.PlaceGround();
             r.Objs.Add(v);
             v.X0 = r.F64();
             v.Z0 = r.F64();
@@ -1384,7 +1384,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_RiverForm_Form(ref Out w, global::TreasureDigger.Logic.RiverForm.Form v)
+        internal static void P_Ref_RiverForm_Form(ref Out w, global::TerraForge.Logic.RiverForm.Form v)
         {
             if (!w.Obj(v)) return;
             w.Bulk(v.WidthK);
@@ -1393,11 +1393,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.SlopeK);
             w.Bulk(v.Alt);
         }
-        internal static global::TreasureDigger.Logic.RiverForm.Form G_Ref_RiverForm_Form(ref In r)
+        internal static global::TerraForge.Logic.RiverForm.Form G_Ref_RiverForm_Form(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.RiverForm.Form)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.RiverForm.Form();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.RiverForm.Form)r.Objs[id];
+            var v = new global::TerraForge.Logic.RiverForm.Form();
             r.Objs.Add(v);
             v.WidthK = r.Bulk<float>();
             v.DepthK = r.Bulk<float>();
@@ -1407,7 +1407,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_RiverLine(ref Out w, global::TreasureDigger.Logic.RiverLine v)
+        internal static void P_Ref_RiverLine(ref Out w, global::TerraForge.Logic.RiverLine v)
         {
             if (!w.Obj(v)) return;
             w.Bulk(v.X);
@@ -1431,11 +1431,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.Orig);
             w.Bulk(v.FallId);
         }
-        internal static global::TreasureDigger.Logic.RiverLine G_Ref_RiverLine(ref In r)
+        internal static global::TerraForge.Logic.RiverLine G_Ref_RiverLine(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.RiverLine)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.RiverLine();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.RiverLine)r.Objs[id];
+            var v = new global::TerraForge.Logic.RiverLine();
             r.Objs.Add(v);
             v.X = r.Bulk<double>();
             v.Z = r.Bulk<double>();
@@ -1460,7 +1460,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_SkeletonRelief(ref Out w, global::TreasureDigger.Logic.SkeletonRelief v)
+        internal static void P_Ref_SkeletonRelief(ref Out w, global::TerraForge.Logic.SkeletonRelief v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.N);
@@ -1498,11 +1498,11 @@ namespace TreasureDigger.Logic
             w.F64(v.YoungTopX);
             w.F64(v.YoungTopZ);
         }
-        internal static global::TreasureDigger.Logic.SkeletonRelief G_Ref_SkeletonRelief(ref In r)
+        internal static global::TerraForge.Logic.SkeletonRelief G_Ref_SkeletonRelief(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.SkeletonRelief)r.Objs[id];
-            var v = (global::TreasureDigger.Logic.SkeletonRelief)RuntimeHelpers.GetUninitializedObject(typeof(global::TreasureDigger.Logic.SkeletonRelief));
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.SkeletonRelief)r.Objs[id];
+            var v = (global::TerraForge.Logic.SkeletonRelief)RuntimeHelpers.GetUninitializedObject(typeof(global::TerraForge.Logic.SkeletonRelief));
             r.Objs.Add(v);
             A_SkeletonRelief_N(v) = r.I32();
             A_SkeletonRelief_H(v) = r.Bulk<float>();
@@ -1541,7 +1541,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_TerrainNodeData(ref Out w, global::TreasureDigger.Logic.TerrainNodeData v)
+        internal static void P_Ref_TerrainNodeData(ref Out w, global::TerraForge.Logic.TerrainNodeData v)
         {
             if (!w.Obj(v)) return;
             w.F64(v.CenterX);
@@ -1565,11 +1565,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.MissingKeys);
             w.F32(A_TerrainNodeData__steep(v));
         }
-        internal static global::TreasureDigger.Logic.TerrainNodeData G_Ref_TerrainNodeData(ref In r)
+        internal static global::TerraForge.Logic.TerrainNodeData G_Ref_TerrainNodeData(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.TerrainNodeData)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.TerrainNodeData();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.TerrainNodeData)r.Objs[id];
+            var v = new global::TerraForge.Logic.TerrainNodeData();
             r.Objs.Add(v);
             v.CenterX = r.F64();
             v.CenterZ = r.F64();
@@ -1581,8 +1581,8 @@ namespace TreasureDigger.Logic
             v.MaxHeight = r.F32();
             v.Heights = r.Bulk<float>();
             v.Dominant = r.Bulk<byte>();
-            v.Surfaces = r.Bulk<global::TreasureDigger.Logic.IslandSurface>();
-            v.Default = r.Raw<global::TreasureDigger.Logic.IslandSurface>();
+            v.Surfaces = r.Bulk<global::TerraForge.Logic.IslandSurface>();
+            v.Default = r.Raw<global::TerraForge.Logic.IslandSurface>();
             v.Ice = r.Bulk<byte>();
             v.Wet = r.Bulk<byte>();
             v.Bar = r.Bulk<byte>();
@@ -1594,7 +1594,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_TownKit_Piece(ref Out w, global::TreasureDigger.World.TownKit.Piece v)
+        internal static void P_Ref_TownKit_Piece(ref Out w, global::TerraForge.World.TownKit.Piece v)
         {
             if (!w.Obj(v)) return;
             w.Bulk(v.V);
@@ -1605,11 +1605,11 @@ namespace TreasureDigger.Logic
             w.Bulk(v.I);
             w.Raw(v.Box);
         }
-        internal static global::TreasureDigger.World.TownKit.Piece G_Ref_TownKit_Piece(ref In r)
+        internal static global::TerraForge.World.TownKit.Piece G_Ref_TownKit_Piece(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.TownKit.Piece)r.Objs[id];
-            var v = new global::TreasureDigger.World.TownKit.Piece();
+            if (id < r.Objs.Count) return (global::TerraForge.World.TownKit.Piece)r.Objs[id];
+            var v = new global::TerraForge.World.TownKit.Piece();
             r.Objs.Add(v);
             v.V = r.Bulk<global::Godot.Vector3>();
             v.N = r.Bulk<global::Godot.Vector3>();
@@ -1621,7 +1621,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_VegSpecies(ref Out w, global::TreasureDigger.World.VegSpecies v)
+        internal static void P_Ref_VegSpecies(ref Out w, global::TerraForge.World.VegSpecies v)
         {
             if (!w.Obj(v)) return;
             w.Str(v.Name);
@@ -1652,11 +1652,11 @@ namespace TreasureDigger.Logic
             w.F32(v.Moss);
             w.Str(v.PropSet);
         }
-        internal static global::TreasureDigger.World.VegSpecies G_Ref_VegSpecies(ref In r)
+        internal static global::TerraForge.World.VegSpecies G_Ref_VegSpecies(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.VegSpecies)r.Objs[id];
-            var v = new global::TreasureDigger.World.VegSpecies();
+            if (id < r.Objs.Count) return (global::TerraForge.World.VegSpecies)r.Objs[id];
+            var v = new global::TerraForge.World.VegSpecies();
             r.Objs.Add(v);
             v.Name = r.Str();
             v.Layer = r.I32();
@@ -1688,24 +1688,24 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_VegetationPlacement_Result(ref Out w, global::TreasureDigger.World.VegetationPlacement.Result v)
+        internal static void P_Ref_VegetationPlacement_Result(ref Out w, global::TerraForge.World.VegetationPlacement.Result v)
         {
             if (!w.Obj(v)) return;
             P_Arr_Arr_List_f32(ref w, v.Instances);
             w.I32(v.Count);
         }
-        internal static global::TreasureDigger.World.VegetationPlacement.Result G_Ref_VegetationPlacement_Result(ref In r)
+        internal static global::TerraForge.World.VegetationPlacement.Result G_Ref_VegetationPlacement_Result(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.VegetationPlacement.Result)r.Objs[id];
-            var v = new global::TreasureDigger.World.VegetationPlacement.Result();
+            if (id < r.Objs.Count) return (global::TerraForge.World.VegetationPlacement.Result)r.Objs[id];
+            var v = new global::TerraForge.World.VegetationPlacement.Result();
             r.Objs.Add(v);
             v.Instances = G_Arr_Arr_List_f32(ref r);
             v.Count = r.I32();
             return v;
         }
 
-        internal static void P_Ref_WalkMap(ref Out w, global::TreasureDigger.World.WalkMap v)
+        internal static void P_Ref_WalkMap(ref Out w, global::TerraForge.World.WalkMap v)
         {
             if (!w.Obj(v)) return;
             P_List_WalkMap_Solid(ref w, A_WalkMap__solids(v));
@@ -1718,11 +1718,11 @@ namespace TreasureDigger.Logic
             P_HashSet_i32(ref w, A_WalkMap__seen(v));
             P_List_i32(ref w, A_WalkMap__near(v));
         }
-        internal static global::TreasureDigger.World.WalkMap G_Ref_WalkMap(ref In r)
+        internal static global::TerraForge.World.WalkMap G_Ref_WalkMap(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.World.WalkMap)r.Objs[id];
-            var v = new global::TreasureDigger.World.WalkMap();
+            if (id < r.Objs.Count) return (global::TerraForge.World.WalkMap)r.Objs[id];
+            var v = new global::TerraForge.World.WalkMap();
             r.Objs.Add(v);
             A_WalkMap__solids(v) = G_List_WalkMap_Solid(ref r);
             A_WalkMap__floors(v) = G_List_WalkMap_Tri(ref r);
@@ -1736,7 +1736,7 @@ namespace TreasureDigger.Logic
             return v;
         }
 
-        internal static void P_Ref_WorldParams(ref Out w, global::TreasureDigger.Logic.WorldParams v)
+        internal static void P_Ref_WorldParams(ref Out w, global::TerraForge.Logic.WorldParams v)
         {
             if (!w.Obj(v)) return;
             w.I32(v.gridSize);
@@ -1866,11 +1866,11 @@ namespace TreasureDigger.Logic
             w.F32(v.ridgedIntensity);
             w.F32(v.chunkRenderDistance);
         }
-        internal static global::TreasureDigger.Logic.WorldParams G_Ref_WorldParams(ref In r)
+        internal static global::TerraForge.Logic.WorldParams G_Ref_WorldParams(ref In r)
         {
             int id = r.I32(); if (id < 0) return null;
-            if (id < r.Objs.Count) return (global::TreasureDigger.Logic.WorldParams)r.Objs[id];
-            var v = new global::TreasureDigger.Logic.WorldParams();
+            if (id < r.Objs.Count) return (global::TerraForge.Logic.WorldParams)r.Objs[id];
+            var v = new global::TerraForge.Logic.WorldParams();
             r.Objs.Add(v);
             v.gridSize = r.I32();
             v.oceanRatio = r.F32();
@@ -2030,7 +2030,7 @@ namespace TreasureDigger.Logic
             return (x0, x1, x2);
         }
 
-        internal static void P_WalkMap_Solid(ref Out w, global::TreasureDigger.World.WalkMap.Solid v)
+        internal static void P_WalkMap_Solid(ref Out w, global::TerraForge.World.WalkMap.Solid v)
         {
             w.Bulk(v.Poly);
             w.Raw(v.C);
@@ -2039,9 +2039,9 @@ namespace TreasureDigger.Logic
             w.F32(v.Y1);
             w.I32(v.Owner);
         }
-        internal static global::TreasureDigger.World.WalkMap.Solid G_WalkMap_Solid(ref In r)
+        internal static global::TerraForge.World.WalkMap.Solid G_WalkMap_Solid(ref In r)
         {
-            global::TreasureDigger.World.WalkMap.Solid v = default;
+            global::TerraForge.World.WalkMap.Solid v = default;
             v.Poly = r.Bulk<global::System.Numerics.Vector2>();
             v.C = r.Raw<global::System.Numerics.Vector2>();
             v.R = r.F32();

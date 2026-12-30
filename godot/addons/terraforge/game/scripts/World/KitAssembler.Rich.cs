@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic.Interiors;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic.Interiors;
+using TerraForge.Logic.Settlements;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     public static partial class KitAssembler
     {

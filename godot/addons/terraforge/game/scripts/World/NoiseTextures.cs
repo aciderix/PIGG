@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Small procedural textures generated at startup (no asset files to import, nothing to download).

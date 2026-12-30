@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Bit-for-bit reproduction of UnityEngine.Mathf semantics used by the original generator.

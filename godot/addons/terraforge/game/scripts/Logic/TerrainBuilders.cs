@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>Heights of one quadtree terrain node (square of <see cref="Size"/> meters).</summary>
     public sealed class TerrainNodeData

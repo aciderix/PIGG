@@ -4,7 +4,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Threading;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Disk cache of terrain node data (heights, surfaces, glaciers / river banks / bars): sampling the

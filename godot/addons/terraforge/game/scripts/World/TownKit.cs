@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The town kit (assets/town_kit/town_kit.glb, built in Blender by tools/kit/town_kit.py; contract in

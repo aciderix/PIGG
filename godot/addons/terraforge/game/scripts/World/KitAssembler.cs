@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic.Settlements;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>One piece of the town kit placed in a town (place-local Godot coordinates: x east, y up, z south).</summary>
     public struct KitInst
@@ -86,7 +86,7 @@ namespace TreasureDigger.World
     {
         public int Edge, Storey;
         public float S0, Width;
-        public TreasureDigger.Logic.Interiors.OpeningKind Kind;
+        public TerraForge.Logic.Interiors.OpeningKind Kind;
     }
 
     /// <summary>What the inside of a house needs of its outside (docs/INTERIEURS.md, InteriorBuilder): its building as

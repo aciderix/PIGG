@@ -2,7 +2,7 @@ using System;
 using Godot;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// On foot in the places (CameraController's walk mode): the houses, town walls, towers, yards' walls, wells and

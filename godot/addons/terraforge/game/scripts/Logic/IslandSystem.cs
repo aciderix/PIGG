@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     public static class IslandSystem
     {

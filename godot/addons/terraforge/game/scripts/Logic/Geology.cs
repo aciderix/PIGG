@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The rock of an island (experiment "geo", TD_GEN=geo; see docs/recherches/criques.md): where the sea finds it

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic;
+using TerraForge.Logic.Settlements;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// What the game asks its engine (<see cref="EngineWork"/>): the Rust one if it is there and wanted (Native), else, or if it stops on

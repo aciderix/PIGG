@@ -1,4 +1,4 @@
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     public static class CellClassification
     {

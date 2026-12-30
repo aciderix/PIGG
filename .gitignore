@@ -10,3 +10,4 @@ __pycache__/
 node_modules/
 .DS_Store
 .env
+/godot/addons/terraforge/game/native/windows/*.dll

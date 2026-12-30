@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Terrain height texture around the camera, read by the water shader (water depth: lagoon

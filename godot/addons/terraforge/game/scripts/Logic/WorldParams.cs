@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// World generation parameters (port of the Unity WorldParams).

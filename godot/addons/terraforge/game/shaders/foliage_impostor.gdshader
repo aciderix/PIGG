@@ -1,5 +1,5 @@
 // Far trees as impostors (phase 2 of the trial plan, v130; docs/essais/phase2.md). One quad turned toward the camera
-// shows the view of the tree baked nearest to the direction it is seen from (td2 impostors: the views of the packs'
+// shows the view of the tree baked nearest to the direction it is seen from (terraforge impostors: the views of the packs'
 // crossed planes re-packed into a regular atlas, Godot/vegetation/impostors.json); near the switch from one view to the
 // next, a dither mixes both. A second, horizontal quad shows the view from above when the camera looks down on the tree.
 // 8 vertices a tree instead of 16 to 54 with the crossed planes, one layer of pixels instead of two to eight: on the

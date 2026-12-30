@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Graphics quality presets (Low / Medium / High), switchable at runtime (F2 or the

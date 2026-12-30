@@ -5,10 +5,10 @@ using System.Reflection;
 using System.Linq;
 using System.Collections.Generic;
 using System.Text.Json;
-using TreasureDigger.Logic;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic;
+using TerraForge.Logic.Settlements;
 
-namespace TreasureDigger.World;
+namespace TerraForge.World;
 
 public partial class WorldManager
 {

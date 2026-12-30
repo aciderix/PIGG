@@ -1,5 +1,5 @@
 import fs from "node:fs";
-const path = new URL("../dist/web/td2.wasm", import.meta.url);
+const path = new URL("../dist/web/terraforge.wasm", import.meta.url);
 const {
   instance: { exports: e },
 } = await WebAssembly.instantiate(fs.readFileSync(path), { env: { now: () => performance.now() } });

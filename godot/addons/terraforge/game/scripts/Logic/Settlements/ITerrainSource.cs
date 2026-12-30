@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TreasureDigger.Logic.Settlements
+namespace TerraForge.Logic.Settlements
 {
     /// <summary>
     /// What the settlement generator reads from a world. No engine and no game type behind it: the generator can

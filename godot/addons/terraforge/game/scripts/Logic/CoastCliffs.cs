@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Sea cliffs carved into the coast (experiment "cliffs", TD_GEN=cliffs; see docs/recherches/falaises.md). The sea

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
-namespace TreasureDigger.Logic.Settlements
+namespace TerraForge.Logic.Settlements
 {
     /// <summary>The places a settlement can be: the great port; a fishing village of the colony; a Cheminant village
     /// on stilts over its lagoon; a smugglers' lair clinging to the rocks of a cove; a dig camp of the Ligue; a

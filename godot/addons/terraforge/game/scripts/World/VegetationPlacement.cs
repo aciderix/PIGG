@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>One plant species (a set of model variants sharing materials and placement rules).</summary>
     public sealed class VegSpecies

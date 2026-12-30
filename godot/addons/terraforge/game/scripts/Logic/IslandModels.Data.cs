@@ -1,10 +1,10 @@
-// Written by tools/reel/analogues.py (td2 reel analogues --cs): do not edit by hand.
+// Written by tools/reel/analogues.py (terraforge reel analogues --cs): do not edit by hand.
 // The real high islands a world can take as its model (docs/essais/phase3.md, section 2.19): each one's type,
 // its own height about the real law and the band its world's is drawn in (its own, kept within its type's
 // quartiles, standard units), and the generator's settings closest to its measures: the type's structure and
 // its summit cone (young volcanoes) as they are, the tuned processes through vary (a little round the model's
 // on each world).
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     public static partial class IslandModels
     {

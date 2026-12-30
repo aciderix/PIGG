@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Procedural meshes generated at runtime (port + upgrade of the Unity WorldAssetGenerator).

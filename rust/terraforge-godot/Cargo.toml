@@ -1,0 +1,15 @@
+[package]
+name = "terraforge-godot"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "The extension Godot loads: it hands the game's C# the addresses of the engine's functions."
+
+[lib]
+name = "terraforge"
+crate-type = ["cdylib"]
+
+[dependencies]
+godot = { version = "=0.5.6", features = ["api-4-7", "experimental-threads"] }
+terraforge-core = { path = "../terraforge-core" }
+terraforge-rt = { path = "../terraforge-rt" }

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The engine's errors and warnings as they come (Godot 4.5's Logger), the last ones kept for the copied report: the
@@ -47,7 +47,7 @@ namespace TreasureDigger.World
     /// </summary>
     public static class PerfLog
     {
-        /// <summary>Version shown in the report (bumped with each APK, see td2-apk).</summary>
+        /// <summary>Version shown in the report (bumped with each APK, see terraforge-apk).</summary>
         public const string Version = "v162";
 
         public enum Sec { Origin, Jobs, Water, Rivers, Terrain, Vegetation, Dig, Hunt, Places, MapTiles, Map, Hex, Dispatch, Other, Count }
@@ -280,13 +280,13 @@ namespace TreasureDigger.World
             string quality = GraphicsQuality.Instance != null ? GraphicsQuality.Label(GraphicsQuality.Instance.Current) : "?";
             // (the engine named: the same version is built with two Godots during the phase 1 trial, v127)
             var gv = Engine.GetVersionInfo();
-            sb.AppendLine($"Treasure Digger 2 {Version} · Godot {gv["major"]}.{gv["minor"]}.{gv["patch"]} · perfs · session {Clock(t)} · {System.DateTime.Now:HH:mm}");
+            sb.AppendLine($"TerraForge {Version} · Godot {gv["major"]}.{gv["minor"]}.{gv["patch"]} · perfs · session {Clock(t)} · {System.DateTime.Now:HH:mm}");
             sb.AppendLine($"Appareil : {OS.GetModelName()} · {OS.GetName()} {OS.GetVersion()} · {OS.GetProcessorName()} ×{OS.GetProcessorCount()} · GPU {RenderingServer.GetVideoAdapterName()} ({RenderingServer.GetVideoAdapterVendor()}, {RenderingServer.GetVideoAdapterApiVersion()})");
-            sb.AppendLine($"Écran {vs.X}×{vs.Y} · 3D {scale * 100:0} % · qualité {quality} · {(w != null && w.DayCycleOn ? $"heure {w.DayClock} ({w.DayPhase}{(w.DayRunning ? "" : ", arrêtée")})" : $"ambiance {w?.LookLabel}")} · graine {w?.SeedLabel} · essais {(GenExperiments.Flags.Length > 0 ? GenExperiments.Flags : "aucun")} (falaises {(GenExperiments.Cliffs ? "oui" : "non")}, gorges {(GenExperiments.Gorges ? "oui" : "non")}) · relief {(GenExperiments.Squelette ? "réel (essai)" : "jeu")} · Blendworks {(WorldManager.BlendworksTrial ? "oui" : "non")} · forêt {(w == null ? "?" : WorldManager.ForestLabel(w.CanopyMode))} · bâtiments {(TreasureDigger.Logic.Settlements.RealProportions.On ? "réels (essai)" : "jeu")}");
+            sb.AppendLine($"Écran {vs.X}×{vs.Y} · 3D {scale * 100:0} % · qualité {quality} · {(w != null && w.DayCycleOn ? $"heure {w.DayClock} ({w.DayPhase}{(w.DayRunning ? "" : ", arrêtée")})" : $"ambiance {w?.LookLabel}")} · graine {w?.SeedLabel} · essais {(GenExperiments.Flags.Length > 0 ? GenExperiments.Flags : "aucun")} (falaises {(GenExperiments.Cliffs ? "oui" : "non")}, gorges {(GenExperiments.Gorges ? "oui" : "non")}) · relief {(GenExperiments.Squelette ? "réel (essai)" : "jeu")} · Blendworks {(WorldManager.BlendworksTrial ? "oui" : "non")} · forêt {(w == null ? "?" : WorldManager.ForestLabel(w.CanopyMode))} · bâtiments {(TerraForge.Logic.Settlements.RealProportions.On ? "réels (essai)" : "jeu")}");
             // (phase 3) the Île Mère's relief: made here (the time of each stage on this device), read from the disk or
             // shipped with the game
-            if (GenExperiments.Squelette && TreasureDigger.Logic.SkeletonRelief.LastStats.Length > 0)
-                sb.AppendLine($"Relief de l'Île Mère : {TreasureDigger.Logic.SkeletonRelief.LastStats}");
+            if (GenExperiments.Squelette && TerraForge.Logic.SkeletonRelief.LastStats.Length > 0)
+                sb.AppendLine($"Relief de l'Île Mère : {TerraForge.Logic.SkeletonRelief.LastStats}");
             // where the player stands and looks, as the interface shows it (a reported place found again at once)
             var cam = w?.GetViewport().GetCamera3D();
             if (cam != null)

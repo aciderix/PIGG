@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The rain of an island (trial "pluie", TD_GEN=pluie; docs/essais/phase3.md, section 2). The trade wind from the

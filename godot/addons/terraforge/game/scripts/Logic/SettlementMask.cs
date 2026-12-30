@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Ground taken by settlements (buildings, quays, streets): no vegetation there. Oriented rectangles in world

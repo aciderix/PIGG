@@ -128,7 +128,7 @@ float vnoise(vec2 p, float per) {
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
-// Planks and dark wood (v108, v109): each wood layer a store of PLANKS boards of one photo side by side (td2 assets
+// Planks and dark wood (v108, v109): each wood layer a store of PLANKS boards of one photo side by side (terraforge assets
 // planks); each board of a face (PLANKS across a tile of 2 m: 16.7 cm each) takes one of them, shifted along its length.
 // The store's twelve are dealt as a deck in each run of twelve boards (a random start and step: two boards side by side
 // never the same; the player, v108: « planches répétées, mêmes textures »), from an integer hash (the float one drew a

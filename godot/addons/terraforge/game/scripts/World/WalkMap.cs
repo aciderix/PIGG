@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// What a place offers to someone on foot (worker thread, then read on the main thread): the solids that stop them

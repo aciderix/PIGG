@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The mega pack in the wild (docs/MEGAPACK.md, worker threads): what grows, lies and stands between the trees, on the

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Meshes of an island's fresh water (worker thread), relative to an anchor point (world Unity

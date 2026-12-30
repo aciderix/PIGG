@@ -4,8 +4,8 @@ PLUGIN = godot/addons/terraforge
 .PHONY: native web test pages package
 
 native:
-	cd rust && cargo build --locked --release -p td2-godot
-	install -Dm755 rust/target/release/libtd2.so $(PLUGIN)/game/native/linux/libtd2.so
+	cd rust && cargo build --locked --release -p terraforge-godot
+	install -Dm755 rust/target/release/libterraforge.so $(PLUGIN)/game/native/linux/libterraforge.so
 	cd godot && dotnet build -p:NuGetAudit=false
 	python3 tools/import.py "$(GD)" godot
 

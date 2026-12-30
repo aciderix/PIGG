@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>Player settings kept between sessions (user://terraforge_settings.cfg).</summary>
     public static class GameSettings

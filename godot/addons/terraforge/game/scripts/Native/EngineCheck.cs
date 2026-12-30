@@ -5,10 +5,10 @@ using System.Text;
 using Godot;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
-    /// Dev (`td2 rust test`): the bricks the engine is made of (.NET's and Godot's maths, draws, sorts, collections, texts), each used on
+    /// Dev (`terraforge rust test`): the bricks the engine is made of (.NET's and Godot's maths, draws, sorts, collections, texts), each used on
     /// thousands of values. The same code runs in both engines: what they give is compared bit for bit, name by name.
     /// </summary>
     public static class EngineCheck

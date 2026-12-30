@@ -21,7 +21,7 @@ Choisissez une graine, modelez le relief et suivez le cours des rivières jusqu�
 | Génération | Calcul en Rust, maillages à plusieurs niveaux de détail, hydrologie et végétation |
 | Web | WebAssembly dans un Worker et rendu Godot WebGL 2, entièrement côté navigateur |
 
-TerraForge reprend le générateur v162 de Treasure Digger 2. Les villes, la chasse au trésor et la grille de jeu hexagonale sont exclues de la scène. Les ressources de végétation et les textures du terrain sont celles du projet d’origine.
+TerraForge utilise la version 162 du générateur de paysages. Les villes, la chasse au trésor et la grille de jeu hexagonale sont exclues de la scène. Les ressources de végétation et les textures du terrain sont celles du projet d’origine.
 
 ## Installation
 

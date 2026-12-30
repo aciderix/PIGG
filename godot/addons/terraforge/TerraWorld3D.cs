@@ -3,9 +3,9 @@ using System;
 using System.Reflection;
 using System.Text.Json;
 using System.Collections.Generic;
-using TreasureDigger.World;
-using TreasureDigger.Logic;
-using TreasureDigger.Player;
+using TerraForge.World;
+using TerraForge.Logic;
+using TerraForge.Player;
 
 public partial class TerraWorld3D : Node3D
 {

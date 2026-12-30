@@ -5,7 +5,7 @@ using System.Text;
 using Godot;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The mega pack (tools/megapack, docs/MEGAPACK.md): building elements, props, boats, ruins, plants and rocks, each at

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     public static class MountainUtils
     {

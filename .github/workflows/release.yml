@@ -5,12 +5,19 @@ on:
 permissions:
   contents: read
 jobs:
+  windows:
+    uses: ./.github/workflows/windows.yml
   package:
+    needs: windows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: godot/addons/terraforge/game/native/windows
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
@@ -23,6 +30,7 @@ jobs:
       - name: Compiler et tester les paquets
         run: |
           set -o pipefail
+          test -s godot/addons/terraforge/game/native/windows/terraforge.dll
           make package 2>&1 | tee "$RUNNER_TEMP/build.log"
           node tests/wasm.mjs tests/fixtures/grid.json
           node tests/worker.cjs

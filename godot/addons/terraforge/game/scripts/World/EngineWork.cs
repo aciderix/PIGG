@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Godot;
-using TreasureDigger.Logic;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic;
+using TerraForge.Logic.Settlements;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The background threads' work, each job a function of its inputs and of the world as it is set: what both engines run, this

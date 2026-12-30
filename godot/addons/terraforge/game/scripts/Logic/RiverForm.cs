@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The form of a river along its course (v124, the river trial; the player: « nos rivières sont de simples canaux lisses,

@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// Terrain shaping applied after the hydrology (the river beds are cut afterwards, through whatever this

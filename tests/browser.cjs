@@ -16,7 +16,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       async (grid) => {
         const {
           instance: { exports: e },
-        } = await WebAssembly.instantiateStreaming(fetch("td2.wasm"), {
+        } = await WebAssembly.instantiateStreaming(fetch("terraforge.wasm"), {
           env: { now: () => performance.now() },
         });
         const data = await (await fetch("schema.json")).json();

@@ -29,7 +29,7 @@ Godot Engine
 https://godotengine.org/license/
 https://godotengine.org/license/thirdparty/
 
-The TD2 source code, models, textures and shaders retain their original terms.
+The TerraForge source code, models, textures and shaders retain their original terms.
 
 Terrain, vegetation, building materials and props
 CC0 materials from Poly Haven (https://polyhaven.com) and ambientCG

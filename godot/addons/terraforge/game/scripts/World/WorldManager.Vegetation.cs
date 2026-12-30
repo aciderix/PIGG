@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Godot;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// Vegetation (grass, bushes, trees) around the camera, in square patches per layer:
@@ -139,7 +139,7 @@ namespace TreasureDigger.World
         private Mesh[][][] _vegMeshes;
 
         /// <summary>Phase 2 (v130, adopted in v131): the far trees and far stands as impostors (foliage_impostor.gdshader,
-        /// td2 impostors); TD_IMPOSTORS=0 for the crossed planes of v129.</summary>
+        /// terraforge impostors); TD_IMPOSTORS=0 for the crossed planes of v129.</summary>
         public static bool ImpostorsOn = System.Environment.GetEnvironmentVariable("TD_IMPOSTORS") != "0";
         public static int VegInstances, VegPatchesShown;
         /// <summary>The probes' close-ups of the ground (PROBE_NOTREES=1): the bushes and trees hidden (layers 1, 2, 4, 5),

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using TreasureDigger.Logic;
+using TerraForge.Logic;
 
-namespace TreasureDigger.World
+namespace TerraForge.World
 {
     /// <summary>
     /// The Blendworks trial (v123, the player: « fait un comparatif et test in game version actuelle vs améliorée par ses

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.Logic.Interiors
+namespace TerraForge.Logic.Interiors
 {
     /// <summary>What a room is for (its furniture follows).</summary>
     public enum RoomKind { Hall, Salle, Cuisine, Chambre, Boutique, Reserve, Halle, Bureau, Nef, Piece, Palier, Grenier }
@@ -79,7 +79,7 @@ namespace TreasureDigger.Logic.Interiors
         public NV A, B;
         public float DoorAt = -1f;
         public bool HingeA = true, SwingLeft = true;
-        public string Tag = "";        // what laid it (hall, split, wing, office), for the checks (td2 interiors --stats)
+        public string Tag = "";        // what laid it (hall, split, wing, office), for the checks (terraforge interiors --stats)
     }
 
     /// <summary>A straight flight up one storey: Foot the middle of its first step's front edge, Dir up it (unit),

@@ -1,6 +1,6 @@
 using System;
 
-namespace TreasureDigger.Logic.Settlements
+namespace TerraForge.Logic.Settlements
 {
     /// <summary>
     /// Trial "batiments" (TD_GEN=batiments; docs/essais/phase3.md, section 2.3): the storeys of the houses drawn the way

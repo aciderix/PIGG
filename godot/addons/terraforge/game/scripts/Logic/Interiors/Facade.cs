@@ -1,8 +1,8 @@
 using System;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic.Settlements;
 using NV = System.Numerics.Vector2;
 
-namespace TreasureDigger.Logic.Interiors
+namespace TerraForge.Logic.Interiors
 {
     /// <summary>What an opening of a facade is.</summary>
     public enum OpeningKind { None, Door, Window, Shop, Balcony }

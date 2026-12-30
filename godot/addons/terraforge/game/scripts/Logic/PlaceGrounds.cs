@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using TreasureDigger.Logic.Settlements;
+using TerraForge.Logic.Settlements;
 
-namespace TreasureDigger.Logic
+namespace TerraForge.Logic
 {
     /// <summary>
     /// The ground of a settlement, painted from its plan on a world-anchored raster: paved streets and squares, dirt

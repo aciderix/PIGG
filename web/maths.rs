@@ -1,4 +1,4 @@
-// TD2's libm entry points map to the host C on Linux. For WebAssembly,
+// TerraForge's libm entry points map to the host C on Linux. For WebAssembly,
 // evaluate the single-precision transcendental functions in f64 first:
 // the final rounding affects the order of cells in the river solver.
 pub use libm::*;

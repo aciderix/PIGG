@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["td2-libm", "td2-rt", "td2-core", "td2-godot"]
+members = ["terraforge-libm", "terraforge-rt", "terraforge-core", "terraforge-godot"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,7 +15,7 @@ codegen-units = 16
 incremental = true
 panic = "unwind"
 
-# The phone's (`td2 rust android`): everything seen at once by the compiler, 3 minutes.
+# The phone's (`terraforge rust android`): everything seen at once by the compiler, 3 minutes.
 [profile.ship]
 inherits = "release"
 incremental = false

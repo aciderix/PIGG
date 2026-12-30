@@ -1,4 +1,4 @@
-// Own the same td2-core for the lifetime of a single world. This worker has
+// Own the same terraforge-core for the lifetime of a single world. This worker has
 // no server connection. Restarting it releases the v162 process-wide caches.
 let core, view, scale, config, moduleCode, previous = new Map(), tiles = new Map(), depthCenter;
 const report = message => postMessage({type:'status', message});
@@ -77,9 +77,9 @@ function water(gx,gz) {
     }
 }
 async function generate(msg) {
-    report("Chargement de td2-core");
+    report("Chargement de terraforge-core");
     config = msg;
-    moduleCode = await WebAssembly.compile(await (await fetch('td2.wasm')).arrayBuffer());
+    moduleCode = await WebAssembly.compile(await (await fetch('terraforge.wasm')).arrayBuffer());
     core = (await WebAssembly.instantiate(moduleCode,{env:{now:()=>performance.now()}})).exports;
     scale = msg.scale;
     msg.values.forEach((value,i)=>core.set_param(i,Number(value)));
@@ -290,7 +290,7 @@ function updateHydrology() {
 }
 
 // WorldManager.RichNature. The merged surfaces and the position of each
-// individual plant come from EngineWork.Wild and WildMesh in td2-core.
+// individual plant come from EngineWork.Wild and WildMesh in terraforge-core.
 let squares = new Map();
 function nature(wx,wz,altitude) {
     if (!catalog.wild) return;
