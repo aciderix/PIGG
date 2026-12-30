@@ -2,6 +2,7 @@ name: Publier TerraForge
 on:
   push:
     branches: [main]
+    paths-ignore: [README.md, "tests/browser.cjs", "docs/*.md", "docs/web-*.png", "package.py"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +31,9 @@ jobs:
           bash tools/install-godot.sh
           rustup target add wasm32-unknown-unknown
       - name: Compiler le moteur, le plugin et le site
-        run: make pages
+        run: |
+          set -o pipefail
+          make pages 2>&1 | tee "$RUNNER_TEMP/build.log"
       - name: Vérifier les hauteurs WebAssembly et les deux vues
         run: |
           node tests/wasm.mjs tests/fixtures/grid.json
@@ -38,7 +41,12 @@ jobs:
           test -s dist/pages/atelier/pack.bin
       - name: Journaux de compilation
         if: failure()
-        run: tail -n 40 build/*.log || true
+        run: |
+          for f in "$RUNNER_TEMP/build.log" build/*.log; do
+            if [ -f "$f" ]; then
+              echo "::error::$(tail -n 14 "$f" | cut -c1-220 | tr '\n' ' ')"
+            fi
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

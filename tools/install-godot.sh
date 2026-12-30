@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Godot .NET bakes the materials. The standard renderer exports to WebGL.
 set -euo pipefail
+trap 'echo "::error file=tools/install-godot.sh,line=$LINENO::Installation interrompue à la ligne $LINENO"' ERR
 version=4.7.2
 dir="$RUNNER_TEMP/godot"
 mkdir -p "$dir"
@@ -21,4 +22,6 @@ echo "$dir" >> "$GITHUB_PATH"
 mono="$dir/Godot_v$version-stable_mono_linux_x86_64"
 echo "GD=$mono/Godot_v$version-stable_mono_linux.x86_64" >> "$GITHUB_ENV"
 dotnet nuget add source "$mono/GodotSharp/Tools/nupkgs" --name GodotLocal
-unzip -joq templates.tpz 'templates/web*.zip' -d "$HOME/.local/share/godot/export_templates/$version.stable"
+templates="$HOME/.local/share/godot/export_templates/$version.stable"
+mkdir -p "$templates"
+unzip -joq templates.tpz 'templates/web_nothreads_release.zip' -d "$templates"
