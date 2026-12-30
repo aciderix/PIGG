@@ -1,11 +1,13 @@
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
-const url = "http://127.0.0.1:" + (process.env.PORT || 8000) + "/";
+const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT || 8000) + "/";
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || undefined,
     headless: !process.env.DISPLAY,
+    args: process.env.MESA ? ["--use-gl=angle", "--use-angle=gl", "--ignore-gpu-blocklist",
+      "--disable-gpu-sandbox", "--disable-dev-shm-usage"] : [],
   });
   try {
     const p = await browser.newPage();
@@ -48,13 +50,28 @@ const url = "http://127.0.0.1:" + (process.env.PORT || 8000) + "/";
         if (message.type() === "error") errors.push(message.text());
       });
       p.on("pageerror", (error) => errors.push(String(error)));
-      await p.setViewportSize({ width: 1040, height: 566 });
+      await p.setViewportSize({ width: 1284, height: 606 });
       await p.goto(url);
+      const setTime = async (value) => p.evaluate((minute) => {
+        const input = document.getElementById("hour");
+        input.value = minute;
+        input.dispatchEvent(new Event("input"));
+      }, value);
+      await setTime(570);
       await p.waitForFunction(() => document.querySelector("#loading").hidden, undefined, {
         timeout: 420000,
       });
       await p.waitForFunction(() => document.querySelector("#state").textContent.includes("381"));
-      await p.screenshot({ path: "build/browser.png", timeout: 480000 });
+      assert.equal(await p.locator("#groups input").count(), 124);
+      assert.equal(await p.locator("#clock").innerText(), "09:30");
+      for (const [minute, name] of [[570, "matin"], [1080, "soir"], [1320, "nuit"]]) {
+        await setTime(minute);
+        await p.waitForFunction(() => !pending);
+        await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        await p.screenshot({ path: "build/" + name + ".png", timeout: 480000 });
+      }
+      await p.click("#pause", { timeout: 120000 });
+      await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});
       assert.deepEqual(errors, []);
     }
   } finally {

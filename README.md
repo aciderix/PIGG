@@ -37,12 +37,86 @@ Lancez la scène avec **F5**. Les flèches déplacent la caméra. Maintenez le b
 
 Pour ajouter TerraForge à un projet existant, décompressez **TerraForge-addon.zip** à sa racine. Activez `AllowUnsafeBlocks` et mettez `LangVersion` sur `latest` dans le fichier de projet C#. Après compilation, activez TerraForge dans les paramètres des extensions, redémarrez l’éditeur et choisissez **Projet → Outils → TerraForge • Ajouter un paysage**.
 
-Ouvrez **TerraWorld3D → WorldManager → Params** et conservez le préréglage **Custom** pour appliquer vos modifications. Une seule instance du générateur peut être active dans le processus.
-
 ![Vue au sol du profil de référence](docs/sous-bois.png)
+
+## Paramètres et API
+
+
+Dépliez **TerraWorld3D → WorldManager → Params** dans l’inspecteur. Les 124 champs exposés de WorldParams couvrent la répartition des îles, les plages, les pentes, les montagnes, la végétation, les bruits et le rendu. Leur effet dépend de la voie de génération choisie. Certains champs historiques, dont `chunkRenderDistance`, ne pilotent pas le quadtree actuel. Laissez **Preset** sur **Custom** pour appliquer votre ressource. Sur WorldManager, modifiez aussi **Seed**, **Relief**, **WorldScale**, **StartQuality**, **ForestMode**, **GroundStrength** ou **UseRust**. Sur la racine, **OverrideTime**, **Hour** et **FreezeTime** fixent l’éclairage.
+
+Exemple à attacher à la scène parente en GDScript.
+
+```gdscript
+extends Node3D
+
+@onready var paysage = $TerraWorld3D
+
+func _ready():
+    if not paysage.IsLoaded():
+        await paysage.LandscapeReady
+    var profil = paysage.ExportProfile()
+    var params = paysage.get_node("WorldManager").Params.duplicate()
+    params.beachGrassBlend = 0.81
+    paysage.Generate(Vector2(12345, 67890), params)
+    await paysage.LandscapeReady
+    print(paysage.HeightAt(19181, -24953))
+    var grille = paysage.SampleGrid(19181, -24953, 32, 32, 1.0)
+    print(grille.size())
+    paysage.SetView(19181, 4.76617, -24953, 61.0, -6.0)
+    print(profil)
+```
+
+Les coordonnées absolues suivent la convention X et Z du générateur. L’API tient compte du décalage d’origine et du signe de Z dans Godot. Les signaux disponibles sont `GenerationStarted`, `ProgressChanged` et `LandscapeReady`. `IsNative()` et `EngineStops()` permettent de vérifier l’utilisation de Rust. `ImportProfile(texte_json)` renvoie une chaîne vide en cas de succès et lance la régénération. Le profil contient graine, échelle, relief et WorldParams. Dans Godot, sélectionnez l’échelle du profil avant le lancement de la scène. Les options de présentation et la caméra sont propres à la scène.
+
+## Atelier Web
+
+[Ouvrir l’atelier 3D](https://aciderix.github.io/TerraForge/atelier/) dans un navigateur récent sur ordinateur avec WebAssembly et WebGL 2. La première visite charge environ 218 Mio de moteur, de textures et de modèles. Le relief et les rivières sont ensuite calculés sur l’appareil. Le chargement initial dépend du processeur et de la carte graphique.
+
+- Réglez la graine et les paramètres, puis cliquez sur **Générer le paysage**.
+- Faites glisser la souris pour orienter la vue. Les flèches déplacent la caméra. Espace et C modifient l’altitude. Maj accélère le déplacement.
+- Déplacez le curseur **Heure** pour figer l’éclairage. **Reprendre** relance le cycle jour-nuit. Une heure de jeu dure une minute le jour et trente secondes la nuit.
+- **Exporter JSON** enregistre le profil de génération. Pour le retrouver, cliquez sur **Importer**, sélectionnez le fichier puis relancez la génération. Dans Godot, choisissez l’échelle du profil avant de lancer la scène.
+
+Pour servir la version autonome, décompressez **TerraForge-Web.zip** et exécutez `python3 -m http.server 8000 --bind 127.0.0.1` dans le dossier. Ouvrez [localhost sur le port 8000](http://127.0.0.1:8000/). Le serveur fournit uniquement les fichiers statiques.
 
 ## Profil de référence
 
-Choisissez les graines **12345 et 67890**, le relief **Piste 2** et l’échelle **Tahiti**. Les captures Godot de cette page ont été prises à 9 h 30.
+Choisissez les graines **12345 et 67890**, le relief **Piste 2** et l’échelle **Tahiti**. Les deux captures en haut de page proviennent de Godot à 9 h 30. Les captures suivantes proviennent de Chromium.
+
+| Matin dans l’atelier | Crépuscule | Nuit |
+| --- | --- | --- |
+| [![9 h 30](docs/web-matin.png)](docs/web-matin.png) | [![18 h](docs/web-soir.png)](docs/web-soir.png) | [![22 h](docs/web-nuit.png)](docs/web-nuit.png) |
+
+| Contrôle sur ce profil | Résultat |
+| --- | --- |
+| Tuiles visibles, jeu v162 et plugin au large | 381 sur 381 identiques |
+| Tuiles visibles, jeu v162 et plugin sur la plage | 361 sur 361 identiques |
+| Hauteurs, Godot et WebAssembly dans Chromium | 5 402 sur 5 402 identiques |
+| Flux du Worker Web | 381 puis 361 tuiles, cours d’eau et végétation chargés |
+
+La comparaison des tuiles porte sur les sommets, les normales, les couleurs, les UV, les UV2, le canal CUSTOM0 et les indices. Elle utilise les empreintes des tuiles du jeu enregistrées dans [tests/fixtures](tests/fixtures). Les données hydrologiques doivent être identiques. Les tests de hauteur couvrent une grille au pas de 500 m. Les autres graines et les images complètes ne sont pas couvertes par ces mesures.
+
+Le rendu Web utilise le moteur Compatibility de Godot. Le plugin de référence utilise Mobile. La lumière directe et la lumière ambiante sont combinées en espace linéaire avant la conversion d’affichage dans [le shader WebGL](tools/linear_light.py). Les courbes d’éclairage et les tables de couleurs sont exportées depuis le code C# du plugin. Le filtrage des textures, le mélange de l’eau transparente, les ombres et le post-traitement peuvent encore varier selon le pilote et le moteur de rendu.
+
+## Compilation et GitHub Pages
+
+Sous Linux x86_64, installez Python 3.10+, Make, Node.js 22+, Rust stable avec rustup, les SDK .NET 8 et 9, Godot 4.7.2 .NET et Godot standard 4.7.2 avec son modèle Web officiel sans threads. Placez la version standard sous le nom `godot` dans le PATH. Donnez à `GD` le chemin de Godot .NET.
+
+```sh
+export GD=/chemin/vers/godot-mono
+rustup target add wasm32-unknown-unknown
+make native          # bibliothèque Rust, assemblage C# et import Godot
+make test            # contrôles Godot, WebAssembly et Worker
+make package pages   # archives dans dist/ et site dans dist/pages/
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/pages
+```
+
+Pour tester l’atelier dans Chromium, installez Playwright pour Node.js et lancez la commande suivante avec le serveur local en cours d’exécution.
+
+```sh
+ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/browser.cjs --render
+```
+
+Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier TerraForge** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/TerraForge/releases).
 
 Les sources et les données de ce dépôt conservent leurs droits respectifs. Voir [les crédits et mentions de tiers](THIRD-PARTY.txt).
