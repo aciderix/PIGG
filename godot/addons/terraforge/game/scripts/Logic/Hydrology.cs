@@ -3488,7 +3488,8 @@ namespace TerraForge.Logic
         // ground, and the new world's own island was never queued).
         private static readonly Dictionary<(int, int), int> Requested = new();
         private static readonly List<TerrainSampler.CellIsland> _current = new();
-        private static Thread _thread;
+        private static readonly List<Thread> Workers = new();
+        private static bool _stopping;
         private static readonly AutoResetEvent Signal = new(false);
 
         /// <summary>Islands below this radius (m) get no rivers.</summary>
@@ -3503,6 +3504,27 @@ namespace TerraForge.Logic
         /// <summary>Dev: TD_SLOW_HYDRO=ms waits that long before keeping each island's rivers (a slow phone: the « Relief »
         /// button pressed meanwhile, see dev/HydroProbe PROBE_TOGGLES).</summary>
         private static readonly int SlowHydroMs = int.TryParse(Environment.GetEnvironmentVariable("TD_SLOW_HYDRO"), out int sh) ? sh : 0;
+
+        // A reset invalidates queued islands but a running job may still be
+        // inside the native library. Join every caller before Godot unloads it.
+        public static void Shutdown()
+        {
+            Thread[] threads;
+            lock (Lock)
+            {
+                _stopping = true;
+                Reset(false);
+                threads = Workers.ToArray();
+            }
+            TerrainSampler.Invalidate();
+            Signal.Set();
+            foreach (var thread in threads) thread.Join();
+            lock (Lock)
+            {
+                Workers.Clear();
+                _stopping = false;
+            }
+        }
 
         public static void Reset(bool enabled)
         {
@@ -3549,6 +3571,7 @@ namespace TerraForge.Logic
             {
                 lock (Lock)
                 {
+                    if (_stopping || !Enabled) return null;
                     var cell = (isl.Gx, isl.Gz);
                     if (!IsStale(isl) && (!Requested.TryGetValue(cell, out int asked) || asked != isl.Epoch))
                     {
@@ -3556,7 +3579,7 @@ namespace TerraForge.Logic
                         Queue.RemoveAll(q => q.Gx == isl.Gx && q.Gz == isl.Gz);   // (an older world's island of that cell)
                         Queue.Add(isl);
                     }
-                    if (_thread == null)
+                    if (Workers.Count == 0)
                     {
                         // Two islands at a time on 4+ cores (the erosion pass is sequential).
                         int threads = Environment.ProcessorCount >= 4 ? 2 : 1;
@@ -3564,7 +3587,7 @@ namespace TerraForge.Logic
                         {
                             var th = new Thread(Loop) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = $"Hydrology{t}" };
                             th.Start();
-                            _thread ??= th;
+                            Workers.Add(th);
                         }
                     }
                 }
@@ -3658,6 +3681,7 @@ namespace TerraForge.Logic
                 bool exclusive = false;
                 lock (Lock)
                 {
+                    if (_stopping) return;
                     version = Version;
                     // (islands of a world made again while they waited: dropped)
                     for (int i = Queue.Count - 1; i >= 0; i--)

@@ -405,7 +405,7 @@ namespace TerraForge.World
             if (_workers != null)
                 foreach (var worker in _workers) worker.Join();
             SpinWait.SpinUntil(() => Volatile.Read(ref _natJobs) == 0);
-            HydrologySystem.Reset(false);   // stop queued island simulations (they belong to this world)
+            HydrologySystem.Shutdown();
             Native.Stop();
             if (Instance == this) Instance = null;
         }
@@ -627,7 +627,7 @@ namespace TerraForge.World
             SetOrigin(Math.Round(camX / OriginStep) * OriginStep, Math.Round(camZ / OriginStep) * OriginStep);
             var local = new Vector3((float)(camX - OriginX), (float)height, (float)(-(camZ - OriginZ)));
             cam.SetView(local, 18f, 1.5f);
-            // The start island's rivers first (they hold the loading screen and the treasure hunt): requested
+            // The start island's rivers first (they hold the loading screen): requested
             // before any terrain tile asks for its neighbours', it is computed alone on every core.
             HydrologySystem.CamX = camX;
             HydrologySystem.CamZ = camZ;
