@@ -1,8 +1,5 @@
 using Godot;
 using System;
-using System.Reflection;
-using System.Text.Json;
-using System.Collections.Generic;
 using TerraForge.World;
 using TerraForge.Logic;
 using TerraForge.Player;
@@ -79,69 +76,24 @@ public partial class TerraWorld3D : Node3D
         ((CameraController)world.Camera).SetView(
             new Vector3((float)(x - world.OriginX), (float)y, (float)(world.OriginZ - z)), yaw, pitch);
     }
-    private static IEnumerable<FieldInfo> Fields()
-    {
-        foreach (var f in typeof(WorldParams).GetFields(BindingFlags.Instance | BindingFlags.Public))
-            if (f.GetCustomAttribute<ExportAttribute>() != null) yield return f;
-    }
 
     public string ExportProfile()
     {
-        var world = World;
-        var values = new Dictionary<string, object>();
-        foreach (var f in Fields()) values[f.Name] = f.GetValue(world.Params);
-        return JsonSerializer.Serialize(new {
-            version = 162, seed = new [] { world.Seed.X, world.Seed.Y },
-            scale = (int)world.WorldScale, relief = (int)world.Relief, @params = values
-        });
+        using var profile = new TerraProfile();
+        return profile.Encode(World.Params, World.Seed, (int)World.WorldScale, (int)World.Relief);
     }
 
-    // Reject invalid or incomplete profiles before touching the active world.
-    // Scale changes require a new scene: the v162 quadtree is created once.
     public string ImportProfile(string json)
     {
-        try
-        {
-            using var doc = JsonDocument.Parse(json);
-            var root = doc.RootElement;
-            if (root.GetProperty("version").GetDouble() != 162) return "Profil v162 attendu.";
-            if (root.GetProperty("scale").GetDouble() != (int)World.WorldScale)
-                return "Choisissez l’échelle du profil dans WorldManager avant de lancer la scène.";
-            double requested = root.GetProperty("relief").GetDouble();
-            int relief = (int)requested;
-            if (requested != relief) return "Relief inconnu.";
-            if (relief < 0 || relief > 5) return "Relief inconnu.";
-            var seed = root.GetProperty("seed");
-            var point = new Vector2(seed[0].GetSingle(), seed[1].GetSingle());
-            if (!point.IsFinite() || Godot.Mathf.Max(Godot.Mathf.Abs(point.X), Godot.Mathf.Abs(point.Y)) > 16777216) return "Graine hors limites.";
-            using var parameters = new WorldParams();
-            var values = root.GetProperty("params");
-            foreach (var f in Fields())
-            {
-                var value = values.GetProperty(f.Name);
-                if (f.FieldType == typeof(bool)) f.SetValue(parameters, value.GetBoolean());
-                else
-                {
-                    float v = value.GetSingle();
-                    if (!float.IsFinite(v) || v < 0 || v > 10000) return f.Name;
-                    if (f.Name.EndsWith("Min") && v > values.GetProperty(f.Name[..^3]+"Max").GetSingle()) return f.Name;
-                    if (f.Name.EndsWith("Ratio") && v > 1) return f.Name;
-                    if ((f.Name.Contains("radius") || f.Name.Contains("Sigma") || f.Name.Contains("Scale") || f.Name.Contains("stepHeight")) && v <= 0) return f.Name;
-                    if (f.FieldType == typeof(int)) { if (v != (int)v) return f.Name; f.SetValue(parameters, (int)v); }
-                    else f.SetValue(parameters, v);
-                }
-            }
-            if (parameters.gridSize is < 2 or > 1000 || parameters.islandSeparation is < 1 or > 10 ||
-                parameters.islandDensity is < 0.05f or > 1 || parameters.fractalNoiseOctaves is < 1 or > 16 ||
-                parameters.ridgedOctaves is < 1 or > 16) return "Paramètres de génération hors limites.";
-            World.Relief = (WorldManager.ReliefMode)relief;
-            Generate(point, parameters);
-            return "";
-        }
-        catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException or FormatException or IndexOutOfRangeException)
-        {
-            return "Profil v162 incomplet ou invalide. " + e.Message;
-        }
+        using var profile = new TerraProfile();
+        string error = profile.Decode(json);
+        if (error.Length != 0) return error;
+        // The v162 quadtree is constructed once, at scene startup.
+        if (profile.Scale != (int)World.WorldScale)
+            return "Choisissez l’échelle du profil dans WorldManager avant de lancer la scène.";
+        World.Relief = (WorldManager.ReliefMode)profile.Relief;
+        Generate(profile.Seed, profile.Settings);
+        return "";
     }
 
     public float[] SampleGrid(double x, double z, int width, int depth, double spacing)

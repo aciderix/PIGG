@@ -15,10 +15,15 @@ func _enable_plugin() -> void:
 	ProjectSettings.save()
 	print("TerraForge • Redémarrez l’éditeur pour charger les paramètres des shaders.")
 
+var inspector := preload("res://addons/terraforge/inspector.gd").new()
+
 func _enter_tree() -> void:
+	inspector.history = get_undo_redo()
+	add_inspector_plugin(inspector)
 	add_tool_menu_item("TerraForge • Ajouter un paysage", _insert)
 
 func _exit_tree() -> void:
+	remove_inspector_plugin(inspector)
 	remove_tool_menu_item("TerraForge • Ajouter un paysage")
 
 func _insert() -> void:

@@ -8,7 +8,7 @@ namespace TerraForge.Logic
     /// generates the same world as the Unity one.
     /// The generator only reads plain C# fields, so this resource is safe to read from worker threads.
     /// </summary>
-    [GlobalClass]
+    [Tool, GlobalClass]
     public partial class WorldParams : Resource
     {
         [ExportGroup("General Config")]
