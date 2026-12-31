@@ -16,6 +16,7 @@ web: native
 test: web
 	"$(GD)" --headless --path godot --script "$(CURDIR)/tests/smoke.gd"
 	"$(GD)" --headless --path godot --script "$(CURDIR)/tests/close.gd"
+	python3 tests/manuals.py
 	python3 tests/compare.py
 	python3 tests/compare.py --beach
 	node tests/wasm.mjs tests/fixtures/grid.json

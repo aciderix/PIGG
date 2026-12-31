@@ -1,4 +1,4 @@
-TerraForge Web
+PIGG Web
 
 The binary32 trigonometric and power functions in web/maths.rs are
 adapted from Arm optimized-routines, revision 6af9c3ffa027a5095cea10cc920a969bffd93ba2
@@ -29,7 +29,7 @@ Godot Engine
 https://godotengine.org/license/
 https://godotengine.org/license/thirdparty/
 
-The TerraForge source code, models, textures and shaders retain their original terms.
+The PIGG source code, models, textures and shaders retain their original terms.
 
 Terrain, vegetation, building materials and props
 CC0 materials from Poly Haven (https://polyhaven.com) and ambientCG

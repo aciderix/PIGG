@@ -13,7 +13,7 @@ parser.add_argument('--render', action='store_true', help='also capture the view
 parser.add_argument('--beach', action='store_true')
 args = parser.parse_args()
 data_home = Path(os.environ.get('XDG_DATA_HOME', Path.home()/'.local/share'))
-cache = data_home/'godot/app_userdata/TerraForge/hydro_cache'
+cache = data_home/'godot/app_userdata/PIGG/hydro_cache'
 name = ('beach-' if args.beach else '') + ('view' if args.render else 'check')
 out = base/'build/comparison'/name
 (out/'result.json').unlink(missing_ok=True)
@@ -37,7 +37,7 @@ def probe(app, project, dest):
         return json.loads((dest/'mesh.json').read_text())
 
 game = json.loads((base/'tests/fixtures'/('plage.json' if args.beach else 'archipel.json')).read_text())
-addon = probe('TerraForge',base/'godot',out/'plugin')
+addon = probe('PIGG',base/'godot',out/'plugin')
 keys = set(game) | set(addon)
 different = sorted(key for key in keys if game.get(key) != addon.get(key))
 print(name,len(keys)-len(different),'/',len(keys),'identical visible terrain tiles')

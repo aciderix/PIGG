@@ -62,7 +62,7 @@ func _ready():
     vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     vignette.material = load("res://v162/vignette.res")
     vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    print("TerraForge Web | albedo ",terrain.get_shader_parameter("ground_albedo").get_layers(),
+    print("PIGG Web | albedo ",terrain.get_shader_parameter("ground_albedo").get_layers(),
           " | normal ",terrain.get_shader_parameter("ground_normal").get_layers())
     if OS.has_feature("web"):
         bridge = JavaScriptBridge.get_interface("landscape")

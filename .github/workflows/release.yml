@@ -1,4 +1,4 @@
-name: Distribuer TerraForge
+name: Distribuer PIGG
 on:
   push:
     tags: ["v*.*.*"]
@@ -32,6 +32,7 @@ jobs:
           test "$( { cat "$RUNNER_TEMP/glibc"; echo GLIBC_2.39; } | sort -V | tail -1)" = GLIBC_2.39
           "$GD" --headless --path godot --script "$PWD/tests/smoke.gd" 2>&1 | tee -a "$RUNNER_TEMP/build.log"
           grep -q 'PASS | 124 parameters' "$RUNNER_TEMP/build.log"
+          python3 tests/manuals.py
           node tests/wasm.mjs tests/fixtures/grid.json
           node tests/worker.cjs
           for file in dist/*.zip; do unzip -tq "$file"; done
@@ -48,7 +49,7 @@ jobs:
           name: terraforge
           compression-level: 0
           path: |
-            dist/TerraForge-*.zip
+            dist/PIGG-*.zip
           if-no-files-found: error
           retention-days: 7
   publish:
@@ -76,18 +77,18 @@ jobs:
           native=addons/terraforge/game/native
           test -s "$native/windows/terraforge.dll"
           for name in addon Godot; do
-            bundle="$root/dist/TerraForge-$name.zip"
+            bundle="$root/dist/PIGG-$name.zip"
             zip -q "$bundle" "$native/windows/terraforge.dll"
             unzip -tq "$bundle" "$native/linux/libterraforge.so" "$native/windows/terraforge.dll"
           done
           cd "$root/dist"
-          sha256sum TerraForge-*.zip > SHA256SUMS
+          sha256sum PIGG-*.zip > SHA256SUMS
       - name: Publier les trois archives
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd dist && sha256sum --check SHA256SUMS)
           gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "TerraForge ${GITHUB_REF_NAME#v} · Plugin Godot et atelier Web" \
+            --title "PIGG ${GITHUB_REF_NAME#v} · Plugin Godot et atelier Web" \
             --notes-file "docs/releases/$GITHUB_REF_NAME.md" \
-            dist/TerraForge-*.zip dist/SHA256SUMS
+            dist/PIGG-*.zip dist/SHA256SUMS

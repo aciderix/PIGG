@@ -92,6 +92,6 @@ if '--skip-import' not in sys.argv:
     run([sys.executable,base/'tools/import.py','godot',web],web,'web-import.log')
 run(['godot','--headless','--export-release','Web',out/'world.html'],web,'export.log')
 linear_light(out/'world.wasm')
-for name in ('index.html','client.js','navigation.js','worker.js','style.css'):
+for name in ('index.html','client.js','navigation.js','language.js','worker.js','style.css'):
     if (base/'web'/name).exists():
         shutil.copy2(base/'web'/name,out/name)

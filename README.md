@@ -1,55 +1,84 @@
-<div align="center">
+# PIGG · Procedural Island Generator for Godot
 
-# TerraForge
+**Français** · [English](README.en.md) · [Ouvrir l’éditeur Web](https://aciderix.github.io/TerraForge/atelier/?lang=fr) · [Téléchargements](https://github.com/aciderix/TerraForge/releases/latest)
 
-**Des archipels procéduraux à explorer dans Godot et dans le navigateur.**
+Générez un archipel en 3D dans votre navigateur, puis reprenez-le dans Godot avec le même profil JSON. PIGG utilise le générateur Rust v162, ses textures, son réseau hydrographique, sa végétation et son cycle solaire.
 
-[![Godot](https://img.shields.io/badge/Godot-4.7.2%20.NET-478cbf)](https://godotengine.org/) ![Rust](https://img.shields.io/badge/Moteur-Rust-b35829) ![WebAssembly](https://img.shields.io/badge/WebAssembly-WebGL%202-6254c9)
+![Vue depuis le large dans Godot avec le profil de référence](docs/archipel.png)
 
-[Atelier Web](https://aciderix.github.io/TerraForge/) · [Comparer Godot et Web](https://aciderix.github.io/TerraForge/#comparaison) · [Téléchargements](https://github.com/aciderix/TerraForge/releases) · [Installation](#installation)
+## Par où commencer ?
 
-![Vue depuis le large dans Godot, profil Piste 2](docs/archipel.png)
-
-</div>
-
-Choisissez une graine, modelez le relief et suivez le cours des rivières jusqu’au lagon. Les profils JSON permettent de retrouver dans Godot un paysage préparé dans l’atelier Web.
-
-| Composant | Fonctionnement |
+| Pour… | Choisissez |
 | --- | --- |
-| Paysage | 124 paramètres exposés, six modes de relief et trois échelles |
-| Godot | Plugin pour Godot 4.7.2 .NET, scène 3D et API GDScript |
-| Génération | Calcul en Rust, maillages à plusieurs niveaux de détail, hydrologie et végétation |
-| Web | WebAssembly dans un Worker et rendu Godot WebGL 2, entièrement côté navigateur |
+| Essayer sans installation | [Éditeur Web](https://aciderix.github.io/TerraForge/atelier/?lang=fr) ou [mode mobile](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=fr) |
+| Ouvrir la scène d’exemple | **PIGG-Godot.zip** |
+| Ajouter l’extension à un projet Godot .NET | **PIGG-addon.zip** |
+| Héberger l’éditeur sur votre serveur | **PIGG-Web.zip** |
 
-TerraForge utilise la version 162 du générateur de paysages. La scène contient le terrain, le réseau hydrographique, la végétation et le cycle solaire.
+Les trois archives se trouvent dans [la dernière version publiée](https://github.com/aciderix/TerraForge/releases/latest), avec leurs sommes SHA-256. Le téléchargement automatique du code source de GitHub ne contient pas les bibliothèques natives compilées.
+
+Depuis la version 0.5.0, le projet s’appelle **PIGG**. Le dépôt et l’adresse du site conservent le nom TerraForge. Les chemins `addons/terraforge/`, l’assemblage C# `TerraForge`, la scène `TerraWorld3D` et le format de profil v162 restent compatibles avec la série 0.4. Pour une mise à jour, sauvegardez vos scènes et profils, fermez Godot, remplacez le dossier de l’extension, puis recompilez.
+
+## Atelier Web
+
+Le navigateur doit prendre en charge WebAssembly et WebGL 2. La première visite charge environ **218 Mio**. Le terrain et les rivières sont calculés localement. Le bouton **EN** passe en anglais sans relancer la génération. **FR** rétablit le français. Une adresse avec `?lang=fr` ou `?lang=en` a priorité sur le choix enregistré, puis sur la langue du navigateur.
+
+1. Dans **Monde**, choisissez une graine X/Z, l’un des six reliefs et l’une des trois échelles. **Au hasard** change la graine. **Par défaut** restaure les réglages du formulaire.
+2. Dans **Terrain**, cherchez un des 124 paramètres en français, en anglais ou par son identifiant. Essayez « plage » ou `beachScale`.
+3. Cliquez sur **Générer le paysage** pour appliquer les modifications. **Annuler** et **Rétablir** relancent les variantes mémorisées, jusqu’à 20 générations pendant la session.
+4. Dans **Lumière**, utilisez le curseur ou choisissez Aube, Midi, Soir ou Nuit. **Reprendre** relance le cycle solaire.
+5. Dans **Profils**, exportez le formulaire en JSON ou importez un profil puis générez le paysage. **Marquer** mémorise le cadrage et fournit une ligne GDScript. **Y revenir** rappelle ce cadrage jusqu’à la prochaine génération.
+
+Le profil contient la graine, le relief, l’échelle et les 124 valeurs de terrain. La caméra, l’heure et la qualité graphique sont indépendantes.
+
+Sur PC, cliquez dans le paysage, puis utilisez les flèches ou ZQSD (WASD). Glissez pour tourner la caméra, utilisez Espace pour monter, C pour descendre, Maj pour accélérer et Échap pour arrêter le mouvement. La cible ramène au départ. Sur mobile, glissez dans la vue, maintenez les flèches ou les touches + et −. Touchez un onglet pour l’ouvrir, puis touchez-le à nouveau pour le refermer.
+
+| Rendu | Réglages |
+| --- | --- |
+| [Élevée](https://aciderix.github.io/TerraForge/atelier/?mode=godot&lang=fr) | Résolution 3D à 90 %, MSAA 4×, lueur et ombres à 90 m |
+| [Fluide](https://aciderix.github.io/TerraForge/atelier/?mode=fluide&lang=fr) | Résolution à 75 %, ombres à 28 m, sans MSAA ni lueur |
+| [Éco](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=fr) | Résolution à 60 %, sans ombres, MSAA ni lueur. Les rivières lointaines attendent une approche à 6 km. |
+
+Le mode Éco est sélectionné au démarrage sur les appareils dont le pointeur principal est tactile, sauf si le lien précise un mode. Le changement de qualité est immédiat. Les textures et le téléchargement initial restent identiques. La mémoire disponible peut limiter le fonctionnement sur téléphone. Les contrôles tactiles ont été testés en émulation Chromium.
+
+Pour héberger la version autonome, décompressez **PIGG-Web.zip**, lancez `python3 -m http.server 8000 --bind 127.0.0.1` dans le dossier, puis ouvrez [localhost](http://127.0.0.1:8000/?lang=fr). Un serveur HTTP statique suffit.
 
 ## Installation
 
-Pour essayer la scène complète, utilisez **TerraForge-Godot.zip** dans les [versions publiées](https://github.com/aciderix/TerraForge/releases). Depuis la 0.4.0, les archives du projet et de l’extension incluent le moteur Rust pour **Windows x64** et **Linux x86_64**. Sur Linux, utilisez la version 0.4.1 ou ultérieure. La 0.4.0 nécessite glibc 2.43. La 0.4.1 est compilée sur Ubuntu 24.04 et limite les symboles requis à glibc 2.39 au maximum. Installez Godot 4.7.2 **.NET** et les SDK .NET 8 et 9. Dans le dossier décompressé, exécutez les commandes suivantes en remplaçant `godot-mono` par le chemin vers Godot .NET.
+Les archives Godot ciblent **Windows x64** et **Linux x86_64**. Installez Godot **4.7.2 .NET** et les SDK .NET 8 et 9. L’édition standard de Godot ne compile pas le projet C#. Les versions publiées incluent déjà la DLL Windows et la bibliothèque Linux. La publication Linux contrôle que les symboles requis ne dépassent pas glibc 2.39.
 
-```sh
-dotnet build
-godot-mono --headless --import
-godot-mono --editor
+### Projet d’exemple
+
+1. Décompressez **PIGG-Godot.zip** et exécutez `dotnet build` dans le dossier contenant `TerraForge.csproj`.
+2. Dans le gestionnaire de projets de Godot .NET, choisissez **Importer**, sélectionnez `project.godot`, puis ouvrez le projet. Laissez Godot importer les ressources.
+3. Lancez la scène avec **F5**. La console doit afficher `Rust True x86_64`. Si Rust est inactif, contrôlez **Use Rust**, la plateforme et le dossier `addons/terraforge/game/native/`.
+
+Le maintien du bouton droit de la souris oriente la caméra. Utilisez les flèches ou ZQSD, Maj pour accélérer et Espace ou C pour modifier l’altitude. G active la marche, B le mode bateau et N génère une nouvelle graine.
+
+### Extension dans un projet existant
+
+1. Décompressez **PIGG-addon.zip** à la racine du projet. Vérifiez la présence de `res://addons/terraforge/plugin.cfg`.
+2. Dans le fichier `.csproj` de votre projet, ajoutez ces propriétés à un groupe `PropertyGroup`. Compilez avec `dotnet build`.
+
+```xml
+<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+<LangVersion>latest</LangVersion>
 ```
 
-Sous Windows, le bouton **Importer** du gestionnaire de projets permet aussi d’ouvrir le fichier `project.godot` après `dotnet build`. Utilisez l’exécutable Godot .NET 64 bits. Conservez `addons/terraforge/game/native/windows/terraforge.dll` à son emplacement. La console de la scène doit afficher `Rust True x86_64`. Le test Windows automatisé lance Godot sans affichage, charge la DLL et vérifie le terrain, les profils et une seconde génération.
+3. Activez **PIGG** dans les extensions des paramètres du projet. Redémarrez l’éditeur pour charger les paramètres des shaders.
+4. Ouvrez une scène 3D avec une racine et choisissez **Projet → Outils → PIGG • Ajouter un paysage**. Un seul paysage peut être actif par processus.
 
-Lancez la scène avec **F5**. Les flèches déplacent la caméra. Maintenez le bouton droit de la souris pour regarder autour de vous. Espace et C modifient l’altitude. Maj accélère.
+![Vue au sol dans Godot](docs/sous-bois.png)
 
-Pour ajouter TerraForge à un projet existant, décompressez **TerraForge-addon.zip** à sa racine. Activez `AllowUnsafeBlocks` et mettez `LangVersion` sur `latest` dans le fichier de projet C#. Après compilation, activez TerraForge dans les paramètres des extensions, redémarrez l’éditeur et choisissez **Projet → Outils → TerraForge • Ajouter un paysage**.
+## Inspecteur et API
 
-![Vue au sol du profil de référence](docs/sous-bois.png)
+Les commandes de PIGG suivent la langue de l’éditeur Godot, en français ou en anglais. Sélectionnez **TerraWorld3D** pour choisir un éclairage fixe, tirer une graine ou importer et exporter des profils. Ctrl+Z annule ces modifications. Décochez **Freeze Time** pour rétablir le cycle solaire.
 
-## Paramètres et API
+Dans **WorldManager**, laissez **Preset** sur **Custom** et dépliez **Params**. Les options **Seed**, **Relief**, **WorldScale**, **StartQuality**, **ForestMode**, **GroundStrength** et **UseRust** se règlent directement sur ce nœud. L’effet des 124 champs varie selon le mode de génération. Le champ historique `chunkRenderDistance` ne pilote pas le quadtree actuel.
 
-Sélectionnez **TerraWorld3D** dans l’arbre de la scène pour afficher les commandes de l’extension en haut de l’inspecteur. **Graine aléatoire** propose un autre archipel. **Aube**, **Midi**, **Soir** et **Nuit** fixent l’éclairage au lancement. Décochez **Freeze Time** pour réactiver le cycle.
+**Avant le lancement**, l’import dans l’inspecteur peut changer l’échelle. **Pendant l’exécution**, `ImportProfile(json)` exige l’échelle déjà utilisée par la scène. La méthode renvoie une chaîne vide et régénère le terrain en cas de succès. Une erreur laisse le profil actif intact.
 
-Avec **Importer un profil JSON**, reprenez les paramètres d’un paysage Web, échelle comprise, avant de lancer la scène. L’import, le tirage de graine et les réglages de lumière sont annulables avec Ctrl+Z. **Exporter le profil JSON** enregistre les paramètres du terrain. L’éclairage et la position de la caméra restent indépendants du profil.
-
-Dépliez **TerraWorld3D → WorldManager → Params** dans l’inspecteur. Les 124 champs exposés de WorldParams couvrent la répartition des îles, les plages, les pentes, les montagnes, la végétation, les bruits et le rendu. Leur effet dépend de la voie de génération choisie. Certains champs historiques, dont `chunkRenderDistance`, ne pilotent pas le quadtree actuel. Laissez **Preset** sur **Custom** pour appliquer votre ressource. Sur WorldManager, modifiez aussi **Seed**, **Relief**, **WorldScale**, **StartQuality**, **ForestMode**, **GroundStrength** ou **UseRust**. Sur la racine, **OverrideTime**, **Hour** et **FreezeTime** fixent l’éclairage.
-
-Exemple à attacher à la scène parente en GDScript.
+Exemple GDScript à attacher au parent du nœud `TerraWorld3D`. La ligne `paysage.SetView(...)` peut être remplacée par celle copiée depuis l’atelier Web.
 
 ```gdscript
 extends Node3D
@@ -65,44 +94,20 @@ func _ready():
     paysage.Generate(Vector2(12345, 67890), params)
     await paysage.LandscapeReady
     print(paysage.HeightAt(19181, -24953))
-    var grille = paysage.SampleGrid(19181, -24953, 32, 32, 1.0)
-    print(grille.size())
+    print(paysage.SampleGrid(19181, -24953, 32, 32, 1.0).size())
     paysage.SetView(19181, 4.76617, -24953, 61.0, -6.0)
     print(profil)
 ```
 
-Les coordonnées absolues suivent la convention X et Z du générateur. L’API tient compte du décalage d’origine et du signe de Z dans Godot. Les signaux disponibles sont `GenerationStarted`, `ProgressChanged` et `LandscapeReady`. `IsNative()` et `EngineStops()` permettent de vérifier l’utilisation de Rust. `ImportProfile(texte_json)` renvoie une chaîne vide en cas de succès et lance la régénération. Le profil contient graine, échelle, relief et WorldParams. Pour un import à l’exécution, sélectionnez l’échelle du profil avant le lancement de la scène. Les options de présentation et la caméra sont propres à la scène.
+Les coordonnées absolues suivent les axes X et Z du générateur. L’API gère le décalage d’origine et l’inversion de Z dans Godot. `HeightAt` peut renvoyer `NaN` si la hauteur est indisponible. `SampleGrid` accepte de 1 à 2 048 points par axe, avec un pas positif. Elle renvoie un tableau vide avant le chargement ou si les arguments sont invalides. Les signaux sont `GenerationStarted`, `ProgressChanged` et `LandscapeReady`. Utilisez `IsNative()` et `EngineStops()` pour contrôler l’utilisation de Rust.
 
-## Atelier Web
-
-[Ouvrir l’atelier 3D](https://aciderix.github.io/TerraForge/atelier/) dans un navigateur récent avec WebAssembly et WebGL 2. La première visite charge environ 218 Mio de moteur, de textures et de modèles. Le relief et les rivières sont ensuite calculés sur l’appareil. Le chargement initial dépend du processeur et de la carte graphique.
-
-La liste en haut de la scène change les réglages graphiques sans relancer la génération. Au démarrage, l’éditeur choisit Éco pour un écran tactile à pointeur principal peu précis, et Élevée sur ordinateur. Un lien avec le paramètre `mode` force le choix. Le compteur affiche le nombre d’images par seconde.
-
-| Réglage | Rendu |
-| --- | --- |
-| [Élevée](https://aciderix.github.io/TerraForge/atelier/?mode=godot) | Référence avec échelle 3D de 90 %, MSAA 4×, lueur et ombres à 90 m |
-| [Fluide](https://aciderix.github.io/TerraForge/atelier/?mode=fluide) | Échelle de 75 %, ombres à 28 m, MSAA et lueur désactivés |
-| [Éco · Mobile](https://aciderix.github.io/TerraForge/atelier/?mode=eco) | Échelle de 60 %, ombres, MSAA et lueur désactivés. Le calcul des rivières éloignées attend que l’île s’approche à 6 km. |
-
-Sur écran tactile, faites glisser la vue pour regarder autour de vous. Maintenez les flèches pour naviguer, **+** et **−** pour changer d’altitude. Le mode Éco conserve les textures et le téléchargement initial. La mémoire disponible peut limiter l’utilisation sur les téléphones. Les essais tactiles sont effectués en émulation dans Chromium.
-
-Sur mobile, ouvrez un outil avec la barre du bas. Touchez de nouveau son icône pour revenir à la vue 3D. Sur PC, cliquez dans le paysage avant d’utiliser les flèches ou ZQSD (WASD). Faites glisser la souris pour regarder autour de vous. Espace et C modifient l’altitude, Maj accélère. Échap arrête la caméra. La cible ramène au départ.
-
-- **Monde** regroupe la graine, le relief et l’échelle. **Annuler** et **Rétablir** relancent une variante parmi les 20 dernières générations de la session.
-- **Terrain** permet de rechercher un réglage par nom français ou par nom de champ. Cliquez sur **Générer le paysage** pour appliquer vos modifications.
-- **Lumière** propose quatre heures et un curseur. **Reprendre** relance le cycle jour-nuit.
-- **Profils** importe ou exporte un fichier JSON. **Marquer** conserve un point de vue jusqu’à la prochaine génération. Copiez la ligne `paysage.SetView(...)` pour retrouver ce cadrage dans Godot après le signal `LandscapeReady`.
-
-Pour servir la version autonome, décompressez **TerraForge-Web.zip** et exécutez `python3 -m http.server 8000 --bind 127.0.0.1` dans le dossier. Ouvrez [localhost sur le port 8000](http://127.0.0.1:8000/). Le serveur fournit uniquement les fichiers statiques.
-
-### Coût des déplacements
+## Mesures et profil de référence
 
 Sur le profil de référence, après le chargement, 16 déplacements successifs de 25 m sur l’axe X produisent 1 858 mises à jour de végétation contre 5 167 en 0.3.0. Les messages binaires du Worker vers la scène représentent 23,9 Mo contre 58,3 Mo. Les mesures portent sur les données transférées en mémoire, indépendamment de la fréquence d’affichage ou du débit réseau.
 
 Le calcul des bassins éloignés est confié à un deuxième Worker. Le calcul d’une île est suivi de l’ajustement des cours d’eau au terrain et d’une mise à jour des tuiles concernées. L’ordre de disponibilité des îles lointaines varie avec les déplacements et le cache. Une vue en cours de chargement peut donc différer de la référence stabilisée.
 
-## Profil de référence
+### Rendus de référence
 
 Choisissez les graines **12345 et 67890**, le relief **Piste 2** et l’échelle **Tahiti**. Les deux captures en haut de page proviennent de Godot à 9 h 30. Les captures suivantes proviennent de Chromium.
 
@@ -138,16 +143,17 @@ make package pages   # archives dans dist/ et site dans dist/pages/
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/pages
 ```
 
-Sous Windows x64, pour compiler à partir des sources, installez aussi PowerShell 7, Rust stable MSVC et les outils de compilation Visual C++. Lancez `pwsh -File tools/windows.ps1`. Le script télécharge Godot .NET 4.7.2, vérifie la somme SHA-256, compile la DLL et le projet, puis exécute la scène de test. Pour réutiliser une installation, ajoutez `-Godot "C:\chemin\Godot_v4.7.2-stable_mono_win64_console.exe"`.
+Pour compiler le plugin sous Windows x64, installez les SDK .NET 8 et 9, PowerShell 7, Rust stable MSVC et les outils de compilation Visual C++. Lancez `pwsh -File tools/windows.ps1`. Le script télécharge Godot .NET 4.7.2, vérifie la somme SHA-256, compile la DLL et le projet, puis exécute la scène de test. Pour réutiliser une installation, ajoutez `-Godot "C:\chemin\Godot_v4.7.2-stable_mono_win64_console.exe"`.
 
-Pour tester l’atelier dans Chromium, installez Playwright pour Node.js et lancez la commande suivante avec le serveur local en cours d’exécution.
+Pour tester l’atelier dans Chromium, installez Playwright pour Node.js et son navigateur Chromium, puis lancez les commandes suivantes avec le serveur local en cours d’exécution.
 
 ```sh
+PAGES_URL=http://127.0.0.1:8000/ node tests/site.cjs
 ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/controls.cjs
 ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/browser.cjs --render
 ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/streaming.cjs
 ```
 
-Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier TerraForge** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/TerraForge/releases).
+Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier PIGG** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Une compilation locale n’embarque que les bibliothèques natives disponibles sur cette machine. Le workflow de publication assemble les deux plateformes. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/TerraForge/releases).
 
 Les sources et les données de ce dépôt conservent leurs droits respectifs. Voir [les crédits et mentions de tiers](THIRD-PARTY.txt).

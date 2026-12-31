@@ -77,24 +77,24 @@ function water(gx,gz) {
     }
 }
 async function generate(msg) {
-    report("Chargement de terraforge-core");
+    report("engine");
     config = msg;
     moduleCode = await WebAssembly.compile(await (await fetch('terraforge.wasm')).arrayBuffer());
     core = (await WebAssembly.instantiate(moduleCode,{env:{now:()=>performance.now()}})).exports;
     scale = msg.scale;
     msg.values.forEach((value,i)=>core.set_param(i,Number(value)));
-    report("Calcul du relief");
-    if (!core.start(...msg.seed,msg.relief,scale)) throw Error("Aucune île de départ avec ces paramètres.");
+    report("relief");
+    if (!core.start(...msg.seed,msg.relief,scale)) throw Error("noIsland");
     const start = new Float64Array(read()), [gx,gz]=start.slice(3);
     await initializePlants();
     view = [...start.slice(0,3)];
-    report("Simulation des rivières et des lacs");
+    report("rivers");
     core.hydro(gx,gz);
     rivers.add(gx+'/'+gz);
     updateHydrology();
     postMessage({type:'view',x:view[0],y:view[1],z:view[2],scale,blend:msg.blend});
     sea();
-    report("Maillages du terrain");
+    report("mesh");
     terrain();
     if (scale===2) water(gx,gz);
     vegetation();
@@ -114,7 +114,7 @@ onmessage = async ({data:m}) => {
             postMessage({type:'complete'});
             scheduleRivers();
         }
-    } catch (e) { postMessage({type:'error',message:String(e)}); }
+    } catch (e) { postMessage({type:'error',message:e.message || String(e)}); }
 };
 
 let catalog, patches = new Map(), visiblePlants = new Map();
@@ -126,7 +126,7 @@ async function initializePlants() {
         const bytes=new Uint8Array(await (await fetch(name)).arrayBuffer());
         const ptr=core.reserve_input(bytes.length);
         new Uint8Array(core.memory.buffer,ptr,bytes.length).set(bytes);
-        if((id===-1?core.mount():core.settings(id))!==0) throw Error("Configuration v162 incompatible");
+        if((id===-1?core.mount():core.settings(id))!==0) throw Error("config");
     }
 }
 function vegetation() {
@@ -211,11 +211,11 @@ function scheduleRivers(){
 async function computeCatchment({moduleCode,config,x,z}){
     core=(await WebAssembly.instantiate(moduleCode,{env:{now:()=>performance.now()}})).exports;
     config.values.forEach((v,i)=>core.set_param(i,Number(v)));
-    if(!core.start(...config.seed,config.relief,config.scale))throw Error("Île introuvable");
+    if(!core.start(...config.seed,config.relief,config.scale))throw Error("island");
     const options=new Uint8Array(await (await fetch("options.bin")).arrayBuffer());
     const ptr=core.reserve_input(options.length);
     new Uint8Array(core.memory.buffer,ptr,options.length).set(options);
-    if(core.settings(0)!==0) throw Error("Configuration des rivières incompatible");
+    if(core.settings(0)!==0) throw Error("riverConfig");
     core.catchment(x,z);
     const data=read();
     postMessage({type:'catchment',data},[data]);
@@ -226,7 +226,7 @@ function nextRiver(){
     erosion=new Worker('worker.js');
     erosion.onerror=event=>{
         erosion.terminate(); erosion=null;
-        postMessage({type:'warning',message:event.message || 'Calcul hydrologique indisponible'});
+        postMessage({type:'warning',message:event.message || 'Hydrology unavailable'});
     };
     erosion.onmessage=({data:m})=>{
         erosion.terminate(); erosion=null;
@@ -235,12 +235,12 @@ function nextRiver(){
             const ptr=core.reserve_input(m.data.byteLength);
             new Uint8Array(core.memory.buffer,ptr,m.data.byteLength).set(new Uint8Array(m.data));
             const fitted=core.fit_rivers(x,z);
-            if(fitted<0) throw Error("Cache des rivières incompatible");
+            if(fitted<0) throw Error("riverCache");
             if(fitted){
                 awaitingRender=true;
                 refreshIsland(x,z);
             }else scheduleRivers();
-        }catch(e){postMessage({type:'warning',message:String(e)});}
+        }catch(e){postMessage({type:'warning',message:e.message || String(e)});}
     };
     erosion.postMessage({type:'catchment',moduleCode,config,x,z});
     return true;

@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>TerraForge · Atelier de paysage</title>
+  <title data-en="PIGG · Landscape editor">PIGG · Atelier de paysage</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <script defer src="world.js"></script><script defer src="navigation.js"></script><script defer src="client.js"></script>
+  <script defer src="language.js"></script><script defer src="world.js"></script><script defer src="navigation.js"></script><script defer src="client.js"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -18,93 +18,94 @@
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
 <header>
-  <a class="brand" href="../" title="Accueil"><svg><use href="#mark"/></svg>TerraForge</a>
-  <span id="state" role="status">Atelier de paysage</span>
+  <a class="brand" href="../" data-lang-link title="Accueil" data-en-title="Home"><svg><use href="#mark"/></svg>PIGG</a>
+  <span id="state" role="status" data-en="Landscape editor">Atelier de paysage</span>
   <span id="fps"></span>
-  <select id="quality" aria-label="Qualité du rendu" title="Qualité graphique">
-    <option value="godot">Élevée</option><option value="fluide">Fluide</option><option value="eco">Éco</option>
+  <select id="quality" aria-label="Qualité du rendu" data-en-aria-label="Render quality" title="Qualité graphique" data-en-title="Graphics quality">
+    <option value="godot" data-en="High">Élevée</option><option value="fluide" data-en="Smooth">Fluide</option><option value="eco" data-en="Eco">Éco</option>
   </select>
-  <button id="help" aria-label="Aide à la navigation" title="Navigation">?</button>
+  <button id="language" type="button" lang="en" aria-label="Switch to English">EN</button>
+  <button id="help" aria-label="Aide à la navigation" data-en-aria-label="Navigation help" title="Navigation" data-en-title="Navigation">?</button>
 </header>
-<aside aria-label="Éditeur">
-  <nav aria-label="Outils">
-    <button data-tab="world" aria-controls="world"><svg><use href="#mount"/></svg>Monde</button>
-    <button data-tab="advanced" aria-controls="advanced"><svg><use href="#adjust"/></svg>Terrain</button>
-    <button data-tab="light" aria-controls="light"><svg><use href="#sun"/></svg>Lumière</button>
-    <button data-tab="profiles" aria-controls="profiles"><svg><use href="#folder"/></svg>Profils</button>
+<aside aria-label="Éditeur" data-en-aria-label="Editor">
+  <nav aria-label="Outils" data-en-aria-label="Tools">
+    <button data-tab="world" aria-controls="world"><svg><use href="#mount"/></svg><span data-en="World">Monde</span></button>
+    <button data-tab="advanced" aria-controls="advanced"><svg><use href="#adjust"/></svg><span data-en="Terrain">Terrain</span></button>
+    <button data-tab="light" aria-controls="light"><svg><use href="#sun"/></svg><span data-en="Lighting">Lumière</span></button>
+    <button data-tab="profiles" aria-controls="profiles"><svg><use href="#folder"/></svg><span data-en="Profiles">Profils</span></button>
   </nav>
   <div id="sheet">
-    <div id="handle"><strong id="tabTitle"></strong><button id="close" aria-label="Fermer les réglages">Fermer ×</button></div>
+    <div id="handle"><strong id="tabTitle"></strong><button id="close" aria-label="Fermer les réglages" data-en-aria-label="Close settings" data-en="Close ×">Fermer ×</button></div>
     <div id="scroll">
       <form id="form" novalidate>
         <section id="world">
-          <div class="row"><h2>Graine</h2><button type="button" class="link" id="random">Au hasard</button></div>
+          <div class="row"><h2 data-en="Seed">Graine</h2><button type="button" class="link" id="random" data-en="Randomize">Au hasard</button></div>
           <div class="pair">
             <label>X <input type="number" id="seedX" step="any" required min="-16777216" max="16777216" value="12345"></label>
             <label>Z <input type="number" id="seedZ" step="any" required min="-16777216" max="16777216" value="67890"></label>
           </div>
-          <p>Les deux nombres identifient l’archipel. Conservez-les pour le retrouver.</p>
-          <label>Relief <select id="relief"><option>Jeu</option><option>Piste 1</option><option selected>Piste 2</option><option>Piste 3</option><option>Jeu + réel</option><option>Réel</option></select></label>
-          <label>Échelle <select id="scale"><option>Unity</option><option>×3</option><option selected>Tahiti</option></select></label>
+          <p data-en="These two numbers identify your islands. Keep them to recreate the same landscape.">Les deux nombres identifient l’archipel. Conservez-les pour le retrouver.</p>
+          <label data-en="Landform">Relief <select id="relief"><option data-en="Game">Jeu</option><option data-en="Variant 1">Piste 1</option><option selected data-en="Variant 2">Piste 2</option><option data-en="Variant 3">Piste 3</option><option data-en="Game + real">Jeu + réel</option><option data-en="Real">Réel</option></select></label>
+          <label data-en="Scale">Échelle <select id="scale"><option>Unity</option><option>×3</option><option selected>Tahiti</option></select></label>
           <hr>
-          <div class="row"><h2>Variantes</h2><button class="link" id="reset" type="button">Par défaut</button></div>
-          <div class="row"><button id="undo" type="button" disabled>↶ Annuler</button><button id="redo" type="button" disabled>Rétablir ↷</button></div>
-          <p>Revenez aux réglages d’une génération précédente ou rétablissez la suivante.</p>
+          <div class="row"><h2 data-en="History">Variantes</h2><button class="link" id="defaults" type="button" data-en="Defaults">Par défaut</button></div>
+          <div class="row"><button id="undo" type="button" disabled data-en="↶ Undo">↶ Annuler</button><button id="redo" type="button" disabled data-en="Redo ↷">Rétablir ↷</button></div>
+          <p data-en="Go back to the previous landscape settings or restore the next version.">Revenez aux réglages d’une génération précédente ou rétablissez la suivante.</p>
         </section>
         <section id="advanced" hidden>
-          <input type="search" placeholder="Chercher parmi 124 paramètres" aria-label="Rechercher un paramètre" id="search">
+          <input type="search" placeholder="Chercher parmi 124 paramètres" data-en-placeholder="Search 124 parameters" aria-label="Rechercher un paramètre" data-en-aria-label="Find a parameter" id="search">
           <div id="groups"></div>
-          <p id="empty" hidden>Aucun paramètre trouvé.</p>
+          <p id="empty" hidden data-en="No matching parameters.">Aucun paramètre trouvé.</p>
         </section>
       </form>
       <section id="light" hidden>
-        <div class="row"><h2>Soleil</h2><output id="clock" for="hour">09:30</output></div>
-        <input aria-label="Heure du jour" id="hour" type="range" min="0" max="1439" step="1" value="570">
-        <div class="times"><button data-minute="360">Aube</button><button data-minute="720">Midi</button><button data-minute="1080">Soir</button><button data-minute="1320">Nuit</button></div>
-        <button id="pause" aria-pressed="false">Pause</button>
-        <p>Changer l’heure suspend le cycle jour et nuit. La lumière se met à jour immédiatement.</p>
+        <div class="row"><h2 data-en="Sun">Soleil</h2><output id="clock" for="hour">09:30</output></div>
+        <input aria-label="Heure du jour" data-en-aria-label="Time of day" id="hour" type="range" min="0" max="1439" step="1" value="570">
+        <div class="times"><button data-minute="360" data-en="Dawn">Aube</button><button data-minute="720" data-en="Noon">Midi</button><button data-minute="1080" data-en="Evening">Soir</button><button data-minute="1320" data-en="Night">Nuit</button></div>
+        <button id="pause" aria-pressed="false" data-en="Pause">Pause</button>
+        <p data-en="Changing the time pauses the day and night cycle. Lighting updates immediately.">Changer l’heure suspend le cycle jour et nuit. La lumière se met à jour immédiatement.</p>
       </section>
       <section id="profiles" hidden>
-        <h2>Profil de terrain</h2>
-        <p>Emportez la graine, le relief, l’échelle et les 124 paramètres dans Godot ou un autre navigateur.</p>
-        <button id="save" disabled>Exporter le profil JSON</button>
-        <button id="open" disabled>Importer un profil…</button>
+        <h2 data-en="Terrain profile">Profil de terrain</h2>
+        <p data-en="Take the seed, landform, scale and all 124 parameters into Godot or another browser.">Emportez la graine, le relief, l’échelle et les 124 paramètres dans Godot ou un autre navigateur.</p>
+        <button id="save" disabled data-en="Export JSON profile">Exporter le profil JSON</button>
+        <button id="open" disabled data-en="Import a profile…">Importer un profil…</button>
         <input id="file" type="file" accept=".json,application/json" hidden>
         <hr>
-        <h2>Point de vue</h2>
-        <p>Mémorisez votre position et l’angle de la caméra dans ce paysage. Une nouvelle génération efface le repère.</p>
-        <div class="row"><button id="pin" disabled>Marquer</button><button id="recall" disabled>Y revenir</button></div>
+        <h2 data-en="Viewpoint">Point de vue</h2>
+        <p data-en="Save the camera position and angle for this landscape. Generating a new landscape clears the bookmark.">Mémorisez votre position et l’angle de la caméra dans ce paysage. Une nouvelle génération efface le repère.</p>
+        <div class="row"><button id="pin" disabled data-en="Bookmark">Marquer</button><button id="recall" disabled data-en="Return">Y revenir</button></div>
         <div id="viewCode" hidden>
-          <p>Pour retrouver ce cadrage dans Godot, copiez cette ligne après le signal <code>LandscapeReady</code>.</p>
-          <textarea id="setView" aria-label="Code GDScript du point de vue" readonly rows="3"></textarea>
+          <p data-en="To use this view in Godot, paste this line after the LandscapeReady signal.">Pour retrouver ce cadrage dans Godot, copiez cette ligne après le signal LandscapeReady.</p>
+          <textarea id="setView" aria-label="Code GDScript du point de vue" data-en-aria-label="GDScript for this viewpoint" readonly rows="3"></textarea>
         </div>
       </section>
     </div>
-    <footer><output id="notice" role="status"></output><button type="submit" form="form" id="generate" disabled>Générer le paysage</button></footer>
+    <footer><output id="notice" role="status"></output><button type="submit" form="form" id="generate" disabled data-en="Generate landscape">Générer le paysage</button></footer>
   </div>
 </aside>
 <main>
-  <canvas id="canvas" tabindex="0" aria-label="Vue 3D du paysage"></canvas>
+  <canvas id="canvas" tabindex="0" aria-label="Vue 3D du paysage" data-en-aria-label="3D landscape view"></canvas>
   <div id="bar">
-    <button id="home" disabled aria-label="Retour au départ" title="Retour au départ"><svg><use href="#center"/></svg></button>
-    <button id="full" aria-label="Plein écran" title="Plein écran"><svg><use href="#expand"/></svg></button>
+    <button id="home" disabled aria-label="Retour au départ" data-en-aria-label="Return to start" title="Retour au départ" data-en-title="Return to start"><svg><use href="#center"/></svg></button>
+    <button id="full" aria-label="Plein écran" data-en-aria-label="Full screen" title="Plein écran" data-en-title="Full screen"><svg><use href="#expand"/></svg></button>
   </div>
-  <div id="pad" aria-label="Navigation tactile">
+  <div id="pad" aria-label="Navigation tactile" data-en-aria-label="Touch controls">
     <div class="directions">
-      <button data-drive="4" aria-label="Avancer">↑</button><button data-drive="1" aria-label="Gauche">←</button>
-      <button data-drive="8" aria-label="Reculer">↓</button><button data-drive="2" aria-label="Droite">→</button>
+      <button data-drive="4" aria-label="Avancer" data-en-aria-label="Move forward">↑</button><button data-drive="1" aria-label="Gauche" data-en-aria-label="Move left">←</button>
+      <button data-drive="8" aria-label="Reculer" data-en-aria-label="Move backward">↓</button><button data-drive="2" aria-label="Droite" data-en-aria-label="Move right">→</button>
     </div>
-    <div class="altitude"><button data-drive="16" aria-label="Monter">+</button><button data-drive="32" aria-label="Descendre">−</button></div>
+    <div class="altitude"><button data-drive="16" aria-label="Monter" data-en-aria-label="Move up">+</button><button data-drive="32" aria-label="Descendre" data-en-aria-label="Move down">−</button></div>
   </div>
-  <div id="hint" class="help">Cliquez dans la vue · Glissez pour regarder · Flèches pour avancer</div>
-  <div id="loading" role="status"><div class="spinner"></div><strong id="step">Chargement du moteur Godot</strong>
-    <small id="detail">Calcul local dans ce navigateur</small></div>
+  <div id="hint" class="help" data-en="Click the view · Drag to look around · Use arrow keys to move">Cliquez dans la vue · Glissez pour regarder · Flèches pour avancer</div>
+  <div id="loading" role="status"><div class="spinner"></div><strong id="step" data-en="Loading Godot">Chargement du moteur Godot</strong>
+    <small id="detail" data-en="Running locally in your browser">Calcul local dans ce navigateur</small></div>
 </main>
 <dialog id="guide">
-  <h2>Se déplacer</h2>
-  <p>Glissez dans le paysage pour tourner la caméra. Sur écran tactile, utilisez les flèches pour avancer et les touches + et − pour changer d’altitude.</p>
-  <p>Sur PC, cliquez dans la vue puis utilisez les flèches ou ZQSD (WASD). Espace pour monter, C pour descendre, Maj pour accélérer. Échap arrête le mouvement.</p>
-  <p>La cible ramène au point de départ. Dans Profils, vous pouvez aussi marquer un point de vue.</p>
-  <form method="dialog"><button>Fermer</button></form>
+  <h2 data-en="Moving around">Se déplacer</h2>
+  <p data-en="Drag the landscape to look around. On a touchscreen, use the arrows to move and the + and − buttons to change altitude.">Glissez dans le paysage pour tourner la caméra. Sur écran tactile, utilisez les flèches pour avancer et les touches + et − pour changer d’altitude.</p>
+  <p data-en="On a computer, click the view and use the arrow keys or WASD (ZQSD on AZERTY). Space moves up, C moves down and Shift speeds up. Press Escape to stop.">Sur PC, cliquez dans la vue puis utilisez les flèches ou ZQSD (WASD). Espace pour monter, C pour descendre, Maj pour accélérer. Échap arrête le mouvement.</p>
+  <p data-en="The target button returns you to the start. In Profiles, you can also bookmark a viewpoint.">La cible ramène au point de départ. Dans Profils, vous pouvez aussi marquer un point de vue.</p>
+  <form method="dialog"><button data-en="Close">Fermer</button></form>
 </dialog>
 </body></html>

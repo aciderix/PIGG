@@ -10,7 +10,7 @@ public partial class TerraWorld3D : Node3D
     [Signal] public delegate void LandscapeReadyEventHandler();
     [Signal] public delegate void ProgressChangedEventHandler(float progress);
 
-    [ExportGroup("Lumière")]
+    [ExportGroup("Lighting / Lumière")]
     [Export] public bool OverrideTime { get; set; }
     [Export(PropertyHint.Range, "0,24,0.01")] public float Hour { get; set; } = 9.5f;
     [Export] public bool FreezeTime { get; set; }
@@ -25,7 +25,7 @@ public partial class TerraWorld3D : Node3D
         if (OverrideTime) world.SetHour(Hour, FreezeTime, false);
         if (world.ForestMode != world.CanopyMode) world.SetCanopy(world.ForestMode);
         if (world.GroundStrength != 1) world.SetTerrainParam("texture_strength", world.GroundStrength);
-        GD.Print($"TerraForge | seed {world.SeedLabel} | {world.Relief} | Rust {Native.On} {Native.Why} | albedo {world.GroundLayers("ground_albedo")} | normal {world.GroundLayers("ground_normal")}");
+        GD.Print($"PIGG | seed {world.SeedLabel} | {world.Relief} | Rust {Native.On} {Native.Why} | albedo {world.GroundLayers("ground_albedo")} | normal {world.GroundLayers("ground_normal")}");
         EmitSignal(SignalName.GenerationStarted);
     }
 
@@ -45,7 +45,7 @@ public partial class TerraWorld3D : Node3D
         }
         if (ready || !world.InitialLoadDone) return;
         ready = true;
-        GD.Print($"TerraForge | chunks {world.ChunksLoaded} | Rust {Native.On} | stops {Native.Stops} | landscape only {world.LandscapeOnly()}");
+        GD.Print($"PIGG | chunks {world.ChunksLoaded} | Rust {Native.On} | stops {Native.Stops} | landscape only {world.LandscapeOnly()}");
         EmitSignal(SignalName.LandscapeReady);
     }
 
@@ -90,7 +90,8 @@ public partial class TerraWorld3D : Node3D
         if (error.Length != 0) return error;
         // The v162 quadtree is constructed once, at scene startup.
         if (profile.Scale != (int)World.WorldScale)
-            return "Choisissez l’échelle du profil dans WorldManager avant de lancer la scène.";
+            return TerraProfile.Localize("Choisissez l’échelle du profil dans WorldManager avant de lancer la scène.",
+                "Select the profile scale in WorldManager before running the scene.");
         World.Relief = (WorldManager.ReliefMode)profile.Relief;
         Generate(profile.Seed, profile.Settings);
         return "";

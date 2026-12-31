@@ -1,11 +1,11 @@
 ; Engine configuration file.
-; TerraForge · Godot 4.7.2 .NET
+; PIGG · Godot 4.7.2 .NET
 
 config_version=5
 
 [application]
 
-config/name="TerraForge"
+config/name="PIGG"
 run/main_scene="res://addons/terraforge/TerraWorld3D.tscn"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 

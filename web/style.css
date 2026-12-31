@@ -117,3 +117,11 @@ dialog button {width:100%}
   nav button {flex-direction:row}
 }
 #setView {width:100%; resize:vertical; font:14px/1.5 ui-monospace,monospace; padding:8px; border:1px solid var(--line); color:var(--ink)}
+#language {font:600 13px ui-monospace,monospace; padding:4px 8px; min-height:36px}
+@media (max-width:440px) {
+  header {gap:6px}
+  .brand {font-size:17px}
+}
+@media (max-width:365px) {
+  #quality {max-width:74px}
+}

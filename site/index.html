@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TerraForge · Éditeur d’archipels</title>
-<meta name="description" content="Générez un archipel en 3D dans votre navigateur ou avec l’extension TerraForge pour Godot .NET.">
+<title data-en="PIGG · Procedural Island Generator for Godot">PIGG · Éditeur d’archipels</title>
+<meta name="description" data-en-content="Generate a 3D archipelago in your browser or with the PIGG plugin for Godot .NET." content="Générez un archipel en 3D dans votre navigateur ou avec l’extension PIGG pour Godot .NET.">
 <meta name="theme-color" content="#f8f8f4"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -61,49 +61,58 @@ footer{font-size:14px;flex-wrap:wrap;padding:26px 0 42px;gap:12px}
   figcaption{font-size:12px}
 }
 @media(max-width:365px){header{gap:5px}nav{gap:8px;font-size:12px}.brand{font-size:18px}}
+#language{border:1px solid var(--line);border-radius:4px;min-height:40px;padding:0 12px;font:600 14px ui-monospace,monospace;background:transparent;color:inherit;cursor:pointer}
+#language:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:510px){header nav a[href*="github.com"]{display:none}header{gap:4px}nav{gap:8px}#language{padding:0 8px}}
+@media(max-width:365px){.brand svg{display:none}}
+.subtitle{font-size:14px;font-weight:450;letter-spacing:0;color:#425b60;border-left:1px solid var(--line);margin-left:10px;padding-left:16px}
+@media(max-width:1020px){.subtitle{display:none}}
+@media(max-width:510px){header nav a[href*="github.com"]{display:block}}
+@media(max-width:365px){header nav a[href*="github.com"]{display:none}}
 </style>
+<script defer src="atelier/language.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 19C9 13 8 4 19 3S26 12 32 19 28 33 19 31 0 30 3 19Z M8 20C13 15 13 8 19 8S23 16 28 20 24 28 19 26 5 26 8 20Z M14 20Q20 9 22 21Q21 23 14 20Z"/></svg>TerraForge</a>
-  <nav><a href="#comparaison">Comparer les rendus</a><a href="#plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub</a></nav>
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 19C9 13 8 4 19 3S26 12 32 19 28 33 19 31 0 30 3 19Z M8 20C13 15 13 8 19 8S23 16 28 20 24 28 19 26 5 26 8 20Z M14 20Q20 9 22 21Q21 23 14 20Z"/></svg>PIGG<span class="subtitle" lang="en">Procedural Island Generator for Godot</span></a>
+  <nav><a href="#comparaison" data-en="Compare views">Comparer les rendus</a><a href="#plugin" data-en="Godot plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub</a><button id="language" lang="en" aria-label="Switch to English">EN</button></nav>
 </header>
 <main>
   <article>
     <div>
-      <h1>Éditeur d’archipels</h1>
-      <p>Choisissez une graine, réglez la pente des montagnes ou la largeur des plages et survolez le résultat en 3D.</p>
-      <a class="button" href="atelier/">Ouvrir l’éditeur <span>→</span></a>
-      <small>{{size}} Mio au premier chargement · WebGL 2</small>
-      <div class="modes"><a href="atelier/?mode=eco">Mode mobile</a><a href="atelier/?mode=fluide">Mode fluide</a></div>
+      <h1 data-en="Archipelago editor">Éditeur d’archipels</h1>
+      <p data-en="Choose a seed, adjust the mountain slopes or the width of the beaches, then fly over your islands in 3D.">Choisissez une graine, réglez la pente des montagnes ou la largeur des plages et survolez le résultat en 3D.</p>
+      <a class="button" data-lang-link href="atelier/" data-en="Open the editor">Ouvrir l’éditeur<span>→</span></a>
+      <small data-en="{{size}} MiB on first load · WebGL 2">{{size}} Mio au premier chargement · WebGL 2</small>
+      <div class="modes"><a data-lang-link href="atelier/?mode=eco" data-en="Mobile mode">Mode mobile</a><a data-lang-link href="atelier/?mode=fluide" data-en="Smooth mode">Mode fluide</a></div>
     </div>
     <figure id="comparaison">
       <div class="compare">
-        <img src="archipel.png" width="960" height="540" alt="Relief enneigé et lagon dans Godot">
-        <img src="web-vue.png" width="960" height="540" alt="Même archipel dans le navigateur">
+        <img src="archipel.png" width="960" height="540" alt="Relief enneigé et lagon dans Godot" data-en-alt="Snowy peaks and lagoon in Godot">
+        <img src="web-vue.png" width="960" height="540" alt="Même archipel dans le navigateur" data-en-alt="The same islands in the browser">
         <span class="left">Godot</span><span class="right">Web</span>
         <div class="divider"></div>
-        <input type="range" id="split" min="0" max="100" value="50" aria-label="Part du rendu Godot en pourcentage">
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Part du rendu Godot en pourcentage" data-en-aria-label="Percentage of the Godot view shown">
       </div>
-      <figcaption><strong>Glissez pour comparer</strong><span>12345 × 67890 · Piste 2 · 09 h 30</span></figcaption>
+      <figcaption><strong data-en="Drag to compare">Glissez pour comparer</strong><span data-en="12345 × 67890 · Variant 2 · 09:30">12345 × 67890 · Piste 2 · 09 h 30</span></figcaption>
     </figure>
   </article>
   <article id="plugin">
     <figure>
-      <img src="sous-bois.png" width="960" height="540" alt="Sous les arbres du littoral dans Godot" loading="lazy">
-      <figcaption>Au sol dans Godot · Même graine</figcaption>
+      <img src="sous-bois.png" width="960" height="540" alt="Sous les arbres du littoral dans Godot" data-en-alt="Under the coastal trees in Godot" loading="lazy">
+      <figcaption data-en="Ground level in Godot · Same seed">Au sol dans Godot · Même graine</figcaption>
     </figure>
     <div>
-      <h2>Dans Godot</h2>
-      <p>Pour reprendre un paysage, exportez son profil JSON dans l’onglet Profils. Ouvrez la scène <b>TerraWorld3D</b> dans Godot 4.7.2 .NET et importez le fichier depuis l’inspecteur.</p>
+      <h2 data-en="In Godot">Dans Godot</h2>
+      <p data-en="Export a JSON profile from the Profiles tab. Open the TerraWorld3D scene in Godot 4.7.2 .NET and import the file from the Inspector.">Pour reprendre un paysage, exportez son profil JSON dans l’onglet Profils. Ouvrez la scène TerraWorld3D dans Godot 4.7.2 .NET et importez le fichier depuis l’inspecteur.</p>
       <div class="actions">
-        <a href="https://github.com/aciderix/TerraForge/releases/latest">Télécharger le plugin</a>
-        <a href="https://github.com/aciderix/TerraForge#installation">Installation</a>
+        <a href="https://github.com/aciderix/TerraForge/releases/latest" data-en="Download the plugin">Télécharger le plugin</a>
+        <a href="https://github.com/aciderix/TerraForge#installation" data-en-href="https://github.com/aciderix/TerraForge/blob/main/README.en.md#installation">Installation</a>
       </div>
     </div>
   </article>
 </main>
-<footer><span>TerraForge</span><a href="atelier/THIRD-PARTY.txt">Crédits des ressources</a><a href="https://github.com/aciderix/TerraForge/issues">Signaler un problème</a></footer>
+<footer><span>PIGG</span><a href="atelier/THIRD-PARTY.txt" data-en="Asset credits">Crédits des ressources</a><a href="https://github.com/aciderix/TerraForge/issues" data-en="Report an issue">Signaler un problème</a></footer>
 <script>
   const slider = document.getElementById('split');
   slider.oninput = () => slider.parentElement.style.setProperty('--split',slider.value+'%');

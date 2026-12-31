@@ -6,7 +6,7 @@ namespace TerraForge.World;
 public partial class WorldManager
 {
     public enum ReliefMode { Jeu, Piste1, Piste2, Piste3, JeuReel, Reel }
-    [ExportGroup("TerraForge")]
+    [ExportGroup("PIGG")]
     [Export] public ReliefMode Relief = ReliefMode.Piste2;
     [Export] public GraphicsQuality.Level StartQuality = GraphicsQuality.Level.High;
     [Export] public bool UseRust = true;

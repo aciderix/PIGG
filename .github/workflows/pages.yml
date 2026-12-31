@@ -1,8 +1,8 @@
-name: Publier TerraForge
+name: Publier PIGG
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, ".github/workflows/release.yml", "docs/releases/*.md", "tests/browser.cjs", "docs/*.md", "docs/web-soir.png", "docs/web-nuit.png", "package.py", "tools/windows.ps1", ".github/workflows/windows.yml", "tests/smoke.gd"]
+    paths-ignore: [README.md, README.en.md, ".github/workflows/release.yml", "docs/releases/*.md", "tests/browser.cjs", "docs/*.md", "docs/web-soir.png", "docs/web-nuit.png", "package.py", "tools/windows.ps1", ".github/workflows/windows.yml", "tests/smoke.gd"]
   workflow_dispatch:
 permissions:
   contents: read

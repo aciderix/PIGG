@@ -52,6 +52,9 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       p.on("pageerror", (error) => errors.push(String(error)));
       await p.setViewportSize({ width: 1284, height: 596 });
       await p.goto(url);
+      await p.evaluate(() => {
+        if (document.documentElement.lang !== 'fr') document.getElementById('language').click();
+      });
       const setTime = async (value) => p.evaluate((minute) => {
         const input = document.getElementById("hour");
         input.value = minute;
@@ -75,6 +78,13 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
           });
         }
       }
+      await p.evaluate(() => {
+        window.originalWorker = worker;
+        document.getElementById('language').click();
+      });
+      assert.equal(await p.locator('#generate').textContent(), 'Generate landscape');
+      assert(await p.evaluate(() => worker === window.originalWorker && document.getElementById('loading').hidden));
+      await p.screenshot({path:'build/english.png', timeout:120000});
       await p.click('[data-tab="light"]', { timeout: 120000 });
       await p.click("#pause", { timeout: 120000 });
       await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});
