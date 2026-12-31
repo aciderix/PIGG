@@ -45,6 +45,8 @@ try {
     Invoke-Checked 'import' $Godot @('--headless','--path','godot','--import')
     Invoke-Checked 'smoke' $Godot @('--headless','--path','godot','--script',"$root/tests/smoke.gd")
     if (!(Select-String -Path "$work/smoke.log" -SimpleMatch 'PASS | 124 parameters')) { throw 'Missing native smoke test result' }
+    Invoke-Checked 'close' $Godot @('--headless','--path','godot','--script',"$root/tests/close.gd")
+    if (!(Select-String -Path "$work/close.log" -SimpleMatch 'PASS | scene closed')) { throw 'Missing shutdown test result' }
 } catch {
     Write-Output "::error::$($_.Exception.Message)"
     exit 1

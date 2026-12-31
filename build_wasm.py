@@ -52,9 +52,6 @@ mem = 'terraforge-rt/src/mem.rs'
 replace(mem,'(std::time::Instant, Buried)', '(i64, Buried)')
 replace(mem,'let now = std::time::Instant::now();','let now = crate::par::GetTimestamp();')
 replace(mem,'now.duration_since(f.0).as_secs() >= 10','now - f.0 >= 10_000_000_000')
-hand = 'terraforge-core/src/hand.rs'
-replace(hand,'let _ = std::thread::Builder::new().name("terraforge-relief".into()).stack_size(8 << 20).spawn(move || {','{')
-replace(hand,'let _ = made.set(r.unwrap_or(Ref::NULL));\n    });','let _ = made.set(r.unwrap_or(Ref::NULL));\n    }')
 # Reuse the native hydrology cache format between browser workers. Replace
 # only the file transport in the staging copy, keeping the original fields.
 cache = stage/'terraforge-core/src/gen/hydro_cache.rs'

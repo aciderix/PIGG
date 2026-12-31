@@ -25,6 +25,14 @@ namespace TerraForge.World
         private static Task<byte[]> _job;
         private static IslandHydrology _for;
 
+        internal static void WaitForShutdown()
+        {
+            try { _job?.Wait(); }
+            catch (AggregateException e) { GD.PrintErr(e.GetBaseException().Message); }
+            _job = null;
+            _for = null;
+        }
+
         /// <summary>The wetness at a world point (0..1), as the shaders read the texture.</summary>
         public static float At(double x, double z)
         {

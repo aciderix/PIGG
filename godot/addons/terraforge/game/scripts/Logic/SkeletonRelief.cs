@@ -228,6 +228,17 @@ namespace TerraForge.Logic
         private static readonly object Gate = new();
         private static string _key;
         private static Task<SkeletonRelief> _task;
+        private static readonly List<Task> Active = new();
+
+        // A seed change can replace _task before the preceding native call returns.
+        internal static void WaitForShutdown()
+        {
+            Task[] pending;
+            lock (Gate) pending = Active.ToArray();
+            try { Task.WaitAll(pending); }
+            catch (AggregateException e) { LastError = e.GetBaseException().Message; }
+            lock (Gate) Active.Clear();
+        }
 
         /// <summary>The relief of a world (its seed, the version): the file name without extension.</summary>
         public static string KeyFor(float seedX, float seedZ) => KeyFor(seedX, seedZ, GenExperiments.Decoupe, GenExperiments.Spectacle, GenExperiments.JeuReel, GenExperiments.Piste);
@@ -267,6 +278,8 @@ namespace TerraForge.Logic
                     if (Native.Relief(seedX, seedZ, (p, st) => Report(key, p, string.IsNullOrEmpty(st) ? null : st), out var made)) return made;
                     return LoadOrMake(key, seedX, seedZ, bundled, rugged, spectacle, jeuReel, piste);
                 });
+                Active.RemoveAll(task => task.IsCompleted);
+                Active.Add(_task);
             }
         }
 

@@ -196,6 +196,17 @@ struct Relief {
 }
 static RELIEF: Mutex<Option<Relief>> = Mutex::new(None);
 
+#[cfg(not(target_arch = "wasm32"))]
+static RELIEF_THREADS: Mutex<Vec<std::thread::JoinHandle<()>>> = Mutex::new(Vec::new());
+
+#[cfg(not(target_arch = "wasm32"))]
+pub fn join_relief_threads() {
+    let handles = std::mem::take(&mut *RELIEF_THREADS.lock().unwrap());
+    for thread in handles {
+        let _ = thread.join();
+    }
+}
+
 /// The game's own relief file for this world (res://data/relief), its name and its bytes, handed over with the world.
 pub static BUNDLED: Mutex<Option<(String, Arr<u8>)>> = Mutex::new(None);
 
@@ -219,14 +230,26 @@ pub unsafe fn SkeletonRelief_Begin(seed_x: f32, seed_z: f32) {
         Some((name, bytes)) if *name == format!("{key}.bin") => bytes.clone(),
         _ => Arr::NULL,
     };
-    let _ = std::thread::Builder::new().name("terraforge-relief".into()).stack_size(8 << 20).spawn(move || {
+    let done = made.clone();
+    let compute = move || {
         terraforge_rt::maths::plain_floats();
         let r = try_(|| unsafe { SkeletonRelief::LoadOrMake(&key, seed_x, seed_z, &bundled, rugged, spectacle, real, piste) });
         if let Err(e) = &r {
             terraforge_rt::par::print(&format!("[rust] relief: {}", e.message), true);
         }
-        let _ = made.set(r.unwrap_or(Ref::NULL));
-    });
+        let _ = done.set(r.unwrap_or(Ref::NULL));
+    };
+    #[cfg(target_arch = "wasm32")]
+    compute();
+    #[cfg(not(target_arch = "wasm32"))]
+    match std::thread::Builder::new().name("terraforge-relief".into()).stack_size(8 << 20).spawn(compute) {
+        Ok(thread) => {
+            let mut active = RELIEF_THREADS.lock().unwrap();
+            active.retain(|t| !t.is_finished());
+            active.push(thread);
+        }
+        Err(_) => { let _ = made.set(Ref::NULL); }
+    }
 }
 
 pub unsafe fn SkeletonRelief_Get(seed_x: f32, seed_z: f32) -> Ref<SkeletonRelief> {

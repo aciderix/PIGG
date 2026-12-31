@@ -406,6 +406,8 @@ namespace TerraForge.World
                 foreach (var worker in _workers) worker.Join();
             SpinWait.SpinUntil(() => Volatile.Read(ref _natJobs) == 0);
             HydrologySystem.Shutdown();
+            ForestClimate.WaitForShutdown();
+            SkeletonRelief.WaitForShutdown();
             Native.Stop();
             if (Instance == this) Instance = null;
         }

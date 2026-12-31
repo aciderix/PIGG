@@ -8,16 +8,11 @@ jobs:
   windows:
     uses: ./.github/workflows/windows.yml
   package:
-    needs: windows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: windows-x64
-          path: godot/addons/terraforge/game/native/windows
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
@@ -30,13 +25,10 @@ jobs:
       - name: Compiler et tester les paquets
         run: |
           set -o pipefail
-          test -s godot/addons/terraforge/game/native/windows/terraforge.dll
           make package 2>&1 | tee "$RUNNER_TEMP/build.log"
           node tests/wasm.mjs tests/fixtures/grid.json
           node tests/worker.cjs
           for file in dist/*.zip; do unzip -tq "$file"; done
-          cd dist
-          sha256sum TerraForge-*.zip > SHA256SUMS
       - name: Diagnostic
         if: failure()
         run: |
@@ -51,11 +43,10 @@ jobs:
           compression-level: 0
           path: |
             dist/TerraForge-*.zip
-            dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 7
   publish:
-    needs: package
+    needs: [package, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -68,6 +59,23 @@ jobs:
         with:
           name: terraforge
           path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: godot/addons/terraforge/game/native/windows
+      - name: Inclure le moteur Windows testé et vérifier les archives
+        run: |
+          root="$PWD"
+          cd godot
+          native=addons/terraforge/game/native
+          test -s "$native/windows/terraforge.dll"
+          for name in addon Godot; do
+            bundle="$root/dist/TerraForge-$name.zip"
+            zip -q "$bundle" "$native/windows/terraforge.dll"
+            unzip -tq "$bundle" "$native/linux/libterraforge.so" "$native/windows/terraforge.dll"
+          done
+          cd "$root/dist"
+          sha256sum TerraForge-*.zip > SHA256SUMS
       - name: Publier les trois archives
         env:
           GH_TOKEN: ${{ github.token }}

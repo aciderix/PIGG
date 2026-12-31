@@ -12,6 +12,7 @@ struct TerraForge;
 unsafe impl ExtensionLibrary for TerraForge {
     fn on_stage_deinit(stage: InitStage) {
         if stage == InitStage::Scene {
+            terraforge_core::hand::join_relief_threads();
             terraforge_rt::par::shutdown_pool();
         }
     }
