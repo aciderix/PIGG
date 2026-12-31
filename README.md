@@ -2,7 +2,7 @@
 
 **Français** · [English](README.en.md) · [Ouvrir l’éditeur Web](https://aciderix.github.io/PIGG/atelier/?lang=fr) · [Téléchargements](https://github.com/aciderix/PIGG/releases/latest)
 
-Générez un archipel en 3D dans votre navigateur, puis reprenez-le dans Godot avec le même profil JSON. PIGG utilise le générateur Rust v162, ses textures, son réseau hydrographique, sa végétation et son cycle solaire.
+Générez un archipel en 3D dans votre navigateur, puis reprenez-le dans Godot avec le même profil JSON. PIGG utilise le générateur Rust, ses textures, son réseau hydrographique, sa végétation et son cycle solaire.
 
 ![Vue depuis le large dans Godot avec le profil de référence](docs/archipel.png)
 
