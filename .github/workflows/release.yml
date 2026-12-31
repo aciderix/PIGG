@@ -8,7 +8,8 @@ jobs:
   windows:
     uses: ./.github/workflows/windows.yml
   package:
-    runs-on: ubuntu-latest
+    # Newer libm symbol versions can make the shared library unusable on older Linux hosts.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
@@ -26,6 +27,11 @@ jobs:
         run: |
           set -o pipefail
           make package 2>&1 | tee "$RUNNER_TEMP/build.log"
+          lib=godot/addons/terraforge/game/native/linux/libterraforge.so
+          readelf --version-info "$lib" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tee "$RUNNER_TEMP/glibc"
+          test "$( { cat "$RUNNER_TEMP/glibc"; echo GLIBC_2.39; } | sort -V | tail -1)" = GLIBC_2.39
+          "$GD" --headless --path godot --script "$PWD/tests/smoke.gd" 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+          grep -q 'PASS | 124 parameters' "$RUNNER_TEMP/build.log"
           node tests/wasm.mjs tests/fixtures/grid.json
           node tests/worker.cjs
           for file in dist/*.zip; do unzip -tq "$file"; done

@@ -25,7 +25,7 @@ TerraForge utilise la version 162 du générateur de paysages. La scène contien
 
 ## Installation
 
-Pour essayer la scène complète, utilisez **TerraForge-Godot.zip** dans les [versions publiées](https://github.com/aciderix/TerraForge/releases). Depuis la 0.4.0, les archives du projet et de l’extension incluent le moteur Rust pour **Windows x64** et **Linux x86_64**. Installez Godot 4.7.2 **.NET** et les SDK .NET 8 et 9. Dans le dossier décompressé, exécutez les commandes suivantes en remplaçant `godot-mono` par le chemin vers Godot .NET.
+Pour essayer la scène complète, utilisez **TerraForge-Godot.zip** dans les [versions publiées](https://github.com/aciderix/TerraForge/releases). Depuis la 0.4.0, les archives du projet et de l’extension incluent le moteur Rust pour **Windows x64** et **Linux x86_64**. Sur Linux, utilisez la version 0.4.1 ou ultérieure. La 0.4.0 nécessite glibc 2.43. La 0.4.1 est compilée sur Ubuntu 24.04 et limite les symboles requis à glibc 2.39 au maximum. Installez Godot 4.7.2 **.NET** et les SDK .NET 8 et 9. Dans le dossier décompressé, exécutez les commandes suivantes en remplaçant `godot-mono` par le chemin vers Godot .NET.
 
 ```sh
 dotnet build
