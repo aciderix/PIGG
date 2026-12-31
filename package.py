@@ -21,7 +21,7 @@ for name, files in [('TerraForge-addon',addon), ('TerraForge-Godot',addon+[proje
         zipfile.write(base/'THIRD-PARTY.txt','THIRD-PARTY.txt')
         zipfile.writestr('README-TerraForge.md',readme)
 web = out/'web'
-files = ['kit.bin','megapack.bin','index.html','style.css','client.js','worker.js','schema.json','plants.json','terraforge.wasm','species.bin','options.bin',
+files = ['kit.bin','megapack.bin','index.html','style.css','client.js','navigation.js','worker.js','schema.json','plants.json','terraforge.wasm','species.bin','options.bin',
          'world.wasm','world.pck','world.js','world.audio.position.worklet.js','world.audio.worklet.js']
 with ZipFile(out/'TerraForge-Web.zip','w',ZIP_DEFLATED,compresslevel=5) as zipfile:
     zipfile.write(base/"THIRD-PARTY.txt","THIRD-PARTY.txt")

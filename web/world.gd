@@ -29,8 +29,8 @@ var last_camera := Vector3.ZERO
 var plant_meshes := {}
 var tile_materials := {}
 var height_map: ImageTexture
-var touch_move := Vector3.ZERO
-var controls := 0
+var start_position := Vector3.ZERO
+var bookmark := Transform3D.IDENTITY
 var fps_time := 0
 
 func _ready():
@@ -177,6 +177,20 @@ func set_quality(mode: int):
 
 func receive(m):
     match m.type:
+        "look":
+            camera.rotation_degrees.y -= m.dx*0.2
+            camera.rotation_degrees.x = clampf(camera.rotation_degrees.x-m.dy*0.2,-89,89)
+        "pin":
+            bookmark = camera.transform
+            bookmark.origin += origin
+            var pos := bookmark.origin
+            bridge.pinned(pos.x,pos.y,-pos.z,camera.rotation_degrees.y,camera.rotation_degrees.x)
+        "recall":
+            camera.transform = bookmark
+            camera.position -= origin
+        "home":
+            camera.position = start_position-origin
+            camera.rotation_degrees = Vector3(1.5,18,0)
         "quality":
             set_quality(int(m.mode))
         "time":
@@ -192,7 +206,8 @@ func receive(m):
             loaded = false
         "view":
             origin = Vector3(round(m.x/4096.0)*4096,0,-round(m.z/4096.0)*4096)
-            camera.position = Vector3(m.x,m.y,-m.z)-origin
+            start_position = Vector3(m.x,m.y,-m.z)
+            camera.position = start_position-origin
             last_camera = camera.position
             camera.rotation_degrees = Vector3(1.5,18,0)
             sync_origin()
@@ -275,22 +290,13 @@ func _process(delta):
         if not message: break
         receive(message)
     if not loaded or get_viewport().disable_3d: return
-    var movement := Vector3(Input.get_axis("ui_left","ui_right"),0,Input.get_axis("ui_up","ui_down"))
-    if Input.is_physical_key_pressed(KEY_W): movement.z = -1
-    if Input.is_physical_key_pressed(KEY_S): movement.z = 1
-    if Input.is_physical_key_pressed(KEY_A): movement.x = -1
-    if Input.is_physical_key_pressed(KEY_D): movement.x = 1
-    if Input.is_physical_key_pressed(KEY_SPACE): movement.y = 1
-    if Input.is_physical_key_pressed(KEY_C): movement.y = -1
     if Time.get_ticks_msec() >= fps_time:
         bridge.frameRate(Engine.get_frames_per_second())
         fps_time = Time.get_ticks_msec()+1000
     var held := int(bridge.buttons)
-    if held != controls:
-        controls = held
-        touch_move = Vector3(int(bool(held&2))-int(bool(held&1)),int(bool(held&16))-int(bool(held&32)),int(bool(held&8))-int(bool(held&4)))
-    movement += touch_move
-    var speed := (110.0 if Input.is_key_pressed(KEY_SHIFT) else 35.0)*(1.0+maxf(camera.position.y,0)*0.025)
+    var movement := Vector3(int(bool(held&2))-int(bool(held&1)),
+            int(bool(held&16))-int(bool(held&32)),int(bool(held&8))-int(bool(held&4)))
+    var speed := (110.0 if held&64 else 35.0)*(1.0+maxf(camera.position.y,0)*0.025)
     camera.position += camera.basis*movement.normalized()*speed*minf(delta,0.1)
     if absf(camera.position.x)>3072 or absf(camera.position.z)>3072: shift_origin()
     if camera.position.distance_to(last_camera) > 24:
@@ -305,8 +311,3 @@ func _process(delta):
     ring.position = grid.position
     ocean_floor.position.x = camera.position.x
     ocean_floor.position.z = camera.position.z
-
-func _unhandled_input(event):
-    if event is InputEventScreenDrag or (event is InputEventMouseMotion and event.button_mask):
-        camera.rotation_degrees.y -= event.relative.x*0.2
-        camera.rotation_degrees.x = clampf(camera.rotation_degrees.x-event.relative.y*0.2,-89,89)

@@ -13,7 +13,7 @@ dest.mkdir(parents=True)
 for name in ['archipel.png','sous-bois.png','web-vue.png']:
     shutil.copyfile(base/'docs'/name,site/name)
 shutil.copyfile(base/'THIRD-PARTY.txt',dest/'THIRD-PARTY.txt')
-for name in ('world.wasm','world.js','terraforge.wasm','worker.js','client.js','style.css',
+for name in ('world.wasm','world.js','terraforge.wasm','worker.js','client.js','navigation.js','style.css',
              'species.bin','plants.json','kit.bin','megapack.bin','options.bin','schema.json',
              'world.audio.position.worklet.js','world.audio.worklet.js'):
     shutil.copyfile(src/name,dest/name)

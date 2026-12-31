@@ -1,83 +1,112 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TerraForge · Atelier d’archipels</title>
-<meta name="description" content="Générez des archipels 3D dans votre navigateur et retrouvez vos paysages dans Godot.">
-<meta name="theme-color" content="#0e2429">
-<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraForge · Éditeur d’archipels</title>
+<meta name="description" content="Générez un archipel en 3D dans votre navigateur ou avec l’extension TerraForge pour Godot .NET.">
+<meta name="theme-color" content="#f8f8f4"><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c1e22;color:#eef6eb;font:16px/1.6 system-ui,sans-serif}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header,main,footer{margin:auto;max-width:1450px;padding-inline:5vw}
-header{height:88px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-.brand{font-size:23px;display:flex;gap:11px;font-weight:650;letter-spacing:-.7px}svg{width:37px;color:#90e6bf}
-nav{display:flex;gap:30px;font-size:14px}.hero{position:relative;overflow:hidden;border-radius:20px;isolation:isolate;display:flex;min-height:clamp(470px,67vh,760px);align-items:end;background:#163742}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061e2df7,transparent 71%),linear-gradient(90deg,#081d2566,transparent 88%);z-index:-1}
-.copy{padding:clamp(26px,4vw,70px);max-width:730px}h1,h2,p{margin:0}
-h1{font-size:clamp(48px,6.1vw,97px);letter-spacing:-.065em;line-height:1.04;font-weight:600;margin:16px 0}
-h2{font-size:clamp(28px,3vw,54px);line-height:1.1;letter-spacing:-.04em;margin-block:12px 20px}
-p{max-width:56ch;color:#c5d6d3}.copy p{color:#f3f8f6;max-width:48ch;font-size:clamp(16px,1.3vw,20px)}
-.tag{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#9beaca}.copy .tag{color:white}
-.button{display:inline-flex;background:#a0f1cb;color:#0c2b26;justify-content:center;align-items:center;border-radius:8px;padding:14px 21px;gap:25px;font-weight:650;margin-top:27px}
-.button:hover{text-decoration:none;background:#d3fbe8}.copy small{display:block;color:#ceeee5;margin-top:12px}
-article{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:72px 0;gap:7%}
-article img{width:100%;border-radius:16px}article a{display:inline-block;margin-top:16px;color:#a0f1cb;font-weight:600}
-footer{color:#a7bfba;font-size:13px;border-top:1px solid #264248;padding-block:22px}
-@media(max-width:700px){nav{gap:14px}.brand{font-size:20px}header{height:72px}article{display:flex;flex-direction:column;align-items:start;gap:24px;padding:38px 0}.hero{min-height:580px}.copy{padding:23px}.hero:after{background:linear-gradient(0deg,#061e2dfa,transparent 94%)}.button{width:100%}nav a:first-child{display:none}}
-#comparaison{border-top:1px solid #264248;padding:54px 0 64px}
-#comparaison p{max-width:81ch}
-.compare{position:relative;overflow:hidden;border-radius:16px;margin:26px 0 0;aspect-ratio:16/9;background:#163742;--split:50%}
-.compare img,.compare .web,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.compare .web{overflow:hidden;clip-path:inset(0 0 0 var(--split))}
-.compare .web img{object-fit:contain}
-.compare label{position:absolute;background:#0b2129dd;color:white;border:1px solid #fff3;bottom:4%;padding:5px 12px;border-radius:6px;left:2%;font-weight:550;font-size:13px}
-.compare label:last-of-type{left:auto;right:2%}
-.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
-.compare:focus-within{outline:3px solid #9beaca;outline-offset:3px}
-.divider{position:absolute;left:var(--split);top:0;width:2px;height:100%;background:#fff;transform:translateX(-1px)}
-.divider:after{content:"↔";position:absolute;top:50%;transform:translate(-48%,-50%);width:38px;line-height:38px;border-radius:50%;background:#fff;color:#0c1e22;text-align:center;font-size:23px}
-#comparaison .row{margin-top:14px;font-size:13px;color:#b8d5ce}
-#comparaison .row a{color:#a0f1cb}
-@media(max-width:480px){nav{gap:10px;font-size:12px}.brand{gap:6px;font-size:18px}.brand svg{width:26px}#comparaison{padding:36px 0}.compare label{font-size:11px}}
-.modes{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px;color:#a0f1cb}
-.modes a{text-decoration:underline;text-underline-offset:4px}
-</style></head>
+*{box-sizing:border-box}
+:root{color:#192f34;background:#f8f8f4;font:16px/1.55 system-ui,sans-serif;--line:#b8c5c1;--red:#af3b20;--small:13px/1.5 ui-monospace,monospace}
+body{margin:0 auto;width:min(92%,1400px)}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
+header,footer,.brand,nav,figcaption,.actions{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;letter-spacing:-.05em;font-weight:780;gap:8px}
+.brand svg{color:var(--red);width:38px;stroke:currentColor;fill:none;stroke-width:2.2}
+nav a,.brand{text-decoration:none}
+nav{font-size:14px;gap:clamp(16px,3vw,54px);font-weight:550}
+article{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center;padding:clamp(40px,6vw,92px) 0}
+h1,h2{font:normal clamp(48px,5.75vw,86px)/.98 Georgia,serif;letter-spacing:-.055em;margin:0}
+p{margin:20px 0 26px;max-width:44ch;color:#425b60}
+.button{background:#192f34;color:white;display:inline-flex;align-items:center;justify-content:space-between;gap:26px;font-size:16px;padding:14px 20px;border-radius:4px;text-decoration:none;font-weight:600}
+.button:hover{color:white;background:#2c5558}
+.button span{font-size:21px;line-height:1}
+small{display:block;color:#54696b;margin:11px 0 15px}
+.modes{display:flex;gap:20px;font-size:14px}
+figure{margin:0;min-width:0}
+.compare{position:relative;--split:50%;isolation:isolate;overflow:hidden}
+img{display:block;width:100%;height:auto}
+.compare img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.compare span{position:absolute;top:14px;padding:4px 10px;color:white;background:#102527c9;font:var(--small)}
+.left{left:14px}.right{right:14px}
+#split{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+.compare:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.divider{position:absolute;left:var(--split);width:2px;inset-block:0;transform:translateX(-1px);background:white;box-shadow:0 0 4px #192f3470}
+.divider:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;width:44px;text-align:center;line-height:44px;font-size:24px;box-shadow:0 1px 5px #192f3444}
+figcaption{font:var(--small);padding-top:12px;flex-wrap:wrap;gap:6px;color:#425b60}
+figcaption strong{font-weight:normal;color:var(--red)}
+#plugin{border-block:1px solid var(--line);grid-template-columns:45% 1fr;gap:8%}
+h2{font-size:clamp(37px,4vw,60px)}
+#plugin p{max-width:50ch}
+.actions{justify-content:flex-start;flex-wrap:wrap;font-weight:600}
+footer{font-size:14px;flex-wrap:wrap;padding:26px 0 42px;gap:12px}
+@media(max-width:940px){
+  article{grid-template-columns:36% 1fr;gap:4%}
+  h1{font-size:5.8vw}
+  p{font-size:15px;margin-block:15px 20px}
+}
+@media(max-width:760px){
+  header{height:66px}.brand{font-size:21px;gap:5px}.brand svg{width:30px}
+  nav{font-size:13px;gap:12px}nav a:first-child{display:none}
+  article,#plugin{grid-template-columns:1fr;gap:28px;padding-block:32px}
+  h1{font-size:clamp(40px,8.5vw,56px)}
+  .button{width:100%;padding-block:13px}
+  small{margin:10px 0}
+  .modes{gap:16px}
+  p{max-width:60ch}
+  #plugin figure{order:2}
+  .compare span{font-size:11px;top:8px}
+  .left{left:8px}.right{right:8px}
+  figcaption{font-size:12px}
+}
+@media(max-width:365px){header{gap:5px}nav{gap:8px;font-size:12px}.brand{font-size:18px}}
+</style>
+</head>
 <body>
-<header><a class="brand" href="./"><svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 26 14 8l6 9L28 4l12 22H2ZM4 31h34M10 15l4 4 3-5m6-2 5 5 4-6"/></svg>TerraForge</a>
-<nav><a href="#plugin">Plugin Godot</a><a href="#comparaison">Comparer</a><a href="https://github.com/aciderix/TerraForge">GitHub</a></nav></header>
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 19C9 13 8 4 19 3S26 12 32 19 28 33 19 31 0 30 3 19Z M8 20C13 15 13 8 19 8S23 16 28 20 24 28 19 26 5 26 8 20Z M14 20Q20 9 22 21Q21 23 14 20Z"/></svg>TerraForge</a>
+  <nav><a href="#comparaison">Comparer les rendus</a><a href="#plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub</a></nav>
+</header>
 <main>
-<section class="hero"><img src="archipel.png" alt="Relief enneigé et lagon du profil Tahiti dans Godot">
-<div class="copy"><span class="tag">Génération procédurale · Godot 4</span>
-<h1>Façonnez votre archipel.</h1>
-<p>Tracez les côtes, ajustez les sommets et survolez les rivières. Le paysage se calcule sur votre appareil.</p>
-<a class="button" href="./atelier/">Ouvrir l’atelier Web <span>→</span></a>
-<small>WebGL 2 · WebAssembly · Environ {{size}} Mio au premier chargement</small>
-<div class="modes"><a href="./atelier/?mode=fluide">Mode fluide sur PC</a><a href="./atelier/?mode=eco">Essai mobile en mode éco</a></div></div>
-</section>
-<article id="plugin"><img src="sous-bois.png" loading="lazy" alt="Sous-bois du même archipel, près de la plage">
-<div><span class="tag">Godot 4.7.2 .NET · Linux x86_64</span><h2>De la graine à la scène 3D.</h2><p>Exportez votre profil JSON et retrouvez le même relief dans Godot. Le plugin expose 124 paramètres et une API GDScript pour explorer le terrain et lire les hauteurs.</p>
-<a href="https://github.com/aciderix/TerraForge#installation">Installer le plugin</a></div></article>
-<section id="comparaison">
-<span class="tag">Tahiti · Piste 2 · 9 h 30</span>
-<h2>Un archipel, deux rendus.</h2>
-<p>Déplacez le curseur pour comparer la scène Godot et l’atelier dans Chromium. Ces deux captures utilisent les mêmes graines et le même point de vue. Observez les ombres sur les pentes et les reflets dans le lagon.</p>
-<div class="compare">
-<img src="archipel.png" loading="lazy" alt="Vue de l’archipel dans Godot .NET">
-<div class="web"><img src="web-vue.png" loading="lazy" alt="Même vue dans Chromium avec WebGL 2"></div>
-<span class="divider" aria-hidden="true"></span>
-<label for="split">Godot</label><label for="split">Web</label>
-<input id="split" type="range" min="0" max="100" value="50" aria-label="Part de la vue Godot en pourcentage">
-</div>
-<div class="row"><span>Graines 12345 et 67890 · Vue 960 × 540</span>
-<a href="https://github.com/aciderix/TerraForge#profil-de-référence">Voir les mesures de fidélité</a></div>
-</section>
+  <article>
+    <div>
+      <h1>Éditeur d’archipels</h1>
+      <p>Choisissez une graine, réglez la pente des montagnes ou la largeur des plages et survolez le résultat en 3D.</p>
+      <a class="button" href="atelier/">Ouvrir l’éditeur <span>→</span></a>
+      <small>{{size}} Mio au premier chargement · WebGL 2</small>
+      <div class="modes"><a href="atelier/?mode=eco">Mode mobile</a><a href="atelier/?mode=fluide">Mode fluide</a></div>
+    </div>
+    <figure id="comparaison">
+      <div class="compare">
+        <img src="archipel.png" width="960" height="540" alt="Relief enneigé et lagon dans Godot">
+        <img src="web-vue.png" width="960" height="540" alt="Même archipel dans le navigateur">
+        <span class="left">Godot</span><span class="right">Web</span>
+        <div class="divider"></div>
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Part du rendu Godot en pourcentage">
+      </div>
+      <figcaption><strong>Glissez pour comparer</strong><span>12345 × 67890 · Piste 2 · 09 h 30</span></figcaption>
+    </figure>
+  </article>
+  <article id="plugin">
+    <figure>
+      <img src="sous-bois.png" width="960" height="540" alt="Sous les arbres du littoral dans Godot" loading="lazy">
+      <figcaption>Au sol dans Godot · Même graine</figcaption>
+    </figure>
+    <div>
+      <h2>Dans Godot</h2>
+      <p>Pour reprendre un paysage, exportez son profil JSON dans l’onglet Profils. Ouvrez la scène <b>TerraWorld3D</b> dans Godot 4.7.2 .NET et importez le fichier depuis l’inspecteur.</p>
+      <div class="actions">
+        <a href="https://github.com/aciderix/TerraForge/releases/latest">Télécharger le plugin</a>
+        <a href="https://github.com/aciderix/TerraForge#installation">Installation</a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer><span>TerraForge</span><a href="atelier/THIRD-PARTY.txt">Crédits des ressources</a><a href="https://github.com/aciderix/TerraForge/issues">Signaler un problème</a></footer>
 <script>
-const split = document.getElementById('split');
-function compare() { split.parentElement.style.setProperty('--split', split.value + '%'); }
-split.addEventListener('input', compare);
-compare();
+  const slider = document.getElementById('split');
+  slider.oninput = () => slider.parentElement.style.setProperty('--split',slider.value+'%');
+  slider.oninput();
 </script>
-</main><footer><span>TerraForge · aciderix</span><a href="https://github.com/aciderix/TerraForge/blob/main/THIRD-PARTY.txt">Crédits des ressources</a></footer>
 </body></html>

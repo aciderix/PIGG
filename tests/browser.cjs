@@ -50,7 +50,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
         if (message.type() === "error") errors.push(message.text());
       });
       p.on("pageerror", (error) => errors.push(String(error)));
-      await p.setViewportSize({ width: 1284, height: 606 });
+      await p.setViewportSize({ width: 1284, height: 596 });
       await p.goto(url);
       const setTime = async (value) => p.evaluate((minute) => {
         const input = document.getElementById("hour");
@@ -63,7 +63,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
       });
       await p.waitForFunction(() => document.querySelector("#state").textContent.includes("381"));
       assert.equal(await p.locator("#groups input").count(), 124);
-      assert.equal(await p.locator("#clock").innerText(), "09:30");
+      assert.equal(await p.locator("#clock").textContent(), "09:30");
       for (const [minute, name] of [[570, "matin"], [1080, "soir"], [1320, "nuit"]]) {
         await setTime(minute);
         await p.waitForFunction(() => !pendingTime);
@@ -75,6 +75,7 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
           });
         }
       }
+      await p.click('[data-tab="light"]', { timeout: 120000 });
       await p.click("#pause", { timeout: 120000 });
       await p.waitForFunction(() => document.getElementById("clock").value !== "22:00", undefined, {timeout: 120000});
       for(const mode of ["fluide","eco","godot"]){
@@ -82,6 +83,36 @@ const url = process.env.ATELIER_URL ?? "http://127.0.0.1:" + (process.env.PORT |
         await p.waitForFunction(()=>!pendingQuality, undefined, {timeout:120000});
         assert(await p.locator("#loading").isHidden());
       }
+      const pin = async () => {
+        await p.evaluate(() => {
+          document.getElementById('setView').value = '';
+          document.getElementById('pin').click();
+        });
+        await p.waitForFunction(() => document.getElementById('setView').value !== '', undefined, {timeout:120000});
+        return p.inputValue('#setView');
+      };
+      const start = await pin();
+      assert.match(start, /^paysage\.SetView\(.+18\.00000, 1\.50000\)$/);
+      await p.mouse.move(650,260);
+      await p.mouse.down();
+      await p.mouse.move(690,280);
+      await p.mouse.up();
+      const turned = await pin();
+      assert.notEqual(turned, start);
+      await p.mouse.move(760,310);
+      await p.keyboard.down('ArrowUp');
+      await p.waitForFunction(() => landscape.buttons === 4);
+      await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      await p.evaluate(() => window.dispatchEvent(new Event('blur')));
+      assert.equal(await p.evaluate(() => landscape.buttons), 0);
+      await p.keyboard.up('ArrowUp');
+      const stopped = await pin();
+      assert.notEqual(stopped, turned);
+      await p.mouse.move(820,370);
+      assert.equal(await pin(), stopped);
+      await p.evaluate(() => document.getElementById('home').click());
+      assert.equal(await pin(), start);
+      console.log('PASS | camera position and angle after drag, loss of focus and return');
       assert.deepEqual(errors, []);
     }
   } finally {
