@@ -1,6 +1,6 @@
 # PIGG · Procedural Island Generator for Godot
 
-[Français](README.md) · **English** · [Open the web editor](https://aciderix.github.io/TerraForge/atelier/?lang=en) · [Downloads](https://github.com/aciderix/TerraForge/releases/latest)
+[Français](README.md) · **English** · [Open the web editor](https://aciderix.github.io/PIGG/atelier/?lang=en) · [Downloads](https://github.com/aciderix/PIGG/releases/latest)
 
 Generate a 3D archipelago in your browser and open the same landscape in Godot using a JSON profile. PIGG uses the v162 Rust generator and its terrain textures, river systems, vegetation and day and night cycle.
 
@@ -10,14 +10,14 @@ Generate a 3D archipelago in your browser and open the same landscape in Godot u
 
 | To… | Choose |
 | --- | --- |
-| Try PIGG without installing anything | [Web editor](https://aciderix.github.io/TerraForge/atelier/?lang=en) or [mobile mode](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=en) |
+| Try PIGG without installing anything | [Web editor](https://aciderix.github.io/PIGG/atelier/?lang=en) or [mobile mode](https://aciderix.github.io/PIGG/atelier/?mode=eco&lang=en) |
 | Open the example project | **PIGG-Godot.zip** |
 | Add the plugin to an existing Godot .NET project | **PIGG-addon.zip** |
 | Host the web editor yourself | **PIGG-Web.zip** |
 
-The [latest release](https://github.com/aciderix/TerraForge/releases/latest) includes the three archives and their SHA-256 checksums. GitHub’s automatic source code downloads omit the prebuilt native libraries.
+The [latest release](https://github.com/aciderix/PIGG/releases/latest) includes the three archives and their SHA-256 checksums. GitHub’s automatic source code downloads omit the prebuilt native libraries.
 
-The project was renamed **PIGG** in 0.5.0. The repository and website URL still use TerraForge. The `addons/terraforge/` paths, `TerraForge` C# assembly, `TerraWorld3D` scene and v162 profiles are compatible with 0.4.x. To update the plugin, back up your scenes and profiles, close Godot, replace the plugin folder and rebuild.
+The project was renamed **PIGG** in 0.5.0. The `addons/terraforge/` paths, `TerraForge` C# assembly, `TerraWorld3D` scene and v162 profiles are compatible with 0.4.x. To update the plugin, back up your scenes and profiles, close Godot, replace the plugin folder and rebuild.
 
 ## Web editor
 
@@ -35,9 +35,9 @@ On desktop, click the landscape and move with the arrow keys or WASD (ZQSD on AZ
 
 | Quality | Settings |
 | --- | --- |
-| [High](https://aciderix.github.io/TerraForge/atelier/?mode=godot&lang=en) | 90% 3D resolution, 4× MSAA, glow and shadows up to 90 m |
-| [Smooth](https://aciderix.github.io/TerraForge/atelier/?mode=fluide&lang=en) | 75% resolution, shadows up to 28 m, no MSAA or glow |
-| [Eco](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=en) | 60% resolution, no shadows, MSAA or glow. River calculations for distant islands wait until you are within 6 km. |
+| [High](https://aciderix.github.io/PIGG/atelier/?mode=godot&lang=en) | 90% 3D resolution, 4× MSAA, glow and shadows up to 90 m |
+| [Smooth](https://aciderix.github.io/PIGG/atelier/?mode=fluide&lang=en) | 75% resolution, shadows up to 28 m, no MSAA or glow |
+| [Eco](https://aciderix.github.io/PIGG/atelier/?mode=eco&lang=en) | 60% resolution, no shadows, MSAA or glow. River calculations for distant islands wait until you are within 6 km. |
 
 On devices with a coarse primary pointer, the default is Eco unless the URL specifies another mode. Changing quality takes effect immediately. Texture assets and download size stay the same. Available memory can limit use on phones. Touch controls were tested using Chromium mobile emulation.
 
@@ -120,7 +120,7 @@ Use X **12345**, Z **67890**, **Variant 2** (`Piste2` in Godot) and **Tahiti** s
 | Godot and WebAssembly heights in Chromium | 5,402 of 5,402 identical |
 | Web Worker streaming | 381 then 361 tiles, rivers and vegetation loaded |
 
-[Compare the views with the slider](https://aciderix.github.io/TerraForge/?lang=en#comparaison). At 09:30 the two 960 × 540 captures without the interface had a mean absolute difference of 4.74 out of 255 per RGB channel. This applies only to that view. Wave and cloud animations are not frame-synchronized.
+[Compare the views with the slider](https://aciderix.github.io/PIGG/?lang=en#comparaison). At 09:30 the two 960 × 540 captures without the interface had a mean absolute difference of 4.74 out of 255 per RGB channel. This applies only to that view. Wave and cloud animations are not frame-synchronized.
 
 The native comparison checks vertices, normals, colors, UVs, UV2, CUSTOM0 and indices against the hashes in [tests/fixtures](tests/fixtures), using matching hydrology data. Heights were sampled at 500 m intervals. The tests do not cover every seed or every pixel. The web version uses Godot’s Compatibility renderer and the native reference uses Mobile. The [WebGL shader adaptation](tools/linear_light.py) combines direct and ambient lighting in linear space. Texture filtering, transparent water, shadows and post-processing can vary across drivers and renderers.
 

@@ -8,13 +8,13 @@ project = base/'godot'
 out = base/'dist'
 out.mkdir(exist_ok=True)
 # Retain the two language links and pin online references to this release.
-repo = 'https://github.com/aciderix/TerraForge'
+repo = 'https://github.com/aciderix/PIGG'
 ref = os.getenv('GITHUB_REF_NAME', 'main')
 
 def add_manuals(bundle):
     for suffix in ('', '.en'):
         readme = (base/f'README{suffix}.md').read_text()
-        readme = readme.replace('](docs/', f'](https://raw.githubusercontent.com/aciderix/TerraForge/{ref}/docs/')
+        readme = readme.replace('](docs/', f'](https://raw.githubusercontent.com/aciderix/PIGG/{ref}/docs/')
         for link in ('README.md','README.en.md'):
             readme = readme.replace(f']({link})', f']({link.replace("README","README-PIGG")})')
         for filename in ('tests/fixtures', 'tools/linear_light.py', '.github/workflows/pages.yml'):

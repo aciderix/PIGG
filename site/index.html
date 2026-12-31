@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="PIGG · Procedural Island Generator for Godot">PIGG · Éditeur d’archipels</title>
-<meta name="description" data-en-content="Generate a 3D archipelago in your browser or with the PIGG plugin for Godot .NET." content="Générez un archipel en 3D dans votre navigateur ou avec l’extension PIGG pour Godot .NET.">
+<meta name="description" data-en-content="Create 3D islands with mountains, rivers and vegetation in Godot 4 .NET or your browser. PIGG uses Rust and WebAssembly and shares landscapes through JSON profiles." content="Créez des îles en 3D avec montagnes, rivières et végétation dans Godot 4 .NET ou votre navigateur. PIGG utilise Rust et WebAssembly. Partagez vos paysages en JSON.">
+<link rel="canonical" href="https://aciderix.github.io/PIGG/">
+<meta property="og:title" content="PIGG · Procedural Island Generator for Godot">
+<meta property="og:description" content="Create 3D archipelagos in Godot 4 .NET or the browser using Rust and WebAssembly. Share landscapes with JSON profiles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aciderix.github.io/PIGG/">
+<meta property="og:image" content="https://aciderix.github.io/PIGG/archipel.png">
 <meta name="theme-color" content="#f8f8f4"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -75,7 +81,7 @@ footer{font-size:14px;flex-wrap:wrap;padding:26px 0 42px;gap:12px}
 <body>
 <header>
   <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 19C9 13 8 4 19 3S26 12 32 19 28 33 19 31 0 30 3 19Z M8 20C13 15 13 8 19 8S23 16 28 20 24 28 19 26 5 26 8 20Z M14 20Q20 9 22 21Q21 23 14 20Z"/></svg>PIGG<span class="subtitle" lang="en">Procedural Island Generator for Godot</span></a>
-  <nav><a href="#comparaison" data-en="Compare views">Comparer les rendus</a><a href="#plugin" data-en="Godot plugin">Plugin Godot</a><a href="https://github.com/aciderix/TerraForge">GitHub</a><button id="language" lang="en" aria-label="Switch to English">EN</button></nav>
+  <nav><a href="#comparaison" data-en="Compare views">Comparer les rendus</a><a href="#plugin" data-en="Godot plugin">Plugin Godot</a><a href="https://github.com/aciderix/PIGG">GitHub</a><button id="language" lang="en" aria-label="Switch to English">EN</button></nav>
 </header>
 <main>
   <article>
@@ -106,13 +112,13 @@ footer{font-size:14px;flex-wrap:wrap;padding:26px 0 42px;gap:12px}
       <h2 data-en="In Godot">Dans Godot</h2>
       <p data-en="Export a JSON profile from the Profiles tab. Open the TerraWorld3D scene in Godot 4.7.2 .NET and import the file from the Inspector.">Pour reprendre un paysage, exportez son profil JSON dans l’onglet Profils. Ouvrez la scène TerraWorld3D dans Godot 4.7.2 .NET et importez le fichier depuis l’inspecteur.</p>
       <div class="actions">
-        <a href="https://github.com/aciderix/TerraForge/releases/latest" data-en="Download the plugin">Télécharger le plugin</a>
-        <a href="https://github.com/aciderix/TerraForge#installation" data-en-href="https://github.com/aciderix/TerraForge/blob/main/README.en.md#installation">Installation</a>
+        <a href="https://github.com/aciderix/PIGG/releases/latest" data-en="Download the plugin">Télécharger le plugin</a>
+        <a href="https://github.com/aciderix/PIGG#installation" data-en-href="https://github.com/aciderix/PIGG/blob/main/README.en.md#installation">Installation</a>
       </div>
     </div>
   </article>
 </main>
-<footer><span>PIGG</span><a href="atelier/THIRD-PARTY.txt" data-en="Asset credits">Crédits des ressources</a><a href="https://github.com/aciderix/TerraForge/issues" data-en="Report an issue">Signaler un problème</a></footer>
+<footer><span>PIGG</span><a href="atelier/THIRD-PARTY.txt" data-en="Asset credits">Crédits des ressources</a><a href="https://github.com/aciderix/PIGG/issues" data-en="Report an issue">Signaler un problème</a></footer>
 <script>
   const slider = document.getElementById('split');
   slider.oninput = () => slider.parentElement.style.setProperty('--split',slider.value+'%');

@@ -1,6 +1,6 @@
 # PIGG · Procedural Island Generator for Godot
 
-**Français** · [English](README.en.md) · [Ouvrir l’éditeur Web](https://aciderix.github.io/TerraForge/atelier/?lang=fr) · [Téléchargements](https://github.com/aciderix/TerraForge/releases/latest)
+**Français** · [English](README.en.md) · [Ouvrir l’éditeur Web](https://aciderix.github.io/PIGG/atelier/?lang=fr) · [Téléchargements](https://github.com/aciderix/PIGG/releases/latest)
 
 Générez un archipel en 3D dans votre navigateur, puis reprenez-le dans Godot avec le même profil JSON. PIGG utilise le générateur Rust v162, ses textures, son réseau hydrographique, sa végétation et son cycle solaire.
 
@@ -10,14 +10,14 @@ Générez un archipel en 3D dans votre navigateur, puis reprenez-le dans Godot a
 
 | Pour… | Choisissez |
 | --- | --- |
-| Essayer sans installation | [Éditeur Web](https://aciderix.github.io/TerraForge/atelier/?lang=fr) ou [mode mobile](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=fr) |
+| Essayer sans installation | [Éditeur Web](https://aciderix.github.io/PIGG/atelier/?lang=fr) ou [mode mobile](https://aciderix.github.io/PIGG/atelier/?mode=eco&lang=fr) |
 | Ouvrir la scène d’exemple | **PIGG-Godot.zip** |
 | Ajouter l’extension à un projet Godot .NET | **PIGG-addon.zip** |
 | Héberger l’éditeur sur votre serveur | **PIGG-Web.zip** |
 
-Les trois archives se trouvent dans [la dernière version publiée](https://github.com/aciderix/TerraForge/releases/latest), avec leurs sommes SHA-256. Le téléchargement automatique du code source de GitHub ne contient pas les bibliothèques natives compilées.
+Les trois archives se trouvent dans [la dernière version publiée](https://github.com/aciderix/PIGG/releases/latest), avec leurs sommes SHA-256. Le téléchargement automatique du code source de GitHub ne contient pas les bibliothèques natives compilées.
 
-Depuis la version 0.5.0, le projet s’appelle **PIGG**. Le dépôt et l’adresse du site conservent le nom TerraForge. Les chemins `addons/terraforge/`, l’assemblage C# `TerraForge`, la scène `TerraWorld3D` et le format de profil v162 restent compatibles avec la série 0.4. Pour une mise à jour, sauvegardez vos scènes et profils, fermez Godot, remplacez le dossier de l’extension, puis recompilez.
+Depuis la version 0.5.0, le projet s’appelle **PIGG**. Les chemins `addons/terraforge/`, l’assemblage C# `TerraForge`, la scène `TerraWorld3D` et le format de profil v162 restent compatibles avec la série 0.4. Pour une mise à jour, sauvegardez vos scènes et profils, fermez Godot, remplacez le dossier de l’extension, puis recompilez.
 
 ## Atelier Web
 
@@ -35,9 +35,9 @@ Sur PC, cliquez dans le paysage, puis utilisez les flèches ou ZQSD (WASD). Glis
 
 | Rendu | Réglages |
 | --- | --- |
-| [Élevée](https://aciderix.github.io/TerraForge/atelier/?mode=godot&lang=fr) | Résolution 3D à 90 %, MSAA 4×, lueur et ombres à 90 m |
-| [Fluide](https://aciderix.github.io/TerraForge/atelier/?mode=fluide&lang=fr) | Résolution à 75 %, ombres à 28 m, sans MSAA ni lueur |
-| [Éco](https://aciderix.github.io/TerraForge/atelier/?mode=eco&lang=fr) | Résolution à 60 %, sans ombres, MSAA ni lueur. Les rivières lointaines attendent une approche à 6 km. |
+| [Élevée](https://aciderix.github.io/PIGG/atelier/?mode=godot&lang=fr) | Résolution 3D à 90 %, MSAA 4×, lueur et ombres à 90 m |
+| [Fluide](https://aciderix.github.io/PIGG/atelier/?mode=fluide&lang=fr) | Résolution à 75 %, ombres à 28 m, sans MSAA ni lueur |
+| [Éco](https://aciderix.github.io/PIGG/atelier/?mode=eco&lang=fr) | Résolution à 60 %, sans ombres, MSAA ni lueur. Les rivières lointaines attendent une approche à 6 km. |
 
 Le mode Éco est sélectionné au démarrage sur les appareils dont le pointeur principal est tactile, sauf si le lien précise un mode. Le changement de qualité est immédiat. Les textures et le téléchargement initial restent identiques. La mémoire disponible peut limiter le fonctionnement sur téléphone. Les contrôles tactiles ont été testés en émulation Chromium.
 
@@ -124,7 +124,7 @@ Les captures de l’interface ont été réalisées dans Chromium avec un rendu 
 | Hauteurs, Godot et WebAssembly dans Chromium | 5 402 sur 5 402 identiques |
 | Flux du Worker Web | 381 puis 361 tuiles, cours d’eau et végétation chargés |
 
-[Comparez les deux rendus avec le curseur](https://aciderix.github.io/TerraForge/#comparaison). À 9 h 30, sur les deux captures de 960 × 540 sans interface, l’écart absolu moyen est de **4,74 niveaux sur 255** par composante RVB. Ce chiffre décrit cette vue uniquement. Les vagues et les nuages sont animés et les deux captures ne sont pas synchronisées à l’image près.
+[Comparez les deux rendus avec le curseur](https://aciderix.github.io/PIGG/#comparaison). À 9 h 30, sur les deux captures de 960 × 540 sans interface, l’écart absolu moyen est de **4,74 niveaux sur 255** par composante RVB. Ce chiffre décrit cette vue uniquement. Les vagues et les nuages sont animés et les deux captures ne sont pas synchronisées à l’image près.
 
 La comparaison des tuiles porte sur les sommets, les normales, les couleurs, les UV, les UV2, le canal CUSTOM0 et les indices. Elle utilise les empreintes des tuiles du jeu enregistrées dans [tests/fixtures](tests/fixtures). Les données hydrologiques doivent être identiques. Les tests de hauteur couvrent une grille au pas de 500 m. Les autres graines et les images complètes ne sont pas couvertes par ces mesures.
 
@@ -154,6 +154,6 @@ ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/browser.cjs --render
 ATELIER_URL=http://127.0.0.1:8000/atelier/ node tests/streaming.cjs
 ```
 
-Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier PIGG** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Une compilation locale n’embarque que les bibliothèques natives disponibles sur cette machine. Le workflow de publication assemble les deux plateformes. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/TerraForge/releases).
+Le [workflow Pages](.github/workflows/pages.yml) construit les fichiers à partir de `main` et déploie seulement `dist/pages`. Pour une copie du dépôt, sélectionnez **Settings → Pages → Source → GitHub Actions**, puis lancez **Publier PIGG** dans Actions. Le projet utilise des chemins relatifs et ne nécessite aucune deuxième branche. Une compilation locale n’embarque que les bibliothèques natives disponibles sur cette machine. Le workflow de publication assemble les deux plateformes. Les archives de téléchargement se trouvent dans [Releases](https://github.com/aciderix/PIGG/releases).
 
 Les sources et les données de ce dépôt conservent leurs droits respectifs. Voir [les crédits et mentions de tiers](THIRD-PARTY.txt).
