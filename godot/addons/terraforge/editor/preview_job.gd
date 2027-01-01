@@ -11,7 +11,7 @@ const TIMEOUT_MS := 300000
 var progress := 0
 var _folder: DirAccess
 var _pid := -1
-var _loading := ""
+var _loader: Thread
 var _started := 0
 var _cancelled := false
 
@@ -47,21 +47,24 @@ func cancel() -> void:
 	if _pid > 0 and OS.is_process_running(_pid):
 		OS.kill(_pid)
 	_pid = -1
-	# Godot has no way to cancel a threaded load. Drain it on the next
-	# completed frame instead of blocking the editor or retaining its cache.
-	if _loading.is_empty():
+	# Let a read already in progress finish before removing its directory.
+	# Its result is discarded without instantiating the scene.
+	if not _loader:
 		_folder = null
 
 func _exit_tree() -> void:
 	cancel()
-	if not _loading.is_empty():
-		ResourceLoader.load_threaded_get(_loading)
-		_loading = ""
+	if _loader:
+		_loader.wait_to_finish()
+		_loader = null
 		_folder = null
+
+static func _read_snapshot(path: String) -> PackedScene:
+	return ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 
 func _fail(message: String) -> void:
 	_folder = null
-	_loading = ""
+	_loader = null
 	if not _cancelled:
 		failed.emit(message)
 
@@ -83,21 +86,24 @@ func _process(_delta: float) -> void:
 			return
 		var code := OS.get_process_exit_code(_pid)
 		_pid = -1
-		_loading = folder.path_join("world.scn")
-		if code != 0 or not FileAccess.file_exists(_loading):
+		var path := folder.path_join("world.scn")
+		if code != 0 or not FileAccess.file_exists(path):
 			var log_file := folder.path_join("worker.log")
 			if FileAccess.file_exists(log_file):
 				push_warning("PIGG • " + FileAccess.get_file_as_string(log_file).right(800))
 			_fail("Godot (%d)" % code)
 			return
-		var err := ResourceLoader.load_threaded_request(_loading, "PackedScene", false, ResourceLoader.CACHE_MODE_IGNORE)
+		# Godot 4.7.2 leaves RefCounted objects on editor shutdown when using
+		# load_threaded_request on this snapshot. Join a dedicated reader instead.
+		_loader = Thread.new()
+		var err := _loader.start(_read_snapshot.bind(path))
 		if err != OK:
 			_fail(error_string(err))
 			return
-	if ResourceLoader.load_threaded_get_status(_loading) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if _loader.is_alive():
 		return
-	var packed := ResourceLoader.load_threaded_get(_loading) as PackedScene
-	_loading = ""
+	var packed := _loader.wait_to_finish() as PackedScene
+	_loader = null
 	_folder = null
 	if _cancelled:
 		return
