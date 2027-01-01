@@ -70,6 +70,22 @@ Le maintien du bouton droit de la souris oriente la caméra. Utilisez les flèch
 
 ![Vue au sol dans Godot](docs/sous-bois.png)
 
+## Aperçu dans Godot sans lancer le jeu
+
+La branche de test **0.6.0** ajoute un écran **PIGG**. La version 0.5.0 du Store ne contient pas cet écran. Pour essayer la branche, ouvrez la dernière exécution réussie de [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) avec un compte GitHub, téléchargez **PIGG-Godot-preview** dans les artefacts et suivez la procédure du projet d’exemple jusqu’à l’étape 2.
+
+1. Ouvrez `addons/terraforge/TerraWorld3D.tscn` ou ajoutez un paysage à une scène 3D. Sélectionnez **TerraWorld3D** et cliquez sur **Aperçu 3D** dans l’inspecteur. Vous pouvez aussi ouvrir l’écran **PIGG** en haut de l’éditeur et cliquer sur **Générer**.
+2. Modifiez la graine ou les paramètres du **WorldManager**. Relancez la génération ou cochez **Actualisation auto** pour la déclencher après une pause dans les modifications. Les réglages non enregistrés sont pris en compte.
+3. Faites glisser la souris avec le bouton gauche pour tourner autour du terrain, le droit pour regarder autour de vous, ou Maj et le bouton gauche pour vous déplacer. La molette zoome. **Vue initiale** rétablit la caméra de départ.
+4. Masquez le terrain, l’océan, les rivières ou la végétation pour examiner le relief. La distance limite la vue immédiatement. La qualité s’applique à la génération suivante. Ces deux réglages restent propres à l’aperçu.
+5. Cliquez sur **Afficher dans la scène 3D** pour placer vos objets dans l’éditeur habituel. Revenez dans **PIGG** pour retirer cette superposition. **Arrêter** interrompt une génération et **Effacer** retire l’aperçu.
+
+![Aperçu du profil de référence dans l’éditeur Godot](docs/preview.png)
+
+L’aperçu montre la zone chargée autour de la caméra initiale. Godot exécute le générateur dans un processus séparé et charge une scène temporaire. Prévoyez de la mémoire et de l’espace disque pour cette seconde instance. Le premier calcul des cours d’eau et la compilation des shaders peuvent prendre du temps. Le terrain temporaire reste hors de la scène enregistrée. Utilisez **F5** pour tester le chargement de nouvelles zones, la physique et le cycle solaire.
+
+Après compilation native, lancez `python3 tests/preview.py --godot <exécutable-Godot-.NET>` pour tester dans une copie isolée. Avec un écran disponible, ajoutez `--render` pour enregistrer deux captures dans `build/preview-render/`.
+
 ## Inspecteur et API
 
 Les commandes de PIGG suivent la langue de l’éditeur Godot, en français ou en anglais. Sélectionnez **TerraWorld3D** pour choisir un éclairage fixe, tirer une graine ou importer et exporter des profils. Ctrl+Z annule ces modifications. Décochez **Freeze Time** pour rétablir le cycle solaire.

@@ -70,6 +70,22 @@ Hold the right mouse button to look around. Use the arrow keys or WASD to move, 
 
 ![Ground view in Godot](docs/sous-bois.png)
 
+## Preview in Godot without pressing Play
+
+The **0.6.0** test branch adds a **PIGG** screen. The 0.5.0 Store package predates this feature. To try the branch, sign in to GitHub, open the latest successful [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) run, download the **PIGG-Godot-preview** artifact and follow steps 1 and 2 for the example project.
+
+1. Open `addons/terraforge/TerraWorld3D.tscn` or add a landscape to a 3D scene. Select **TerraWorld3D** and click **3D preview** in the Inspector. You can also open **PIGG** at the top of the editor and click **Generate**.
+2. Change the seed or settings on **WorldManager**. Generate again, or enable **Auto refresh** to regenerate when you pause editing. The preview includes unsaved settings.
+3. Drag with the left mouse button to orbit, right to look around or Shift and left to pan. Scroll to zoom. **Reset view** returns to the starting camera.
+4. Toggle terrain, ocean, rivers and vegetation to inspect the landscape. The distance limit takes effect immediately. The next generation uses the selected quality. Both controls affect only the preview.
+5. Click **Show in 3D scene** to position your own objects in the regular editor. Return to **PIGG** to remove the overlay. **Stop** interrupts generation and **Clear** removes the preview.
+
+![Reference landscape inside the Godot editor](docs/preview.png)
+
+The preview covers the area loaded around the starting camera. Godot runs the generator in a separate process and loads a temporary scene. Allow memory and disk space for the second instance. Computing rivers and compiling shaders can take time on the first run. Saving the edited scene leaves out the temporary terrain. Use **F5** to test streaming, physics and the day and night cycle.
+
+After building the native library, run `python3 tests/preview.py --godot <Godot-.NET-executable>` to test an isolated copy. With a display, add `--render` to save two screenshots in `build/preview-render/`.
+
 ## Inspector and API
 
 The PIGG controls follow the Godot editor language, with English and French available. Select **TerraWorld3D** to set a fixed time, randomize the seed or import and export profiles. Use Ctrl+Z to undo changes. Uncheck **Freeze Time** to restart the solar cycle.
