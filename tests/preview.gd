@@ -73,7 +73,7 @@ func run():
 	print("Preview: ", panel.status.text)
 	if not view.snapshot.get_meta("native") or view.layer("Terrain").get_child_count() < 1:
 		return fail("Terrain")
-	if OS.get_name() == "Linux" and DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless":
 		if not terrain_matches(view.layer("Terrain")):
 			return fail("Terrain differs from runtime")
 		print("PASS | terrain buffers identical to runtime")

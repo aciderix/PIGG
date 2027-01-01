@@ -18,6 +18,7 @@ var stop_button: Button
 var overlay_button: Button
 var layers := {}
 var target: Node3D
+var _codec
 var _request := {}
 var _observed := {}
 var _next_check := 0
@@ -100,14 +101,15 @@ func _settings() -> Dictionary:
 	var world = target.get_node_or_null("WorldManager")
 	if not world or not world.get("Params"):
 		return {}
-	var script := load(PROFILE) as Script
-	if not script or not script.can_instantiate():
-		return {}
-	var codec = script.new()
-	if not codec:
-		return {}
+	if not is_instance_valid(_codec):
+		var script := load(PROFILE) as Script
+		if not script or not script.can_instantiate():
+			return {}
+		_codec = script.new()
+		if not _codec:
+			return {}
 	return {
-		"profile": codec.Encode(world.Params, world.Seed, world.WorldScale, world.Relief),
+		"profile": _codec.Encode(world.Params, world.Seed, world.WorldScale, world.Relief),
 		"preset": world.Preset,
 		"hour": target.Hour if target.OverrideTime else 9.5,
 		"quality": world.StartQuality if quality.selected == 0 else quality.selected - 1,
@@ -149,8 +151,7 @@ func generate() -> void:
 	if request.is_empty():
 		status.text = _t("Ajoutez un paysage et compilez le projet .NET.", "Add a landscape and build your .NET project.")
 		return
-	var codec = load(PROFILE).new()
-	var error: String = codec.Decode(request.profile)
+	var error: String = _codec.Decode(request.profile)
 	if not error.is_empty():
 		status.text = error
 		return

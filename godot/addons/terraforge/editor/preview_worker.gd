@@ -5,6 +5,13 @@ extends SceneTree
 const ADDON := "res://addons/terraforge/"
 var directory: String
 
+func _init() -> void:
+	# A --script SceneTree would otherwise start the host game's autoloads.
+	# This runs before startup and changes only this process's in-memory settings.
+	for setting in ProjectSettings.get_property_list():
+		if setting.name.begins_with("autoload/"):
+			ProjectSettings.set_setting(setting.name, null)
+
 func _initialize() -> void:
 	_generate.call_deferred()
 
