@@ -142,6 +142,8 @@ Les captures de l’interface ont été réalisées dans Chromium avec un rendu 
 
 [Comparez les deux rendus avec le curseur](https://aciderix.github.io/PIGG/#comparaison). À 9 h 30, sur les deux captures de 960 × 540 sans interface, l’écart absolu moyen est de **4,74 niveaux sur 255** par composante RVB. Ce chiffre décrit cette vue uniquement. Les vagues et les nuages sont animés et les deux captures ne sont pas synchronisées à l’image près.
 
+Ces chiffres décrivent la machine de référence. Deux machines peuvent produire des empreintes différentes pour une même graine. Sur Linux et Windows, le test de l’aperçu compare chaque tuile à celle calculée en jeu sur la même machine. Le journal indique aussi combien de tuiles correspondent exactement à la référence v162.
+
 La comparaison des tuiles porte sur les sommets, les normales, les couleurs, les UV, les UV2, le canal CUSTOM0 et les indices. Elle utilise les empreintes des tuiles du jeu enregistrées dans [tests/fixtures](tests/fixtures). Les données hydrologiques doivent être identiques. Les tests de hauteur couvrent une grille au pas de 500 m. Les autres graines et les images complètes ne sont pas couvertes par ces mesures.
 
 Le rendu Web utilise le moteur Compatibility de Godot. Le plugin de référence utilise Mobile. La lumière directe et la lumière ambiante sont combinées en espace linéaire avant la conversion d’affichage dans [le shader WebGL](tools/linear_light.py). Les courbes d’éclairage et les tables de couleurs sont exportées depuis le code C# du plugin. Le filtrage des textures, le mélange de l’eau transparente, les ombres et le post-traitement peuvent encore varier selon le pilote et le moteur de rendu.

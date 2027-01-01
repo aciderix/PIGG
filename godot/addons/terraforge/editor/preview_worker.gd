@@ -99,6 +99,9 @@ func _capture(scene: Node3D, world: Node) -> Node3D:
 	var env := WorldEnvironment.new()
 	env.name = "Sky"
 	env.environment = world.Environment.environment.duplicate()
+	if world.has_meta("preview_grade"):
+		env.environment.adjustment_color_correction = null
+		snapshot.set_meta("grade", world.get_meta("preview_grade"))
 	env.environment.sky = env.environment.sky.duplicate()
 	env.environment.sky.sky_material = env.environment.sky.sky_material.duplicate()
 	snapshot.add_child(env)

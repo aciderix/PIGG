@@ -138,6 +138,8 @@ Use X **12345**, Z **67890**, **Variant 2** (`Piste2` in Godot) and **Tahiti** s
 
 [Compare the views with the slider](https://aciderix.github.io/PIGG/?lang=en#comparaison). At 09:30 the two 960 × 540 captures without the interface had a mean absolute difference of 4.74 out of 255 per RGB channel. This applies only to that view. Wave and cloud animations are not frame-synchronized.
 
+These numbers describe the reference machine. The same seed can produce different hashes on different machines. On Linux and Windows the preview test compares each tile against the game running on the same machine. The log also reports how many tiles exactly match the recorded v162 reference.
+
 The native comparison checks vertices, normals, colors, UVs, UV2, CUSTOM0 and indices against the hashes in [tests/fixtures](tests/fixtures), using matching hydrology data. Heights were sampled at 500 m intervals. The tests do not cover every seed or every pixel. The web version uses Godot’s Compatibility renderer and the native reference uses Mobile. The [WebGL shader adaptation](tools/linear_light.py) combines direct and ambient lighting in linear space. Texture filtering, transparent water, shadows and post-processing can vary across drivers and renderers.
 
 ## Building and GitHub Pages

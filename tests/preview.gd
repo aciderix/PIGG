@@ -60,6 +60,10 @@ func run():
 	if panel.job.busy() or panel.job._pid != -1:
 		return fail("Cancellation")
 	print("PASS | cancelled preview")
+	var night := DisplayServer.get_name() == "headless"
+	if night:
+		scene.set("OverrideTime", true)
+		scene.set("Hour", 22.0)
 	panel.generate()
 	var start := Time.get_ticks_msec()
 	while panel.job.busy():
@@ -71,6 +75,11 @@ func run():
 	if not view.snapshot:
 		return fail(panel.status.text)
 	print("Preview: ", panel.status.text)
+	if night:
+		var grade = view.snapshot.get_node("Sky").environment.adjustment_color_correction
+		if not grade is ImageTexture3D or grade.get_depth() != 32:
+			return fail("Missing night color grading")
+		print("PASS | unsaved night lighting and 3D color grading")
 	if not view.snapshot.get_meta("native") or view.layer("Terrain").get_child_count() < 1:
 		return fail("Terrain")
 	if DisplayServer.get_name() == "headless":

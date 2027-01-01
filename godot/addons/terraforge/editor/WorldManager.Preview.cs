@@ -26,6 +26,9 @@ public partial class WorldManager
                 set.Nodes[i].SetMeta("preview_fade", new Vector4(a, b, c, d));
             }
         }
+        // Headless Godot has no GPU copy of the active colour correction LUT.
+        if (_gradeTex != null && Environment.Environment.AdjustmentColorCorrection == _gradeTex)
+            SetMeta("preview_grade", GradeSlices(_gradeShownA, _gradeShownB, _gradeShownT));
         if (ForestClimate.On && ForestClimate.Wet != null)
         {
             var n = ForestClimate.N;

@@ -116,6 +116,18 @@ func _process(_delta: float) -> void:
 			snapshot.free()
 		_fail(error_string(ERR_INVALID_DATA))
 		return
+	if snapshot.has_meta("grade"):
+		var slices: Array[Image] = []
+		slices.assign(snapshot.get_meta("grade"))
+		var n := slices.size()
+		var texture := ImageTexture3D.new()
+		var error := texture.create(Image.FORMAT_RGB8, n, n, n, false, slices)
+		if error != OK:
+			snapshot.free()
+			_fail(error_string(error))
+			return
+		snapshot.get_node("Sky").environment.adjustment_color_correction = texture
+		snapshot.remove_meta("grade")
 	for node in snapshot.get_node("Vegetation").get_children():
 		if node.has_meta("buffer"):
 			var data: PackedFloat32Array = node.get_meta("buffer")

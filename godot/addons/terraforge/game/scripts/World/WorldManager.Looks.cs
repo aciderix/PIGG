@@ -252,6 +252,22 @@ namespace TerraForge.World
                 return;
             }
             const int n = GradeN;
+            var slices = GradeSlices(a, b, t);
+            if (_gradeTex == null)
+            {
+                _gradeTex = new ImageTexture3D();
+                _gradeTex.Create(Image.Format.Rgb8, n, n, n, false, slices);
+            }
+            else _gradeTex.Update(slices);
+            _gradeShownA = a;
+            _gradeShownB = b;
+            _gradeShownT = t;
+            env.AdjustmentColorCorrection = _gradeTex;
+        }
+
+        private Godot.Collections.Array<Image> GradeSlices(Look a, Look b, float t)
+        {
+            const int n = GradeN;
             byte[] ba = GradeBytes(a), bb = a == b ? ba : GradeBytes(b);
             var slices = new Godot.Collections.Array<Image>();
             var slice = new byte[n * n * 3];
@@ -263,16 +279,7 @@ namespace TerraForge.World
                 else for (int i = 0; i < slice.Length; i++) slice[i] = (byte)(ba[o + i] + (bb[o + i] - ba[o + i]) * t + 0.5f);
                 slices.Add(Image.CreateFromData(n, n, false, Image.Format.Rgb8, slice));
             }
-            if (_gradeTex == null)
-            {
-                _gradeTex = new ImageTexture3D();
-                _gradeTex.Create(Image.Format.Rgb8, n, n, n, false, slices);
-            }
-            else _gradeTex.Update(slices);
-            _gradeShownA = a;
-            _gradeShownB = b;
-            _gradeShownT = t;
-            env.AdjustmentColorCorrection = _gradeTex;
+            return slices;
         }
 
         private Look _skyShown;
