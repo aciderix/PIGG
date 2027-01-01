@@ -14,6 +14,7 @@ web: native
 	python3 build_web.py --bake
 
 test: web
+	python3 tests/preview.py
 	"$(GD)" --headless --path godot --script "$(CURDIR)/tests/smoke.gd"
 	"$(GD)" --headless --path godot --script "$(CURDIR)/tests/close.gd"
 	python3 tests/manuals.py

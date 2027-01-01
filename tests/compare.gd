@@ -27,6 +27,9 @@ func _process(_delta):
     if not manager.get("InitialLoadDone"):
         return false
     finished += 1
+    if plugin and not manager.call("PreviewHydrologyReady"):
+        stable_frames = 0
+        return false
     if manager.get("ChunksPending") == 0 and not manager.get("NatureBusy") and manager.get("HydroTilesPending") == 0:
         stable_frames += 1
     else:
