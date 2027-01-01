@@ -1,6 +1,8 @@
 @tool
 extends EditorInspectorPlugin
 
+signal preview_requested
+
 static func _text(fr: String, en: String) -> String:
 	return fr if TranslationServer.get_tool_locale().begins_with("fr") else en
 
@@ -19,6 +21,7 @@ func _parse_begin(scene: Object) -> void:
 	var title := Label.new()
 	title.text = "PIGG"
 	box.add_child(title)
+	_button(box, _text("Aperçu 3D", "3D preview"), preview_requested.emit)
 	_button(box, _text("Paramètres du terrain", "Terrain settings"), EditorInterface.edit_node.bind(world))
 	_button(box, _text("Graine aléatoire", "Random seed"), _randomize.bind(world))
 	var times := HBoxContainer.new()

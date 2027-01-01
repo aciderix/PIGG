@@ -21,12 +21,21 @@ func _enable_plugin() -> void:
 var inspector := preload("res://addons/terraforge/inspector.gd").new()
 
 func _enter_tree() -> void:
+	preview = preload("res://addons/terraforge/editor/preview_panel.gd").new()
+	preview.hide()
+	EditorInterface.get_editor_main_screen().add_child(preview)
+	scene_changed.connect(preview.bind_scene)
+	inspector.preview_requested.connect(_open_preview)
 	inspector.history = get_undo_redo()
 	add_inspector_plugin(inspector)
 	add_tool_menu_item(_text("PIGG • Ajouter un paysage", "PIGG • Add landscape"), _insert)
 
 func _exit_tree() -> void:
 	remove_inspector_plugin(inspector)
+	inspector.preview_requested.disconnect(_open_preview)
+	scene_changed.disconnect(preview.bind_scene)
+	preview.free()
+	preview = null
 	remove_tool_menu_item(_text("PIGG • Ajouter un paysage", "PIGG • Add landscape"))
 
 func _insert() -> void:
@@ -47,3 +56,25 @@ func _insert() -> void:
 	undo.add_undo_method(root,"remove_child",world)
 	undo.commit_action()
 	EditorInterface.edit_node(world.get_node("WorldManager"))
+
+var preview
+
+func _has_main_screen() -> bool:
+	return true
+
+func _get_plugin_name() -> String:
+	return "PIGG"
+
+func _get_plugin_icon() -> Texture2D:
+	return EditorInterface.get_base_control().get_theme_icon("MeshInstance3D", "EditorIcons")
+
+func _make_visible(show_panel: bool) -> void:
+	if preview:
+		preview.visible = show_panel
+		if show_panel:
+			preview.bind_scene(EditorInterface.get_edited_scene_root())
+			preview.view.project_into(null)
+
+func _open_preview() -> void:
+	EditorInterface.set_main_screen_editor("PIGG")
+	preview.generate()
