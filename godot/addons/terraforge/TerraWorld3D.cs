@@ -63,10 +63,21 @@ public partial class TerraWorld3D : Node3D
     public long EngineStops() => Native.Stops;
 
     // World positions follow the game's X/Z convention, independent of the floating origin.
+    public Vector3 ToGodotPosition(double x, double y, double z) => LocalPoint(World, x, y, z);
+
+    private static Vector3 LocalPoint(WorldManager world, double x, double y, double z) =>
+        new((float)(x - world.OriginX), (float)y, (float)(world.OriginZ - z));
+
+    public double[] ToWorldPosition(Vector3 position)
+    {
+        var world = World;
+        return new[] { world.OriginX + position.X, (double)position.Y, world.OriginZ - position.Z };
+    }
+
     public float HeightAt(double x, double z)
     {
         var world = World;
-        var pos = new Vector3((float)(x - world.OriginX), 0, (float)(world.OriginZ - z));
+        var pos = LocalPoint(world, x, 0, z);
         return world.TryGetTerrainHeight(pos, out float h) ? h : float.NaN;
     }
 
@@ -74,7 +85,7 @@ public partial class TerraWorld3D : Node3D
     {
         var world = World;
         ((CameraController)world.Camera).SetView(
-            new Vector3((float)(x - world.OriginX), (float)y, (float)(world.OriginZ - z)), yaw, pitch);
+            LocalPoint(world, x, y, z), yaw, pitch);
     }
 
     public string ExportProfile()

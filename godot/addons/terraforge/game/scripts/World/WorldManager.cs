@@ -832,6 +832,7 @@ namespace TerraForge.World
         {
             if (Camera == null) return;
             if (_reliefWait && !ReliefWaitOver()) return;
+            FollowPlayer();
             PerfLog.BeginFrame(this);
             Native.Poll();
             // (a minute after the loading: the engine has made the places round about too)
@@ -876,6 +877,7 @@ namespace TerraForge.World
             pt = PerfLog.Lap(PerfLog.Sec.Rivers, pt);
             int budget = InitialLoadDone ? MeshBuildsPerFrame : MeshBuildsPerFrame * 4;
             _quadtree.Update(wx, cam.Y, wz, budget, 600.0);
+            UpdateTerrainCollisions(wx, wz);
             pt = PerfLog.Lap(PerfLog.Sec.Terrain, pt);
 
             UpdateVegetation(delta, wx, wz);
@@ -990,6 +992,7 @@ namespace TerraForge.World
                 if (v.Root != null) v.Root.Position = HydroPosition(v);
             RepositionVegetation();
             RepositionNature();
+            ShiftGameplay(new Vector3((float)-dx, 0, (float)dz));
             double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
             if (ms > 5.0) GD.Print($"[origin] shift to {ox:0},{oz:0} took {ms:0.0} ms");
         }
@@ -1406,6 +1409,7 @@ namespace TerraForge.World
             TerrainSampler.Invalidate();   // (the work still running for the world before is neither kept nor used)
             _generation++;
             _pending.Clear();
+            ClearTerrainCollisions();
             _quadtree.Clear();
             _heightFieldJobRunning = false;
             _queryField = null;

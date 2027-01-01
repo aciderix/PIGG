@@ -402,6 +402,25 @@ namespace TerraForge.World
             }
         }
 
+        /// <summary>Only visible terrain intersecting a horizontal circle, nearest edge distance in metres.</summary>
+        public void VisitNearby(double x, double z, double radius, Action<QNode, double> visit)
+        {
+            foreach (var root in _roots.Values) Walk(root);
+            void Walk(QNode n)
+            {
+                double dx = Math.Max(0, Math.Abs(n.Cx - x) - n.Size / 2);
+                double dz = Math.Max(0, Math.Abs(n.Cz - z) - n.Size / 2);
+                double d2 = dx * dx + dz * dz;
+                if (d2 > radius * radius) return;
+                if (n.Instance != null && n.Instance.Visible)
+                {
+                    visit(n, Math.Sqrt(d2));
+                    return;
+                }
+                if (n.Children != null) foreach (var c in n.Children) if (c != null) Walk(c);
+            }
+        }
+
         /// <summary>Debug: every node shown.</summary>
         public void ForEachShown(Action<QNode> f)
         {
