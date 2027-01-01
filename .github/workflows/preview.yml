@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/0.6-editor-preview]
   pull_request:
-    paths: ["godot/**", "rust/**", "tests/preview.*", ".github/workflows/preview.yml"]
+    paths: ["godot/**", "rust/**", "tests/preview.*", "tests/gameplay.*", "tests/beach_walk.gd", ".github/workflows/preview.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
       - name: Build and verify editor snapshot against the reference
         run: |
           make native
+          python3 tests/gameplay.py
           python3 tests/preview.py
           python3 tests/manuals.py
           "$GD" --headless --path godot --script "$PWD/tests/close.gd"

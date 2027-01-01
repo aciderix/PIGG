@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/terraforge/TerraWorld3D.tscn" id="1_island"]
+[ext_resource type="Script" path="res://addons/terraforge/examples/beach_walk.gd" id="2_walk"]
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.35
+height = 1.8
+
+[node name="BeachWalk" type="Node3D"]
+script = ExtResource("2_walk")
+
+[node name="TerraWorld3D" parent="." instance=ExtResource("1_island")]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+floor_snap_length = 0.35
+collision_layer = 2
+collision_mask = 1
+
+[node name="Capsule" type="CollisionShape3D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="Eyes" type="Camera3D" parent="Player"]
+position = Vector3(0, 0.75, 0)
+current = true
+near = 0.1
+fov = 70.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17

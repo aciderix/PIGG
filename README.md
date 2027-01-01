@@ -72,7 +72,7 @@ Le maintien du bouton droit de la souris oriente la caméra. Utilisez les flèch
 
 ## Aperçu dans Godot sans lancer le jeu
 
-La branche de test **0.6.0** ajoute un écran **PIGG**. La version 0.5.0 du Store ne contient pas cet écran. Pour essayer la branche, ouvrez la dernière exécution réussie de [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) avec un compte GitHub, téléchargez **PIGG-Godot-preview** dans les artefacts et suivez la procédure du projet d’exemple jusqu’à l’étape 2.
+Depuis la version de test **0.6.0**, Godot propose un écran **PIGG**. La version 0.5.0 du Store ne contient pas cet écran. Pour essayer la branche, ouvrez la dernière exécution réussie de [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) avec un compte GitHub, téléchargez **PIGG-Godot-preview** dans les artefacts et suivez la procédure du projet d’exemple jusqu’à l’étape 2.
 
 1. Ouvrez `addons/terraforge/TerraWorld3D.tscn` ou ajoutez un paysage à une scène 3D. Sélectionnez **TerraWorld3D** et cliquez sur **Aperçu 3D** dans l’inspecteur. Vous pouvez aussi ouvrir l’écran **PIGG** en haut de l’éditeur et cliquer sur **Générer**.
 2. Modifiez la graine ou les paramètres du **WorldManager**. Relancez la génération ou cochez **Actualisation auto** pour la déclencher après une pause dans les modifications. Les réglages non enregistrés sont pris en compte.
@@ -85,6 +85,24 @@ La branche de test **0.6.0** ajoute un écran **PIGG**. La version 0.5.0 du Stor
 L’aperçu montre la zone chargée autour de la caméra initiale. Godot exécute le générateur dans un processus séparé et charge une scène temporaire. Prévoyez de la mémoire et de l’espace disque pour cette seconde instance. Le premier calcul des cours d’eau et la compilation des shaders peuvent prendre du temps. Le terrain temporaire reste hors de la scène enregistrée. Utilisez **F5** pour tester le chargement de nouvelles zones, la physique et le cycle solaire.
 
 Après compilation native, lancez `python3 tests/preview.py --godot <exécutable-Godot-.NET>` pour tester dans une copie isolée. Avec un écran disponible, ajoutez `--render` pour enregistrer deux captures dans `build/preview-render/`.
+
+## Marcher sur le terrain dans Godot
+
+Dans la version de test **0.7.0-dev**, ouvrez `res://addons/terraforge/examples/BeachWalk.tscn` et appuyez sur **F6**. Le personnage apparaît sur la plage du profil de référence. Utilisez les flèches pour marcher, le bouton droit de la souris pour regarder autour de vous et Espace pour sauter. La scène de démarrage d’origine garde sa caméra libre.
+
+![Vue de départ de la scène BeachWalk dans Godot](docs/beach-walk.png)
+
+Pour intégrer votre personnage, sélectionnez **WorldManager** puis dépliez **Gameplay / Jeu**.
+
+1. Activez **Terrain Collisions**. Les collisions sont désactivées par défaut. Réglez **Collision Radius** entre 8 et 256 m (96 m par défaut). PIGG crée des corps statiques pour les tuiles visibles qui touchent cette zone. La création commence après le chargement du paysage. Les tuiles proches du centre sont prioritaires.
+2. Dans **Follow Target**, indiquez la racine de votre personnage, par exemple un `CharacterBody3D` placé à côté de `TerraWorld3D`. Rendez sa caméra active. Le chargement du terrain suit alors le personnage et PIGG suspend les commandes de sa caméra libre. Si la cible est vide, le terrain suit la caméra de PIGG.
+3. Vérifiez que le masque de votre personnage inclut **Terrain Collision Layer**. **Terrain Collision Mask** définit les couches que le terrain prend en compte. Pour le départ, attendez que `WorldManager.HasTerrainCollision(position_globale)` soit vrai, puis vérifiez le sol par un rayon dans `_physics_process`. La scène d’exemple montre comment placer la capsule au-dessus du point de contact.
+
+`TerraWorld3D.ToGodotPosition(x, y, z)` convertit les coordonnées absolues du générateur en position Godot. `ToWorldPosition(position_globale)` renvoie les trois coordonnées absolues en double précision. Lors d’un changement d’origine, PIGG déplace déjà la cible et ses enfants. Appliquez la translation du signal `WorldManager.OriginShifted` une seule fois aux autres objets du jeu qui doivent rester alignés.
+
+Le sol physique reprend les triangles du terrain avant les déformations du shader. L’eau et la végétation restent visuelles. Le rayon se mesure horizontalement et la couverture dépend des tuiles chargées. Après une téléportation ou une régénération, attendez le retour du sol avant de réactiver la gravité. Ces paramètres de jeu sont enregistrés dans la scène Godot et restent indépendants des profils JSON v162.
+
+Pour exécuter les tests après compilation et import, utilisez `python3 tests/gameplay.py --godot <exécutable-Godot-.NET>`.
 
 ## Inspecteur et API
 

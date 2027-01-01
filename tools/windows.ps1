@@ -47,6 +47,7 @@ try {
     if (!(Select-String -Path "$work/smoke.log" -SimpleMatch 'PASS | 124 parameters')) { throw 'Missing native smoke test result' }
     Invoke-Checked 'close' $Godot @('--headless','--path','godot','--script',"$root/tests/close.gd")
     if (!(Select-String -Path "$work/close.log" -SimpleMatch 'PASS | scene closed')) { throw 'Missing shutdown test result' }
+    Invoke-Checked 'gameplay' 'python' @('tests/gameplay.py','--godot',$Godot)
     Invoke-Checked 'preview' 'python' @('tests/preview.py','--godot',$Godot)
 } catch {
     Write-Output "::error::$($_.Exception.Message)"

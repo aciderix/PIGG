@@ -72,7 +72,7 @@ Hold the right mouse button to look around. Use the arrow keys or WASD to move, 
 
 ## Preview in Godot without pressing Play
 
-The **0.6.0** test branch adds a **PIGG** screen. The 0.5.0 Store package predates this feature. To try the branch, sign in to GitHub, open the latest successful [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) run, download the **PIGG-Godot-preview** artifact and follow steps 1 and 2 for the example project.
+The **PIGG** screen is available from test build **0.6.0** onward. The 0.5.0 Store package predates this feature. To try the branch, sign in to GitHub, open the latest successful [PIGG editor preview](https://github.com/aciderix/PIGG/actions?query=branch%3Afeature%2F0.6-editor-preview) run, download the **PIGG-Godot-preview** artifact and follow steps 1 and 2 for the example project.
 
 1. Open `addons/terraforge/TerraWorld3D.tscn` or add a landscape to a 3D scene. Select **TerraWorld3D** and click **3D preview** in the Inspector. You can also open **PIGG** at the top of the editor and click **Generate**.
 2. Change the seed or settings on **WorldManager**. Generate again, or enable **Auto refresh** to regenerate when you pause editing. The preview includes unsaved settings.
@@ -85,6 +85,24 @@ The **0.6.0** test branch adds a **PIGG** screen. The 0.5.0 Store package predat
 The preview covers the area loaded around the starting camera. Godot runs the generator in a separate process and loads a temporary scene. Allow memory and disk space for the second instance. Computing rivers and compiling shaders can take time on the first run. Saving the edited scene leaves out the temporary terrain. Use **F5** to test streaming, physics and the day and night cycle.
 
 After building the native library, run `python3 tests/preview.py --godot <Godot-.NET-executable>` to test an isolated copy. With a display, add `--render` to save two screenshots in `build/preview-render/`.
+
+## Walk on the terrain in Godot
+
+In the **0.7.0-dev** test build, open `res://addons/terraforge/examples/BeachWalk.tscn` and press **F6**. The player spawns on the reference beach. Use the arrow keys to walk, hold the right mouse button and drag to look around, and press Space to jump. The original startup scene keeps its free camera.
+
+![BeachWalk starting view in Godot](docs/beach-walk.png)
+
+To integrate your own player, select **WorldManager** and expand **Gameplay / Jeu**.
+
+1. Enable **Terrain Collisions**. They are off by default. Set **Collision Radius** between 8 and 256 m (default 96 m). PIGG creates static bodies for visible tiles intersecting this area. Creation starts after the landscape loads, with priority given to tiles near the center.
+2. Set **Follow Target** to the root of your player, such as a `CharacterBody3D` next to `TerraWorld3D`. Make the player's own camera current. Terrain streaming follows the player and PIGG suspends its free camera controls. Without a target, the terrain follows PIGG's camera.
+3. Include **Terrain Collision Layer** in the player's collision mask. **Terrain Collision Mask** selects the layers the terrain interacts with. For spawning, wait until `WorldManager.HasTerrainCollision(global_position)` is true and raycast for the floor in `_physics_process`. See the example scene for placing the capsule above the hit point.
+
+`TerraWorld3D.ToGodotPosition(x, y, z)` converts absolute generator coordinates into a Godot position. `ToWorldPosition(global_position)` returns all three absolute coordinates in double precision. PIGG moves the target and its children when the floating origin shifts. Apply the translation from `WorldManager.OriginShifted` once to other gameplay objects that need to stay aligned.
+
+The physical ground uses terrain triangles before shader deformation. Water and vegetation remain visual. The radius is horizontal and coverage depends on loaded tiles. After teleporting or regenerating, wait for the ground to return before reapplying gravity. Gameplay settings belong to the Godot scene and are independent of v162 JSON profiles.
+
+After building and importing, run `python3 tests/gameplay.py --godot <Godot-.NET-executable>`.
 
 ## Inspector and API
 

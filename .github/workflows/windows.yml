@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["godot/**", "rust/**", ".github/workflows/windows.yml", "tools/windows.ps1", "tests/smoke.gd", "tests/close.gd"]
+    paths: ["godot/**", "rust/**", ".github/workflows/windows.yml", "tools/windows.ps1", "tests/smoke.gd", "tests/close.gd", "tests/gameplay.*", "tests/beach_walk.gd"]
 permissions:
   contents: read
 jobs:
